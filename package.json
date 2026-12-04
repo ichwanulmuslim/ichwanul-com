@@ -10,7 +10,8 @@
     "sync:main": "node scripts/sync-to-main.mjs",
     "release": "astro build && node scripts/sync-to-main.mjs",
     "new:project": "node scripts/new-project.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

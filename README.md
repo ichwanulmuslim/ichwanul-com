@@ -15,6 +15,7 @@ ichwanul.com/
 | `npm install` | Pasang dependensi (sekali) |
 | `npm run dev` | Server pengembangan di http://localhost:4321 |
 | `npm run release` | Build + salin ke `../main` (siap unggah) |
+| `npm run deploy` | Build + salin + unggah ke server (alias SSH `cpanel-kitab`) |
 | `npm run new:project -- "Nama Proyek"` | Buat file proyek baru (draf) |
 | `npm run icons` | Buat ulang ikon PWA dari `public/favicon.svg` |
 
@@ -46,3 +47,17 @@ Draf saat ini: `dashboard-splp.md`, `mui.md` — lengkapi lalu terbitkan.
 - **Hosting:** `public/.htaccess` — HTTPS, kompresi, cache aset, header keamanan (CSP), halaman 404.
 
 Pedoman desain: `.interface-design/system.md`.
+
+## Alur kerja & deploy
+
+```
+edit di main-src → git commit → git push (GitHub)
+                                   └─ GitHub Actions: build → rsync ke public_html/main
+```
+
+Sebelum GitHub tersambung, deploy manual dengan `npm run deploy`.
+Workflow ada di `.github/workflows/deploy.yml`; isi secret yang disebut di bagian atas file itu.
+
+## Maskot & ikon
+- `src/components/Kibo.astro` — maskot Kibo, `mood`: `wave` | `happy` | `think` | `sleep`.
+- `src/components/BrandIcon.astro` + `public/favicon.svg` — ikon merek. Setelah mengubah favicon, jalankan `npm run icons`.

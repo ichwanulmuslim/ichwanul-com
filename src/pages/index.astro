@@ -5,6 +5,7 @@ import DailyPrayer from "../components/DailyPrayer.astro";
 import Worship from "../components/Worship.astro";
 import Consultation from "../components/Consultation.astro";
 import Fihris from "../components/Fihris.astro";
+import Kibo from "../components/Kibo.astro";
 import { FOCUS, KKD_APPS, KKD_CATALOG, SITE } from "../data/site";
 import { getProjects } from "../lib/projects";
 
@@ -52,6 +53,10 @@ const jsonLd = [
       </div>
       <div class="hero-art">
         <BookScene />
+        <div class="hero-kibo">
+          <Kibo mood="wave" size={172} label="Kibo, maskot ichwanul.com, sedang melambai" />
+          <span class="kibo-bubble">Assalamu’alaikum!</span>
+        </div>
         <div class="hero-art-note">
           <span>FEATURED COLLABORATION</span>
           <a href="/projects/kitab-kuning-digital/">Kitab Kuning Digital ↗</a>

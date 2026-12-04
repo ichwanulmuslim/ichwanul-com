@@ -1039,3 +1039,141 @@ h2 em {
     filter: none;
   }
 }
+
+/* ---------- Ikon merek & maskot Kibo ---------- */
+.brand-mark {
+  background: none !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.brand-mark .brand-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wordmark:hover .brand-mark .brand-star {
+  transform: translate(32px, 32px) rotate(45deg);
+}
+.hero-art {
+  position: relative;
+}
+.hero-kibo {
+  position: absolute;
+  left: -64px;
+  bottom: 10px;
+  z-index: 2;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 14px 18px rgb(26 31 99 / 0.25));
+}
+.kibo-bubble {
+  position: absolute;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: var(--shadow-ink);
+  white-space: nowrap;
+}
+.hero-kibo .kibo-bubble {
+  left: 126px;
+  top: 4px;
+  border-bottom-left-radius: 4px;
+  animation: bubble-in 0.6s 1s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+.kibo-helper {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.kibo-helper .kibo-bubble {
+  position: static;
+  white-space: normal;
+  max-width: 260px;
+  font-weight: 500;
+  border-bottom-left-radius: 4px;
+  margin-bottom: 36px;
+}
+#konsultasi .consultation-bottom {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.not-found.has-kibo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto auto;
+  column-gap: 48px;
+  align-content: center;
+}
+.not-found.has-kibo > :not(.page-kibo) {
+  grid-column: 2;
+}
+.not-found.has-kibo .page-kibo {
+  grid-row: 1 / span 4;
+  align-self: center;
+}
+.fihris-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fihris-empty[hidden] {
+  display: none;
+}
+@media (width<=1100px) {
+  .hero-kibo {
+    left: -24px;
+  }
+}
+@media (width<=800px) {
+  .hero-art .digital-card {
+    display: none;
+  }
+  .hero-kibo {
+    left: 8px;
+    bottom: 40px;
+  }
+  .hero-kibo .kibo {
+    width: 120px;
+    height: 120px;
+  }
+  .hero-kibo .kibo-bubble {
+    left: 88px;
+    top: 0;
+    font-size: 12px;
+  }
+  .not-found.has-kibo {
+    grid-template-columns: 1fr;
+  }
+  .not-found.has-kibo > :not(.page-kibo),
+  .not-found.has-kibo .page-kibo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .not-found.has-kibo .page-kibo {
+    width: 140px;
+    height: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-kibo .kibo-bubble {
+    animation: none;
+  }
+}

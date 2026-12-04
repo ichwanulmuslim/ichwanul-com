@@ -1,9 +1,10 @@
 ---
 import { NAV } from "../data/site";
+import BrandIcon from "./BrandIcon.astro";
 ---
 <header class="shell header">
   <a class="wordmark" href="/" aria-label="ichwanul beranda">
-    <span class="brand-mark">i.</span>ichwanul<span class="brand-suffix">/ portfolio</span>
+    <BrandIcon class="brand-mark" size={36} />ichwanul<span class="brand-suffix">/ portfolio</span>
   </a>
   <nav id="navigation" aria-label="Navigasi utama">
     {NAV.map((item) => (

@@ -1,0 +1,217 @@
+---
+/**
+ * Kibo — maskot ichwanul.com: sebuah kitab kecil yang hidup.
+ * Pita pembatas bukunya berujung bintang khatam (antena),
+ * mata berkedip, dan bisa berganti suasana hati.
+ *
+ * mood: "wave" (menyapa) | "happy" | "think" (bingung/404) | "sleep" (luring/malam)
+ */
+interface Props {
+  mood?: "wave" | "happy" | "think" | "sleep";
+  size?: number;
+  label?: string;
+  class?: string;
+}
+const { mood = "happy", size = 140, label, class: cls } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const sleeping = mood === "sleep";
+---
+<svg
+  class:list={["kibo", `kibo--${mood}`, cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 160 160"
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  <defs>
+    <linearGradient id={`kc-${uid}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8502f" />
+      <stop offset="1" stop-color="#a8260f" />
+    </linearGradient>
+    <linearGradient id={`kp-${uid}`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6dc" />
+      <stop offset="1" stop-color="#f1dfae" />
+    </linearGradient>
+  </defs>
+
+  <!-- bayangan -->
+  <ellipse class="kibo-shadow" cx="80" cy="150" rx="34" ry="5" fill="#1b1a2e" opacity=".14" />
+
+  <g class="kibo-body">
+    <!-- pita pembatas + bintang -->
+    <path d="M92 38 C 96 26, 104 20, 110 14" stroke="#e9a514" stroke-width="4" fill="none" stroke-linecap="round" />
+    <g transform="translate(111 12)">
+      <g class="kibo-star">
+        <rect x="-7" y="-7" width="14" height="14" rx="1.5" fill="#f6c454" />
+        <rect x="-7" y="-7" width="14" height="14" rx="1.5" fill="#f6c454" transform="rotate(45)" />
+        <circle r="3" fill="#fff6dc" />
+      </g>
+    </g>
+
+    <!-- lengan -->
+    <path class="kibo-arm kibo-arm--left" d="M44 96 q -14 6 -16 20" stroke="#3346e0" stroke-width="7" fill="none" stroke-linecap="round" />
+    <path class="kibo-arm kibo-arm--right" d="M116 96 q 14 -6 18 -22" stroke="#3346e0" stroke-width="7" fill="none" stroke-linecap="round" />
+
+    <!-- kaki -->
+    <rect x="58" y="132" width="14" height="12" rx="6" fill="#3346e0" />
+    <rect x="88" y="132" width="14" height="12" rx="6" fill="#3346e0" />
+
+    <!-- halaman (sisi kanan) -->
+    <rect x="50" y="38" width="72" height="98" rx="10" fill={`url(#kp-${uid})`} />
+    <path d="M118 46 v82 M114 44 v86" stroke="#e2cc93" stroke-width="1.4" />
+    <!-- sampul -->
+    <rect x="40" y="36" width="76" height="100" rx="11" fill={`url(#kc-${uid})`} />
+    <rect x="40" y="36" width="12" height="100" rx="6" fill="#8e1f0c" opacity=".55" />
+    <rect x="56" y="44" width="52" height="84" rx="6" fill="none" stroke="#f6c454" stroke-opacity=".75" stroke-width="1.6" />
+    <!-- ornamen kecil di sampul -->
+    <g transform="translate(82 116)" fill="#f6c454" opacity=".9">
+      <rect x="-4" y="-4" width="8" height="8" rx="1" />
+      <rect x="-4" y="-4" width="8" height="8" rx="1" transform="rotate(45)" />
+    </g>
+
+    <!-- wajah -->
+    <g class="kibo-face">
+      {sleeping ? (
+        <>
+          <path d="M66 76 q 6 6 12 0" stroke="#1b1a2e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+          <path d="M88 76 q 6 6 12 0" stroke="#1b1a2e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+        </>
+      ) : (
+        <g class="kibo-eyes">
+          <ellipse cx="72" cy="74" rx="8" ry="9.5" fill="#fffaf0" />
+          <ellipse cx="94" cy="74" rx="8" ry="9.5" fill="#fffaf0" />
+          <g class="kibo-pupils">
+            <circle cx="73" cy="76" r="4.4" fill="#1b1a2e" />
+            <circle cx="95" cy="76" r="4.4" fill="#1b1a2e" />
+            <circle cx="74.6" cy="74" r="1.5" fill="#fff" />
+            <circle cx="96.6" cy="74" r="1.5" fill="#fff" />
+          </g>
+        </g>
+      )}
+      <circle cx="62" cy="90" r="5" fill="#f6c454" opacity=".55" />
+      <circle cx="104" cy="90" r="5" fill="#f6c454" opacity=".55" />
+      {mood === "think" ? (
+        <path d="M76 96 q 7 -4 14 0" stroke="#1b1a2e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+      ) : sleeping ? (
+        <ellipse cx="83" cy="96" rx="3.5" ry="2.8" fill="#1b1a2e" />
+      ) : (
+        <path d="M74 92 q 9 10 18 0" stroke="#1b1a2e" stroke-width="3.2" fill="#7d1a0c" stroke-linecap="round" stroke-linejoin="round" />
+      )}
+    </g>
+  </g>
+
+  {mood === "think" && (
+    <g class="kibo-extra" fill="#3346e0" font-family="var(--font-serif), Georgia, serif" font-weight="700">
+      <text x="128" y="58" font-size="26">?</text>
+      <circle cx="124" cy="68" r="2.4" />
+    </g>
+  )}
+  {sleeping && (
+    <g class="kibo-extra kibo-z" fill="#3346e0" font-family="var(--font-mono), monospace" font-weight="700">
+      <text x="120" y="60" font-size="16">z</text>
+      <text x="132" y="46" font-size="12">z</text>
+    </g>
+  )}
+</svg>
+
+<style>
+  .kibo {
+    overflow: visible;
+    display: block;
+  }
+  .kibo-body,
+  .kibo-shadow,
+  .kibo-eyes,
+  .kibo-star,
+  .kibo-arm,
+  .kibo-pupils,
+  .kibo-z text {
+    transform-box: fill-box;
+  }
+  .kibo-body {
+    transform-origin: 50% 100%;
+    animation: kibo-float 4s ease-in-out infinite;
+  }
+  .kibo-shadow {
+    transform-origin: center;
+    animation: kibo-shadow 4s ease-in-out infinite;
+  }
+  .kibo-eyes {
+    transform-origin: center;
+    animation: kibo-blink 5s infinite;
+  }
+  .kibo-star {
+    transform-origin: center;
+    animation: kibo-twinkle 6s linear infinite;
+  }
+  .kibo--wave .kibo-arm--right {
+    transform-origin: 0% 100%;
+    animation: kibo-wave 1.6s ease-in-out infinite;
+  }
+  .kibo--think .kibo-pupils {
+    transform: translate(2px, -3px);
+  }
+  .kibo--sleep .kibo-body {
+    animation-duration: 6s;
+  }
+  .kibo-z text {
+    animation: kibo-z 3s ease-in-out infinite;
+  }
+  .kibo-z text + text {
+    animation-delay: 0.8s;
+  }
+  @keyframes kibo-float {
+    50% {
+      transform: translateY(-6px) rotate(-1.5deg);
+    }
+  }
+  @keyframes kibo-shadow {
+    50% {
+      transform: scaleX(0.8);
+      opacity: 0.08;
+    }
+  }
+  @keyframes kibo-blink {
+    0%, 92%, 100% {
+      transform: scaleY(1);
+    }
+    95% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes kibo-twinkle {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes kibo-wave {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-22deg);
+    }
+    75% {
+      transform: rotate(12deg);
+    }
+  }
+  @keyframes kibo-z {
+    0%, 100% {
+      opacity: 0.2;
+      transform: translateY(2px);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kibo *,
+    .kibo-body,
+    .kibo-shadow {
+      animation: none !important;
+    }
+  }
+</style>

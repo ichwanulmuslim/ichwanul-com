@@ -1,0 +1,55 @@
+# Build & deploy otomatis ke public_html/main setiap ada push ke branch main.
+#
+# Siapkan di GitHub → Settings → Secrets and variables → Actions:
+#   DEPLOY_SSH_KEY  : isi kunci privat ~/.ssh/ichwanul_portfolio_deploy
+#   DEPLOY_HOST     : srv169.niagahoster.com
+#   DEPLOY_PORT     : 65002
+#   DEPLOY_USER     : (user cPanel)
+name: Deploy ichwanul.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Siapkan SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+
+      - name: Unggah ke public_html/main
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          rsync -az --delete --exclude='.git' --exclude='.claude' \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
+            dist/ "$USER@$HOST:public_html/main/"
+
+      - name: Cek situs
+        run: curl -fsS -o /dev/null -w "HTTP %{http_code}\n" "https://ichwanul.com/?deploy=${{ github.sha }}"

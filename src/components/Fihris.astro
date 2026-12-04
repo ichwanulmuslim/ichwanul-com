@@ -3,6 +3,7 @@
 // nomor bab, judul, garis titik penghubung, tahun. Monogram muncul saat disorot.
 import { projectUrl, type Project } from "../lib/projects";
 import { STATUS_LABEL } from "../data/site";
+import Kibo from "./Kibo.astro";
 
 interface Props {
   projects: Project[];
@@ -48,7 +49,7 @@ const categories = [...new Set(projects.map((p) => p.data.category))];
       </li>
     ))}
   </ol>
-  {filterable && <p class="fihris-empty" hidden role="status">Belum ada proyek pada kategori ini.</p>}
+  {filterable && <p class="fihris-empty" hidden role="status"><Kibo mood="think" size={72} /> Belum ada proyek pada kategori ini.</p>}
 </div>
 
 {filterable && (

@@ -1,12 +1,13 @@
 ---
 import { SITE, WA_GENERAL } from "../data/site";
+import Kibo from "./Kibo.astro";
 const year = new Date().getFullYear();
 ---
 <footer class="shell footer">
   <div class="footer-main">
     <a class="wordmark" href="/">ichwanul<span class="brand-dot">.</span></a>
     <p>Kode, pengetahuan, dan hal-hal yang menghubungkannya.</p>
-    <a href="#main">Kembali ke atas ↑</a>
+    <a href="#main" class="to-top"><Kibo mood="wave" size={52} /> Kembali ke atas ↑</a>
   </div>
   <div class="footer-bottom">
     <span>© {year} ichwanul.com</span>

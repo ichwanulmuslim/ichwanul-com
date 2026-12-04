@@ -1,8 +1,10 @@
 ---
 import Site from "../layouts/Site.astro";
+import Kibo from "../components/Kibo.astro";
 ---
 <Site title="Halaman tidak ditemukan — ichwanul" noindex>
-  <section class="shell section not-found">
+  <section class="shell section not-found has-kibo">
+    <Kibo mood="think" size={260} class="page-kibo" label="Kibo kebingungan mencari halaman" />
     <span class="eyebrow">404 / HALAMAN TIDAK DITEMUKAN</span>
     <h1>Jalur ini belum<br /><em>terhubung.</em></h1>
     <div class="hero-actions">

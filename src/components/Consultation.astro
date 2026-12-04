@@ -1,5 +1,6 @@
 ---
 import { CONSULTATIONS, WA_GENERAL, wa } from "../data/site";
+import Kibo from "./Kibo.astro";
 ---
 <section class="shell consultation-section" id="konsultasi" aria-labelledby="consultation-title">
   <div class="section-heading">
@@ -30,6 +31,10 @@ import { CONSULTATIONS, WA_GENERAL, wa } from "../data/site";
     ))}
   </div>
   <div class="consultation-bottom">
+    <div class="kibo-helper">
+      <Kibo mood="happy" size={112} />
+      <span class="kibo-bubble">Bingung mulai dari mana? Pilih “Mulai percakapan umum”, nanti dibantu.</span>
+    </div>
     <p>Pesan dikirim setelah Anda menekan Kirim di WhatsApp.</p>
     <a class="text-link" href={WA_GENERAL} target="_blank" rel="noopener noreferrer">Mulai percakapan umum ↗</a>
   </div>

@@ -4,7 +4,7 @@
  * - API AlAdhan: network-first dengan cache (jadwal tetap tampil saat luring).
  * Naikkan VERSION untuk memaksa pembaruan cache.
  */
-const VERSION = "v4";
+const VERSION = "v5";
 const STATIC = `static-${VERSION}`;
 const PAGES = `pages-${VERSION}`;
 const API = `api-${VERSION}`;
