@@ -1,0 +1,233 @@
+---
+import Tahlil from "../../layouts/Tahlil.astro";
+import { DZIKIR } from "../../data/tahlil";
+
+const BEADS = 33;
+const beads = Array.from({ length: BEADS }, (_, i) => {
+  const a = (i / BEADS) * Math.PI * 2 - Math.PI / 2;
+  return { x: 200 + Math.cos(a) * 168, y: 200 + Math.sin(a) * 168, i };
+});
+---
+<Tahlil
+  title="Tasbih Digital — Hitung Dzikir Tahlil, Tasbih, Istighfar"
+  description="Tasbih digital untuk menghitung dzikir: tahlil, tasbih, tahmid, takbir, istighfar, shalawat. Getar di setiap putaran, tersimpan di perangkat, bisa dipakai luring."
+  active="tasbih"
+>
+  <section class="shell tb-wrap">
+    <div class="tb-side">
+      <span class="eyebrow">TASBIH DIGITAL / السبحة</span>
+      <h1>Dzikir,<br /><em>satu ketukan demi satu.</em></h1>
+      <p class="intro">Ketuk lingkaran, atau tekan spasi/Enter di keyboard. Ponsel bergetar di setiap kelipatan 33 dan saat target tercapai.</p>
+
+      <div class="tb-chips" role="radiogroup" aria-label="Pilih dzikir">
+        {DZIKIR.map((d, i) => (
+          <button type="button" role="radio" aria-checked={i === 0 ? "true" : "false"} data-dzikir={d.id} data-target={d.target} data-ar={d.ar} data-latin={d.latin}>
+            <span lang="ar" dir="rtl">{d.ar}</span>
+            <small>{d.label} · {d.target}×</small>
+          </button>
+        ))}
+      </div>
+
+      <div class="tb-settings">
+        <label class="tb-field">
+          <span>Target</span>
+          <select data-target-select>
+            <option value="auto">Sesuai dzikir</option>
+            <option value="33">33</option>
+            <option value="99">99</option>
+            <option value="100">100</option>
+            <option value="1000">1000</option>
+            <option value="0">Tanpa batas</option>
+          </select>
+        </label>
+        <label class="t-switch"><input type="checkbox" data-opt-vibrate checked /> <span>Getar</span></label>
+        <label class="t-switch"><input type="checkbox" data-opt-sound /> <span>Suara</span></label>
+      </div>
+    </div>
+
+    <div class="tb-stage">
+      <button class="tb-ring" type="button" data-tap aria-describedby="tb-count-live">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="tb-glow" cx=".5" cy=".5" r=".5">
+              <stop offset=".55" stop-color="var(--tb-glow)" stop-opacity="0" />
+              <stop offset="1" stop-color="var(--tb-glow)" stop-opacity=".35" />
+            </radialGradient>
+            <linearGradient id="tb-bead" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6fe6c6" />
+              <stop offset="1" stop-color="#0b7a66" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="196" fill="url(#tb-glow)" />
+          <circle cx="200" cy="200" r="168" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2" />
+          <circle class="tb-arc" cx="200" cy="200" r="186" pathLength="100" />
+          <g class="tb-beads" data-beads>
+            {beads.map((b) => (
+              <circle cx={b.x} cy={b.y} r={b.i === 0 ? 15 : 11} class={b.i === 0 ? "tb-bead tb-bead-imam" : "tb-bead"} />
+            ))}
+          </g>
+        </svg>
+        <span class="tb-center">
+          <span class="tb-ar" lang="ar" dir="rtl" data-show-ar>{DZIKIR[0].ar}</span>
+          <span class="tb-count" data-count>0</span>
+          <span class="tb-target" data-target-label>dari {DZIKIR[0].target}</span>
+          <span class="tb-latin" data-show-latin>{DZIKIR[0].latin}</span>
+        </span>
+      </button>
+      <p class="visually-hidden" id="tb-count-live" aria-live="polite" data-live></p>
+
+      <div class="tb-actions">
+        <button class="t-btn" type="button" data-undo>↶ Kurangi</button>
+        <button class="t-btn" type="button" data-reset>⟲ Ulang</button>
+      </div>
+
+      <dl class="tb-today">
+        <div><dt>Putaran</dt><dd data-rounds>0</dd></div>
+        <div><dt>Hari ini</dt><dd data-today>0</dd></div>
+        <div><dt>Semua dzikir hari ini</dt><dd data-today-all>0</dd></div>
+      </dl>
+    </div>
+  </section>
+</Tahlil>
+
+<script>
+  const KEY = "tasbih:v1";
+  type Store = { id: string; count: number; target: string; vibrate: boolean; sound: boolean; day: string; today: Record<string, number> };
+  const todayStr = () => new Date().toLocaleDateString("sv-SE");
+  let st: Store = { id: "tahlil", count: 0, target: "auto", vibrate: true, sound: false, day: todayStr(), today: {} };
+  try {
+    st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+  } catch {}
+  if (st.day !== todayStr()) {
+    st.day = todayStr();
+    st.today = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch {}
+  };
+
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>("[data-dzikir]")];
+  const ring = $<HTMLButtonElement>("[data-tap]");
+  const beads = $<SVGGElement>("[data-beads]");
+  const arc = $<SVGCircleElement>(".tb-arc");
+  const targetSel = $<HTMLSelectElement>("[data-target-select]");
+  const vib = $<HTMLInputElement>("[data-opt-vibrate]");
+  const snd = $<HTMLInputElement>("[data-opt-sound]");
+
+  const chip = () => chips.find((c) => c.dataset.dzikir === st.id) || chips[0];
+  const target = () => (st.target === "auto" ? Number(chip().dataset.target) : Number(st.target));
+
+  let ctx: AudioContext | null = null;
+  function tone(freq: number, dur = 0.06, gain = 0.08) {
+    if (!st.sound) return;
+    try {
+      ctx ??= new AudioContext();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(gain, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      o.connect(g).connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + dur);
+    } catch {}
+  }
+
+  function render(pulse = false) {
+    const c = chip();
+    chips.forEach((b) => b.setAttribute("aria-checked", String(b === c)));
+    const t = target();
+    $("[data-show-ar]").textContent = c.dataset.ar!;
+    $("[data-show-latin]").textContent = c.dataset.latin!;
+    $("[data-count]").textContent = String(st.count);
+    $("[data-target-label]").textContent = t ? `dari ${t}` : "tanpa batas";
+    beads.style.transform = `rotate(${-(st.count % 33) * (360 / 33)}deg)`;
+    const p = t ? Math.min(1, st.count / t) : (st.count % 33) / 33;
+    arc.style.strokeDashoffset = String(100 - p * 100);
+    ring.classList.toggle("is-done", !!t && st.count >= t);
+    $("[data-rounds]").textContent = String(Math.floor(st.count / 33));
+    $("[data-today]").textContent = String(st.today[st.id] || 0);
+    $("[data-today-all]").textContent = String(Object.values(st.today).reduce((a, b) => a + b, 0));
+    targetSel.value = st.target;
+    vib.checked = st.vibrate;
+    snd.checked = st.sound;
+    if (pulse) {
+      ring.classList.remove("is-pulse");
+      void ring.offsetWidth;
+      ring.classList.add("is-pulse");
+    }
+  }
+
+  function tap() {
+    const t = target();
+    if (t && st.count >= t) st.count = 0; // mulai putaran baru setelah target
+    st.count++;
+    st.today[st.id] = (st.today[st.id] || 0) + 1;
+    const done = !!t && st.count === t;
+    const round = st.count % 33 === 0;
+    if (st.vibrate && "vibrate" in navigator) navigator.vibrate(done ? [60, 80, 60, 80, 120] : round ? [50, 60, 50] : 10);
+    if (done) [660, 880, 1100].forEach((f, i) => setTimeout(() => tone(f, 0.18, 0.1), i * 140));
+    else tone(round ? 880 : 520);
+    if (done || round) $("[data-live]").textContent = done ? `Target ${t} tercapai` : `${st.count}`;
+    save();
+    render(true);
+  }
+
+  ring.addEventListener("click", tap);
+  addEventListener("keydown", (e) => {
+    // Tombol/isian yang sedang fokus memakai perilaku bawaannya (klik pada lingkaran sudah memanggil tap()).
+    if ((e.target as HTMLElement).closest("button, select, input, a")) return;
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      tap();
+    }
+  });
+  chips.forEach((b) =>
+    b.addEventListener("click", () => {
+      if (st.id === b.dataset.dzikir) return;
+      st.id = b.dataset.dzikir!;
+      st.count = 0;
+      save();
+      render();
+    }),
+  );
+  targetSel.addEventListener("change", () => {
+    st.target = targetSel.value;
+    save();
+    render();
+  });
+  vib.addEventListener("change", () => ((st.vibrate = vib.checked), save()));
+  snd.addEventListener("change", () => {
+    st.sound = snd.checked;
+    save();
+    if (st.sound) tone(660);
+  });
+  $("[data-undo]").addEventListener("click", () => {
+    if (st.count > 0) {
+      st.count--;
+      st.today[st.id] = Math.max(0, (st.today[st.id] || 0) - 1);
+    }
+    save();
+    render();
+  });
+  $("[data-reset]").addEventListener("click", () => {
+    st.count = 0;
+    save();
+    render();
+  });
+
+  // Layar tetap menyala selama di halaman tasbih.
+  let lock: { release(): Promise<void> } | null = null;
+  const keepAwake = async () => {
+    try {
+      if (document.visibilityState === "visible") lock = await (navigator as any).wakeLock?.request("screen");
+    } catch {}
+  };
+  document.addEventListener("visibilitychange", keepAwake);
+  keepAwake();
+
+  render();
+</script>

@@ -1,0 +1,570 @@
+---
+import Tahlil from "../../layouts/Tahlil.astro";
+import { SECTIONS, TAHLIL, TAHLIL_SOURCE } from "../../data/tahlil";
+import { SITE } from "../../data/site";
+
+const arabicDigits = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+const total = TAHLIL.length;
+const ringkas = TAHLIL.filter((t) => !t.fullOnly).length;
+
+// #4 memuat nama almarhum. Pecah teks Arab/Latin agar nama bisa disisipkan di sisi klien.
+const namesItem = TAHLIL.find((t) => t.names)!;
+const arHead = namesItem.ar.split("حَضْرَةِ")[0];
+const arTail = namesItem.ar.slice(namesItem.ar.indexOf("رَحِمَهُمُ"));
+const latHead = namesItem.latin.split("ḫadlrati")[0];
+const latTail = namesItem.latin.slice(namesItem.latin.indexOf("roḫimahumullâhu"));
+
+const description =
+  "Bacaan tahlil lengkap Arab, Latin, dan makna ringkas sesuai susunan NU Online — dengan nama almarhum, penghitung bacaan, mode majelis layar penuh, tasbih digital, dan kalkulator hari peringatan.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Tahlilan — ichwanul",
+    url: `${SITE.url}/tahlilan/`,
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Web",
+    inLanguage: "id",
+    description,
+    isBasedOn: TAHLIL_SOURCE.url,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
+  },
+];
+---
+<Tahlil title="Bacaan Tahlil Lengkap Arab, Latin & Makna — Tahlilan" description={description} active="bacaan" jsonLd={jsonLd}>
+  <section class="shell t-hero">
+    <div class="t-hero-copy">
+      <span class="eyebrow">MAJELIS DOA / SUSUNAN NU ONLINE</span>
+      <h1>
+        <span class="t-hero-ar" lang="ar" dir="rtl">التَّهْلِيْل</span>
+        Tahlilan,<br /><em>dibaca bersama.</em>
+      </h1>
+      <p class="intro">
+        Rangkaian bacaan tahlil dan doa arwah — Arab, Latin, dan makna ringkas — untuk mendoakan keluarga dan
+        sahabat yang telah mendahului. Siap dipakai memimpin majelis dari ponsel.
+      </p>
+      <div class="t-hero-actions">
+        <a class="button" href="#bacaan">Mulai membaca <span aria-hidden="true">↓</span></a>
+        <button class="t-btn t-btn-ghost" type="button" data-majelis-open>
+          <span aria-hidden="true">⛶</span> Mode majelis
+        </button>
+      </div>
+      <dl class="t-stats">
+        <div><dt>Bacaan</dt><dd><span data-stat-count>{total}</span></dd></div>
+        <div><dt>Bagian</dt><dd>{SECTIONS.length}</dd></div>
+        <div><dt>Dzikir inti</dt><dd>100×</dd></div>
+      </dl>
+    </div>
+
+    <div class="t-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 360" class="t-rosary">
+        <defs>
+          <radialGradient id="t-glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f6c454" stop-opacity=".55" />
+            <stop offset="1" stop-color="#f6c454" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="t-bead" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5ee0bf" />
+            <stop offset="1" stop-color="#0d8a74" />
+          </linearGradient>
+        </defs>
+        <circle cx="180" cy="180" r="170" fill="url(#t-glow)" />
+        <g class="t-rosary-beads">
+          {Array.from({ length: 33 }, (_, i) => {
+            const a = (i / 33) * Math.PI * 2 - Math.PI / 2;
+            return <circle cx={180 + Math.cos(a) * 132} cy={180 + Math.sin(a) * 132} r={i === 0 ? 11 : 8} fill={i === 0 ? "#f6c454" : "url(#t-bead)"} />;
+          })}
+        </g>
+        <path
+          class="t-rosary-star"
+          d="M180 92l24 34 41-10-10 41 34 24-34 24 10 41-41-10-24 34-24-34-41 10 10-41-34-24 34-24-10-41 41 10z"
+          fill="none"
+          stroke="#f6c454"
+          stroke-width="2"
+        />
+        <text x="180" y="200" text-anchor="middle" class="t-rosary-word" lang="ar">لا إله إلا الله</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="shell t-names" aria-labelledby="t-names-title">
+    <div class="t-names-head">
+      <span class="t-names-icon" aria-hidden="true">✦</span>
+      <div>
+        <h2 id="t-names-title">Untuk siapa tahlil ini dibacakan?</h2>
+        <p>Nama akan disisipkan pada hadiah Al-Fatihah ke-4. Tersimpan hanya di perangkat ini.</p>
+      </div>
+    </div>
+    <div class="t-names-list" data-names-list></div>
+    <div class="t-names-actions">
+      <button class="t-btn" type="button" data-name-add>+ Tambah nama</button>
+      <span class="t-hint">Contoh: <em>Fulan bin Fulan</em> / <em>Fulanah binti Fulan</em></span>
+    </div>
+  </section>
+
+  <div class="t-toolbar" data-toolbar>
+    <div class="shell t-toolbar-inner">
+      <div class="t-seg" role="group" aria-label="Pilih versi bacaan">
+        <button type="button" data-mode="ringkas" aria-pressed="false">Ringkas <small>{ringkas}</small></button>
+        <button type="button" data-mode="lengkap" aria-pressed="true">Lengkap <small>{total}</small></button>
+      </div>
+      <div class="t-toggles">
+        <label class="t-switch"><input type="checkbox" data-opt="latin" checked /> <span>Latin</span></label>
+        <label class="t-switch"><input type="checkbox" data-opt="makna" checked /> <span>Makna</span></label>
+        <div class="t-size" role="group" aria-label="Ukuran teks Arab">
+          <button type="button" data-size="-1" aria-label="Perkecil teks Arab">A−</button>
+          <button type="button" data-size="1" aria-label="Perbesar teks Arab">A+</button>
+        </div>
+      </div>
+      <div class="t-tools">
+        <button class="t-btn t-btn-solid" type="button" data-majelis-open><span aria-hidden="true">⛶</span> Majelis</button>
+        <button class="t-btn" type="button" data-print aria-label="Cetak"><span aria-hidden="true">⎙</span> <span class="t-lbl">Cetak</span></button>
+        <button class="t-btn" type="button" data-share aria-label="Bagikan"><span aria-hidden="true">↗</span> <span class="t-lbl">Bagikan</span></button>
+      </div>
+    </div>
+    <div class="t-progress" aria-hidden="true"><span data-progress></span></div>
+  </div>
+
+  <div class="shell t-reader-layout" id="bacaan">
+    <nav class="t-toc" aria-label="Bagian tahlil">
+      <span class="t-toc-title">Daftar bagian</span>
+      <ol>
+        {SECTIONS.map((s, i) => (
+          <li>
+            <a href={`#bagian-${s.id}`} data-toc={s.id}>
+              <span class="t-toc-num">{String(i + 1).padStart(2, "0")}</span>
+              <span>{s.title}</span>
+              <span class="t-toc-ar" lang="ar">{s.arabic}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="t-reader" data-reader data-mode="lengkap">
+      {SECTIONS.map((s, si) => {
+        const items = TAHLIL.filter((t) => t.section === s.id);
+        const allFull = items.every((t) => t.fullOnly);
+        return (
+          <section class="t-section" id={`bagian-${s.id}`} data-section={s.id} data-full={allFull ? "" : undefined}>
+            <header class="t-section-head">
+              <span class="t-section-num">{String(si + 1).padStart(2, "0")}</span>
+              <div>
+                <h2>{s.title}</h2>
+                <p>{s.note}</p>
+              </div>
+              <span class="t-section-ar" lang="ar" dir="rtl">{s.arabic}</span>
+            </header>
+            {items.map((t) => (
+              <article
+                class="t-item"
+                id={`bacaan-${t.number}`}
+                data-item={t.number}
+                data-full={t.fullOnly ? "" : undefined}
+                data-count={t.count}
+                data-names={t.names ? "" : undefined}
+                tabindex="-1"
+              >
+                <header class="t-item-head">
+                  <span class="t-item-num" aria-label={`Bacaan ${t.number}`}>
+                    <span lang="ar">{arabicDigits(t.number)}</span>
+                  </span>
+                  <div class="t-item-title">
+                    <h3>{t.title}</h3>
+                    {t.ref && <span class="t-ref">{t.ref}</span>}
+                    {t.fullOnly && <span class="t-badge-full">Lengkap</span>}
+                  </div>
+                  {t.count && (
+                    <button class="t-counter" type="button" data-counter aria-label={`Hitung bacaan ${t.title}, target ${t.count} kali`}>
+                      <svg viewBox="0 0 36 36" aria-hidden="true">
+                        <circle cx="18" cy="18" r="15.5" class="t-counter-track" />
+                        <circle cx="18" cy="18" r="15.5" class="t-counter-fill" pathLength="100" />
+                      </svg>
+                      <span class="t-counter-label"><b data-counter-value>0</b>/{t.count}×</span>
+                    </button>
+                  )}
+                </header>
+                {t.names ? (
+                  <>
+                    <p class="t-ar" lang="ar" dir="rtl" data-names-ar data-head={arHead} data-tail={arTail}>{t.ar}</p>
+                    <p class="t-latin" data-names-latin data-head={latHead} data-tail={latTail}>{t.latin}</p>
+                  </>
+                ) : (
+                  <>
+                    <p class="t-ar" lang="ar" dir="rtl">{t.ar}</p>
+                    <p class="t-latin">{t.latin}</p>
+                  </>
+                )}
+                <p class="t-makna"><span>Makna</span>{t.makna}</p>
+              </article>
+            ))}
+          </section>
+        );
+      })}
+
+      <div class="t-finish">
+        <span class="t-finish-ar" lang="ar" dir="rtl">اَلْفَاتِحَةُ</span>
+        <p>Majelis ditutup dengan Al-Fatihah. Semoga Allah menerima bacaan kita dan menyampaikan pahalanya.</p>
+        <div class="t-finish-links">
+          <a class="button" href="/tahlilan/tasbih/">Lanjut berdzikir dengan tasbih</a>
+          <a class="text-link" href="https://quran.nu.or.id/yasin">Baca Surat Yasin di Quran NU Online ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="shell t-guide" aria-labelledby="t-guide-title">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">PANDUAN SINGKAT / UNTUK TUAN RUMAH &amp; IMAM</span>
+        <h2 id="t-guide-title">Majelis yang khusyuk,<br /><em>tidak memberatkan.</em></h2>
+      </div>
+      <p>Tahlil berasal dari kata <em>hallala</em> — mengucapkan <em>Lā ilāha illallāh</em>. Majelisnya berisi Al-Qur’an, dzikir, shalawat, dan doa yang pahalanya dihadiahkan kepada yang telah wafat.</p>
+    </div>
+    <ol class="t-guide-grid">
+      <li>
+        <span class="t-guide-num">01</span>
+        <h3>Siapkan nama-nama</h3>
+        <p>Catat nama almarhum/almarhumah beserta bin/binti-nya, lalu isi di kolom nama di atas agar imam tinggal membaca.</p>
+      </li>
+      <li>
+        <span class="t-guide-num">02</span>
+        <h3>Pilih versi bacaan</h3>
+        <p><strong>Ringkas</strong> ({ringkas} bacaan) untuk waktu terbatas; <strong>Lengkap</strong> ({total} bacaan) menambahkan penutup Al-Baqarah, shalawat, dan dzikir hasbunallah.</p>
+      </li>
+      <li>
+        <span class="t-guide-num">03</span>
+        <h3>Pimpin dengan mode majelis</h3>
+        <p>Satu bacaan per layar, huruf besar, layar tidak padam. Untuk bacaan berulang seperti tahlil 100×, ketuk di mana saja pada layar untuk menghitung.</p>
+      </li>
+      <li>
+        <span class="t-guide-num">04</span>
+        <h3>Jamaah mengikuti</h3>
+        <p>Bagikan tautan halaman ini atau cetak lembar bacaannya — nama yang diisi ikut tercetak.</p>
+      </li>
+      <li>
+        <span class="t-guide-num">05</span>
+        <h3>Sederhana dalam jamuan</h3>
+        <p>Inti tahlilan adalah doa bersama. Hidangan secukupnya agar tidak memberatkan keluarga yang sedang berduka.</p>
+      </li>
+      <li>
+        <span class="t-guide-num">06</span>
+        <h3>Ingat hari peringatannya</h3>
+        <p>Hitung hari ke-3, 7, 40, 100, 1000, dan haul — lalu simpan ke kalender ponsel.</p>
+        <a class="text-link" href="/tahlilan/peringatan/">Buka kalkulator ↗</a>
+      </li>
+    </ol>
+  </section>
+
+  <div class="t-majelis" data-majelis hidden>
+    <div class="t-majelis-top">
+      <span class="t-majelis-section" data-majelis-section></span>
+      <span class="t-majelis-pos" data-majelis-pos></span>
+      <button type="button" class="t-majelis-close" data-majelis-close aria-label="Tutup mode majelis">✕</button>
+    </div>
+    <div class="t-majelis-stage" data-majelis-stage aria-live="polite"></div>
+    <div class="t-majelis-bar">
+      <button type="button" data-majelis-prev aria-label="Bacaan sebelumnya">‹ Sebelumnya</button>
+      <div class="t-majelis-size">
+        <button type="button" data-size="-1" aria-label="Perkecil teks Arab">A−</button>
+        <button type="button" data-size="1" aria-label="Perbesar teks Arab">A+</button>
+      </div>
+      <button type="button" class="t-majelis-next" data-majelis-next aria-label="Bacaan berikutnya">Berikutnya ›</button>
+    </div>
+    <div class="t-progress t-majelis-progress" aria-hidden="true"><span data-majelis-progress></span></div>
+  </div>
+</Tahlil>
+
+<script>
+  const KEY = "tahlil:v1";
+  type State = { mode: "ringkas" | "lengkap"; latin: boolean; makna: boolean; size: number; names: string[] };
+  const defaults: State = { mode: "lengkap", latin: true, makna: true, size: 0, names: [""] };
+  let state: State = { ...defaults };
+  try {
+    state = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+  } catch {}
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {}
+  };
+
+  const root = document.documentElement;
+  // Header situs ikut lengket: toolbar diletakkan tepat di bawahnya.
+  const siteHeader = document.querySelector<HTMLElement>("header.header");
+  if (siteHeader) {
+    const setHead = () => root.style.setProperty("--t-head", `${siteHeader.offsetHeight}px`);
+    new ResizeObserver(setHead).observe(siteHeader);
+    setHead();
+  }
+  const reader = document.querySelector<HTMLElement>("[data-reader]")!;
+  const items = () =>
+    [...reader.querySelectorAll<HTMLElement>(".t-item")].filter((el) => state.mode === "lengkap" || !el.hasAttribute("data-full"));
+
+  // ---- Tampilan: versi, latin, makna, ukuran ----
+  function applyView() {
+    reader.dataset.mode = state.mode;
+    reader.classList.toggle("hide-latin", !state.latin);
+    reader.classList.toggle("hide-makna", !state.makna);
+    root.style.setProperty("--t-ar-scale", String(1 + state.size * 0.12));
+    document.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)),
+    );
+    document.querySelectorAll<HTMLInputElement>("[data-opt]").forEach((i) => {
+      i.checked = state[i.dataset.opt as "latin" | "makna"];
+    });
+    const n = document.querySelector("[data-stat-count]");
+    if (n) n.textContent = String(items().length);
+    updateProgress();
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.mode = b.dataset.mode as State["mode"];
+      save();
+      applyView();
+    }),
+  );
+  document.querySelectorAll<HTMLInputElement>("[data-opt]").forEach((i) =>
+    i.addEventListener("change", () => {
+      state[i.dataset.opt as "latin" | "makna"] = i.checked;
+      save();
+      applyView();
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>("[data-size]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.size = Math.max(-2, Math.min(5, state.size + Number(b.dataset.size)));
+      save();
+      applyView();
+    }),
+  );
+
+  // ---- Nama almarhum ----
+  const list = document.querySelector<HTMLElement>("[data-names-list]")!;
+  const names = () => state.names.map((n) => n.trim()).filter(Boolean);
+  function renderNameInputs() {
+    list.replaceChildren(
+      ...state.names.map((value, i) => {
+        const row = document.createElement("div");
+        row.className = "t-name-row";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value;
+        input.placeholder = i === 0 ? "Nama almarhum/almarhumah" : "Nama berikutnya";
+        input.setAttribute("aria-label", `Nama ke-${i + 1}`);
+        input.autocomplete = "off";
+        input.maxLength = 80;
+        input.addEventListener("input", () => {
+          state.names[i] = input.value;
+          save();
+          renderNames();
+        });
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "t-name-del";
+        del.textContent = "✕";
+        del.setAttribute("aria-label", `Hapus nama ke-${i + 1}`);
+        del.addEventListener("click", () => {
+          state.names.splice(i, 1);
+          if (!state.names.length) state.names = [""];
+          save();
+          renderNameInputs();
+          renderNames();
+        });
+        row.append(input, del);
+        return row;
+      }),
+    );
+  }
+  document.querySelector("[data-name-add]")!.addEventListener("click", () => {
+    if (state.names.length >= 12) return;
+    state.names.push("");
+    save();
+    renderNameInputs();
+    (list.lastElementChild?.querySelector("input") as HTMLInputElement | null)?.focus();
+  });
+
+  function renderNames() {
+    const ns = names();
+    document.querySelectorAll<HTMLElement>("[data-names-ar]").forEach((p) => {
+      const head = p.dataset.head!, tail = p.dataset.tail!;
+      const parts = (ns.length ? ns : ["…", "…", "…"]).map((n, i) => {
+        const frag = document.createDocumentFragment();
+        frag.append(i ? " وَحَضْرَةِ رُوْحِ " : "حَضْرَةِ رُوْحِ ");
+        const bdi = document.createElement("bdi");
+        bdi.className = ns.length ? "t-name" : "";
+        bdi.textContent = n;
+        frag.append(bdi);
+        return frag;
+      });
+      p.replaceChildren(head, ...parts, " ", tail);
+    });
+    document.querySelectorAll<HTMLElement>("[data-names-latin]").forEach((p) => {
+      const head = p.dataset.head!, tail = p.dataset.tail!;
+      const parts = (ns.length ? ns : ["…", "…", "…"]).map((n, i) => {
+        const frag = document.createDocumentFragment();
+        frag.append(i ? ", wa ḫadlrati rûhi " : "ḫadlrati rûhi ");
+        const b = document.createElement("strong");
+        b.className = ns.length ? "t-name" : "";
+        b.textContent = n;
+        frag.append(b);
+        return frag;
+      });
+      p.replaceChildren(head, ...parts, ", ", tail);
+    });
+  }
+
+  // ---- Penghitung bacaan berulang ----
+  function bump(btn: HTMLElement) {
+    const item = btn.closest<HTMLElement>(".t-item")!;
+    const target = Number(item.dataset.count);
+    const valEl = btn.querySelector("[data-counter-value]")!;
+    let v = Number(valEl.textContent) + 1;
+    if (v > target) v = 0;
+    valEl.textContent = String(v);
+    btn.style.setProperty("--p", String((v / target) * 100));
+    const done = v === target;
+    btn.classList.toggle("is-done", done);
+    item.classList.toggle("is-done", done);
+    if ("vibrate" in navigator) navigator.vibrate(done ? [40, 60, 40] : 12);
+    return done;
+  }
+  reader.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-counter]");
+    if (btn) bump(btn);
+  });
+
+  // ---- Progres & daftar isi aktif ----
+  const bar = document.querySelector<HTMLElement>("[data-progress]")!;
+  function updateProgress() {
+    const r = reader.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / r.height));
+    bar.style.transform = `scaleX(${p})`;
+  }
+  addEventListener("scroll", updateProgress, { passive: true });
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")];
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = (en.target as HTMLElement).dataset.section;
+        tocLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.toc === id));
+      }),
+    { rootMargin: "-35% 0px -60% 0px" },
+  );
+  document.querySelectorAll(".t-section").forEach((s) => io.observe(s));
+
+  // ---- Cetak & bagikan ----
+  document.querySelector("[data-print]")!.addEventListener("click", () => print());
+  document.querySelector("[data-share]")!.addEventListener("click", async (e) => {
+    const data = { title: "Bacaan Tahlil Lengkap", text: "Bacaan tahlil Arab, Latin & makna — siap untuk majelis.", url: location.origin + "/tahlilan/" };
+    const btn = e.currentTarget as HTMLButtonElement;
+    try {
+      if (navigator.share) await navigator.share(data);
+      else {
+        await navigator.clipboard.writeText(data.url);
+        const old = btn.innerHTML;
+        btn.textContent = "Tautan tersalin ✓";
+        setTimeout(() => (btn.innerHTML = old), 1800);
+      }
+    } catch {}
+  });
+
+  // ---- Mode majelis: satu bacaan per layar ----
+  const maj = document.querySelector<HTMLElement>("[data-majelis]")!;
+  const stage = maj.querySelector<HTMLElement>("[data-majelis-stage]")!;
+  let idx = 0;
+  let lock: { release(): Promise<void> } | null = null;
+
+  function showSlide() {
+    const list = items();
+    idx = Math.max(0, Math.min(list.length - 1, idx));
+    const src = list[idx];
+    const clone = src.cloneNode(true) as HTMLElement;
+    clone.removeAttribute("id");
+    clone.classList.add("t-slide");
+    stage.replaceChildren(clone);
+    const section = src.closest<HTMLElement>(".t-section")!.querySelector("h2")!.textContent;
+    maj.querySelector("[data-majelis-section]")!.textContent = section;
+    maj.querySelector("[data-majelis-pos]")!.textContent = `${idx + 1} / ${list.length}`;
+    (maj.querySelector("[data-majelis-progress]") as HTMLElement).style.transform = `scaleX(${(idx + 1) / list.length})`;
+    (maj.querySelector("[data-majelis-prev]") as HTMLButtonElement).disabled = idx === 0;
+    const next = maj.querySelector("[data-majelis-next]") as HTMLButtonElement;
+    next.textContent = idx === list.length - 1 ? "Selesai ✓" : "Berikutnya ›";
+    // Penghitung di slide meneruskan klik ke penghitung asli agar angkanya sinkron.
+    // Untuk bacaan berulang, ketukan di mana saja pada layar ikut menghitung.
+    const orig = src.querySelector<HTMLElement>("[data-counter]");
+    stage.classList.toggle("is-countable", !!orig);
+    stage.onclick = orig
+      ? () => {
+          bump(orig);
+          showSlide();
+        }
+      : null;
+    stage.scrollTop = 0;
+  }
+  async function openMajelis() {
+    const list = items();
+    // mulai dari bacaan yang sedang terlihat
+    const mid = list.findIndex((el) => el.getBoundingClientRect().bottom > innerHeight * 0.3);
+    idx = mid > 0 ? mid : 0;
+    maj.hidden = false;
+    root.classList.add("t-majelis-on");
+    showSlide();
+    try {
+      await maj.requestFullscreen?.();
+    } catch {}
+    try {
+      lock = await (navigator as any).wakeLock?.request("screen");
+    } catch {}
+    (maj.querySelector("[data-majelis-next]") as HTMLElement).focus();
+  }
+  function closeMajelis() {
+    const list = items();
+    maj.hidden = true;
+    root.classList.remove("t-majelis-on");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    lock?.release().catch(() => {});
+    lock = null;
+    list[idx]?.scrollIntoView({ block: "center" });
+    list[idx]?.focus({ preventScroll: true });
+  }
+  const go = (d: number) => {
+    if (d > 0 && idx === items().length - 1) return closeMajelis();
+    idx += d;
+    showSlide();
+  };
+  document.querySelectorAll("[data-majelis-open]").forEach((b) => b.addEventListener("click", openMajelis));
+  maj.querySelector("[data-majelis-close]")!.addEventListener("click", closeMajelis);
+  maj.querySelector("[data-majelis-prev]")!.addEventListener("click", () => go(-1));
+  maj.querySelector("[data-majelis-next]")!.addEventListener("click", () => go(1));
+  document.addEventListener("fullscreenchange", () => {
+    // Keluar layar penuh lewat Esc ikut menutup mode majelis.
+    if (!document.fullscreenElement && !maj.hidden) closeMajelis();
+  });
+  addEventListener("keydown", (e) => {
+    if (maj.hidden) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") (e.preventDefault(), go(1));
+    else if (e.key === " ") (e.preventDefault(), stage.onclick ? stage.click() : go(1));
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") (e.preventDefault(), go(-1));
+    else if (e.key === "Escape") closeMajelis();
+  });
+  let sx = 0, sy = 0;
+  stage.addEventListener("touchstart", (e) => ((sx = e.touches[0].clientX), (sy = e.touches[0].clientY)), { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  });
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState === "visible" && !maj.hidden && !lock) {
+      try {
+        lock = await (navigator as any).wakeLock?.request("screen");
+      } catch {}
+    }
+  });
+
+  renderNameInputs();
+  renderNames();
+  applyView();
+</script>

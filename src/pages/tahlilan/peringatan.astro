@@ -1,0 +1,240 @@
+---
+import Tahlil from "../../layouts/Tahlil.astro";
+---
+<Tahlil
+  title="Kalkulator Hari Peringatan Wafat — 3, 7, 40, 100, 1000 Hari & Haul"
+  description="Hitung tanggal tahlilan hari ke-3, 7, 40, 100, mendak, 1000 hari, dan haul lengkap dengan tanggal Hijriah dan pasaran Jawa, lalu simpan ke kalender ponsel."
+  active="peringatan"
+>
+  <section class="shell pr-wrap">
+    <div class="pr-form-col">
+      <span class="eyebrow">HARI PERINGATAN / الذكرى</span>
+      <h1>Mengingat,<br /><em>lalu mendoakan.</em></h1>
+      <p class="intro">Masukkan tanggal wafat. Tanggal majelis tahlil dihitung lengkap dengan Hijriah dan pasaran Jawa.</p>
+
+      <form class="pr-form" data-form>
+        <label class="tb-field">
+          <span>Nama almarhum/almarhumah <small>(opsional)</small></span>
+          <input type="text" name="nama" maxlength="80" autocomplete="off" placeholder="Fulan bin Fulan" />
+        </label>
+        <label class="tb-field">
+          <span>Tanggal wafat</span>
+          <input type="date" name="tanggal" required />
+        </label>
+        <fieldset class="pr-time">
+          <legend>Waktu wafat</legend>
+          <label><input type="radio" name="waktu" value="siang" checked /> <span>Sebelum maghrib</span></label>
+          <label><input type="radio" name="waktu" value="malam" /> <span>Setelah maghrib</span></label>
+        </fieldset>
+        <p class="t-hint">Dalam kalender Hijriah, hari berganti saat maghrib. Wafat setelah maghrib dihitung masuk hari berikutnya.</p>
+      </form>
+
+      <details class="pr-note">
+        <summary>Cara menghitung</summary>
+        <p>Hari wafat dihitung sebagai hari pertama. Jadi hari ke-7 = tanggal wafat + 6 hari, hari ke-40 = + 39 hari, dan seterusnya. <em>Mendak</em> dan <em>haul</em> mengikuti ulang tanggal Hijriah (kalender Umm al-Qura). Majelis tahlil biasanya diadakan pada malam sebelumnya, setelah maghrib.</p>
+        <p>Kebiasaan tiap daerah bisa berbeda satu hari. Ikuti ketetapan keluarga dan tokoh setempat.</p>
+      </details>
+    </div>
+
+    <div class="pr-result" data-result aria-live="polite">
+      <div class="pr-empty" data-empty>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M84 20a42 42 0 1 0 16 64A34 34 0 1 1 84 20z" fill="var(--saffron)" />
+          <circle cx="92" cy="30" r="3" fill="var(--saffron)" />
+          <circle cx="104" cy="52" r="2" fill="var(--saffron)" />
+        </svg>
+        <p>Isi tanggal wafat untuk melihat jadwal peringatan.</p>
+      </div>
+      <div data-filled hidden>
+        <header class="pr-head">
+          <div>
+            <span class="pr-head-label">Wafat</span>
+            <strong data-wafat></strong>
+            <span class="pr-head-hijri" data-wafat-hijri></span>
+          </div>
+          <button class="t-btn t-btn-solid" type="button" data-ics>＋ Simpan ke kalender</button>
+        </header>
+        <ol class="pr-timeline" data-list></ol>
+      </div>
+    </div>
+  </section>
+</Tahlil>
+
+<script>
+  const KEY = "peringatan:v1";
+  const DAY = 864e5;
+  const PASARAN = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
+  const ANCHOR = Date.UTC(1945, 7, 17); // 17 Agustus 1945 = Jumat Legi
+  const HIJRI_MONTHS = ["Muharram", "Safar", "Rabiul Awal", "Rabiul Akhir", "Jumadil Awal", "Jumadil Akhir", "Rajab", "Sya’ban", "Ramadhan", "Syawal", "Dzulqa’dah", "Dzulhijjah"];
+
+  const form = document.querySelector<HTMLFormElement>("[data-form]")!;
+  const list = document.querySelector<HTMLOListElement>("[data-list]")!;
+  const hFmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
+  const gFmt = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const wFmt = new Intl.DateTimeFormat("id-ID", { weekday: "long", timeZone: "UTC" });
+
+  const pasaran = (t: number) => PASARAN[(((Math.round((t - ANCHOR) / DAY)) % 5) + 5) % 5];
+  const hijri = (t: number) => {
+    const p = Object.fromEntries(hFmt.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+    return { d: Number(p.day), m: Number(p.month), y: Number(p.year) };
+  };
+  const hijriText = (t: number) => {
+    const h = hijri(t);
+    return `${h.d} ${HIJRI_MONTHS[h.m - 1]} ${h.y} H`;
+  };
+  // Tanggal Masehi untuk ulang tanggal Hijriah ke-k (haul). Jika tanggal 30 tidak ada, pakai akhir bulan.
+  function hijriAnniversary(start: number, k: number) {
+    const h0 = hijri(start);
+    let best: number | null = null;
+    for (let t = start + (k * 354 - 12) * DAY; t <= start + (k * 355 + 12) * DAY; t += DAY) {
+      const h = hijri(t);
+      if (h.y === h0.y + k && h.m === h0.m) {
+        if (h.d === h0.d) return t;
+        if (h.d < h0.d) best = t;
+      }
+    }
+    return best;
+  }
+
+  type Ev = { key: string; label: string; sub: string; t: number; kind: "hari" | "haul" };
+
+  function compute(dateStr: string, malam: boolean) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const wafat = Date.UTC(y, m - 1, d);
+    const start = wafat + (malam ? DAY : 0); // hari pertama menurut hitungan Hijriah
+    const evs: Ev[] = [
+      { key: "3", label: "Hari ke-3", sub: "Nelung dina", t: start + 2 * DAY, kind: "hari" },
+      { key: "7", label: "Hari ke-7", sub: "Mitung dina", t: start + 6 * DAY, kind: "hari" },
+      { key: "40", label: "Hari ke-40", sub: "Matang puluh", t: start + 39 * DAY, kind: "hari" },
+      { key: "100", label: "Hari ke-100", sub: "Nyatus", t: start + 99 * DAY, kind: "hari" },
+    ];
+    const h1 = hijriAnniversary(start, 1), h2 = hijriAnniversary(start, 2);
+    if (h1) evs.push({ key: "haul1", label: "Haul ke-1", sub: "Mendak pisan · 1 tahun Hijriah", t: h1, kind: "haul" });
+    if (h2) evs.push({ key: "haul2", label: "Haul ke-2", sub: "Mendak pindo · 2 tahun Hijriah", t: h2, kind: "haul" });
+    evs.push({ key: "1000", label: "Hari ke-1000", sub: "Nyewu", t: start + 999 * DAY, kind: "hari" });
+    // Tambahkan haul berikutnya hingga dua haul ke depan dari hari ini.
+    const now = Date.now();
+    for (let k = 3, ahead = 0; k < 120 && ahead < 2; k++) {
+      const t = hijriAnniversary(start, k);
+      if (!t) continue;
+      if (t + DAY < now) continue;
+      evs.push({ key: `haul${k}`, label: `Haul ke-${k}`, sub: "Peringatan tahunan", t, kind: "haul" });
+      ahead++;
+    }
+    return { wafat, start, evs: evs.sort((a, b) => a.t - b.t) };
+  }
+
+  let last: ReturnType<typeof compute> | null = null;
+
+  function render() {
+    const fd = new FormData(form);
+    const tanggal = String(fd.get("tanggal") || "");
+    const malam = fd.get("waktu") === "malam";
+    const nama = String(fd.get("nama") || "").trim();
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ tanggal, malam, nama }));
+    } catch {}
+    const filled = document.querySelector<HTMLElement>("[data-filled]")!;
+    const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) {
+      filled.hidden = true;
+      empty.hidden = false;
+      last = null;
+      return;
+    }
+    last = compute(tanggal, malam);
+    filled.hidden = false;
+    empty.hidden = true;
+    document.querySelector("[data-wafat]")!.textContent =
+      `${nama ? nama + " · " : ""}${gFmt.format(new Date(last.wafat))} ${pasaran(last.wafat)}${malam ? " (malam)" : ""}`;
+    document.querySelector("[data-wafat-hijri]")!.textContent = hijriText(last.start);
+
+    const today = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    let nextMarked = false;
+    list.replaceChildren(
+      ...last.evs.map((ev) => {
+        const li = document.createElement("li");
+        li.className = `pr-ev pr-ev-${ev.kind}`;
+        const past = ev.t < today;
+        const isToday = ev.t === today;
+        if (past) li.classList.add("is-past");
+        if (!past && !nextMarked) {
+          li.classList.add("is-next");
+          nextMarked = true;
+        }
+        const days = Math.round((ev.t - today) / DAY);
+        const rel = isToday ? "Hari ini" : past ? `${-days} hari lalu` : days === 1 ? "Besok" : `${days} hari lagi`;
+        const eve = ev.t - DAY;
+        li.innerHTML = `
+          <span class="pr-dot" aria-hidden="true"></span>
+          <div class="pr-ev-main">
+            <span class="pr-ev-label"></span>
+            <span class="pr-ev-sub"></span>
+          </div>
+          <div class="pr-ev-date">
+            <strong></strong>
+            <span class="pr-ev-hijri"></span>
+            <span class="pr-ev-eve"></span>
+          </div>
+          <span class="pr-ev-rel"></span>`;
+        li.querySelector(".pr-ev-label")!.textContent = ev.label;
+        li.querySelector(".pr-ev-sub")!.textContent = ev.sub;
+        li.querySelector(".pr-ev-date strong")!.textContent = `${gFmt.format(new Date(ev.t))} · ${pasaran(ev.t)}`;
+        li.querySelector(".pr-ev-hijri")!.textContent = hijriText(ev.t);
+        li.querySelector(".pr-ev-eve")!.textContent = `Majelis: ${wFmt.format(new Date(eve))} malam (malam ${wFmt.format(new Date(ev.t))} ${pasaran(ev.t)})`;
+        li.querySelector(".pr-ev-rel")!.textContent = rel;
+        return li;
+      }),
+    );
+  }
+
+  // ---- Ekspor kalender (.ics) ----
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const icsDate = (t: number) => {
+    const d = new Date(t);
+    return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
+  };
+  const esc = (s: string) => s.replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  document.querySelector("[data-ics]")!.addEventListener("click", () => {
+    if (!last) return;
+    const nama = String(new FormData(form).get("nama") || "").trim();
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ichwanul.com//Tahlilan//ID", "CALSCALE:GREGORIAN"];
+    for (const ev of last.evs) {
+      const eve = ev.t - DAY;
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:${icsDate(last.start)}-${ev.key}@ichwanul.com`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${icsDate(ev.t)}`,
+        `DTEND;VALUE=DATE:${icsDate(ev.t + DAY)}`,
+        `SUMMARY:${esc(`Tahlil ${ev.label.toLowerCase()}${nama ? " — " + nama : ""}`)}`,
+        `DESCRIPTION:${esc(`${ev.sub}. ${hijriText(ev.t)}, ${pasaran(ev.t)}. Majelis biasanya ${wFmt.format(new Date(eve))} malam setelah maghrib.\nBacaan: https://ichwanul.com/tahlilan/`)}`,
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "TRIGGER:-PT12H",
+        `DESCRIPTION:${esc(`Besok ${ev.label.toLowerCase()}`)}`,
+        "END:VALARM",
+        "END:VEVENT",
+      );
+    }
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `peringatan-${nama ? nama.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "tahlil"}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (saved.tanggal) (form.elements.namedItem("tanggal") as HTMLInputElement).value = saved.tanggal;
+    if (saved.nama) (form.elements.namedItem("nama") as HTMLInputElement).value = saved.nama;
+    if (saved.malam) (form.querySelector('input[value="malam"]') as HTMLInputElement).checked = true;
+  } catch {}
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  render();
+</script>

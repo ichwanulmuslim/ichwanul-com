@@ -16,6 +16,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
         subtitle: "Software engineering, arsitektur sistem, integrasi API.",
       },
     },
+    {
+      params: { slug: "tahlilan" },
+      props: {
+        eyebrow: "TAHLILAN · TASBIH · HARI PERINGATAN",
+        title: "Bacaan tahlil, dibaca bersama.",
+        subtitle: "Arab, Latin & makna — susunan NU Online.",
+      },
+    },
     ...projects.map((p) => ({
       params: { slug: p.id },
       props: {

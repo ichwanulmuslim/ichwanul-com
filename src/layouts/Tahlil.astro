@@ -1,0 +1,47 @@
+---
+import "../styles/tahlil.css";
+import Site from "./Site.astro";
+import { TAHLIL_SOURCE } from "../data/tahlil";
+
+interface Props {
+  title: string;
+  description: string;
+  active: "bacaan" | "tasbih" | "peringatan";
+  jsonLd?: Record<string, unknown>[];
+}
+const { title, description, active, jsonLd } = Astro.props;
+const tabs = [
+  { id: "bacaan", href: "/tahlilan/", label: "Bacaan tahlil", ar: "التهليل" },
+  { id: "tasbih", href: "/tahlilan/tasbih/", label: "Tasbih digital", ar: "السبحة" },
+  { id: "peringatan", href: "/tahlilan/peringatan/", label: "Hari peringatan", ar: "الذكرى" },
+];
+---
+<Site title={title} description={description} image="/og/tahlilan.png" jsonLd={jsonLd}>
+  <div class="tahlil-app" data-app={active}>
+    <nav class="shell t-tabs" aria-label="Menu Tahlilan">
+      <a class="t-tabs-home" href="/tahlilan/" aria-label="Tahlilan, beranda">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 2l2.6 3.8L19 4.9l-.9 4.5L22 12l-3.9 2.6.9 4.5-4.4-.9L12 22l-2.6-3.9-4.5.9.9-4.5L2 12l3.8-2.6-.9-4.5 4.5.9z" fill="currentColor" />
+        </svg>
+        <span>Tahlilan</span>
+      </a>
+      <div class="t-tabs-list">
+        {tabs.map((t) => (
+          <a href={t.href} aria-current={t.id === active ? "page" : undefined}>
+            <span class="t-tab-ar" lang="ar">{t.ar}</span>
+            {t.label}
+          </a>
+        ))}
+      </div>
+    </nav>
+    <slot />
+    <aside class="shell t-source">
+      <p>
+        Teks Arab dan Latin bacaan tahlil bersumber dari
+        <a href={TAHLIL_SOURCE.url}>{TAHLIL_SOURCE.name} ↗</a>
+        (Nahdlatul Ulama). Makna ringkas ditulis ulang agar mudah dipahami; untuk terjemah lengkap, silakan baca di sumbernya.
+      </p>
+      <span>Diselaraskan {TAHLIL_SOURCE.fetchedAt}</span>
+    </aside>
+  </div>
+</Site>

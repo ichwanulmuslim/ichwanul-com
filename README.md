@@ -61,3 +61,12 @@ Workflow ada di `.github/workflows/deploy.yml`; isi secret yang disebut di bagia
 ## Maskot & ikon
 - `src/components/Kibo.astro` — maskot Kibo, `mood`: `wave` | `happy` | `think` | `sleep`.
 - `src/components/BrandIcon.astro` + `public/favicon.svg` — ikon merek. Setelah mengubah favicon, jalankan `npm run icons`.
+
+## Tahlilan (`/tahlilan/`)
+
+Sub-aplikasi bacaan tahlil: `/tahlilan/` (bacaan + mode majelis), `/tahlilan/tasbih/`, `/tahlilan/peringatan/`.
+
+- Teks Arab & Latin: `src/data/tahlil-nu.json`, diambil dari https://quran.nu.or.id/tahlil dengan `npm run sync:tahlil`. Periksa diff sebelum commit.
+- Judul, bagian, jumlah ulangan, dan makna ringkas: `src/data/tahlil.ts` (ditulis sendiri, bukan salinan terjemah NU). Bila NU menambah bacaan, skrip/bangun akan gagal sampai nomornya diberi metadata di sini.
+- Gaya: `src/styles/tahlil.css`; tata letak bersama: `src/layouts/Tahlil.astro`.
+- Nama almarhum, pengaturan, hitungan tasbih, dan tanggal wafat hanya disimpan di `localStorage` perangkat pengguna.
