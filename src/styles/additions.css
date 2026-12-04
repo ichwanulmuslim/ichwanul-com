@@ -533,3 +533,7 @@
   height: 76px;
   border-radius: 22px;
 }
+
+.header nav a {
+  white-space: nowrap;
+}

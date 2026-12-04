@@ -23,13 +23,12 @@ export const WA_GENERAL = wa(
 );
 
 export const NAV = [
-  { href: "/#work", label: "Proyek" },
-  { href: "/projects/", label: "Semua proyek" },
+  { href: "/#layanan", label: "Layanan" },
   { href: "/#daily", label: "Jadwal salat" },
-  { href: "https://quran.nu.or.id/", label: "Baca Al-Qur’an", external: true },
-  { href: "/#ibadah", label: "Panduan ibadah" },
-  { href: "/doa/", label: "Kumpulan doa" },
+  { href: "/doa/", label: "Doa" },
+  { href: "/kitab/", label: "Kitab" },
   { href: "/tahlilan/", label: "Tahlilan" },
+  { href: "/#work", label: "Proyek" },
   { href: SITE.blog, label: "Tulisan", external: true },
   { href: "/#konsultasi", label: "Konsultasi" },
 ];

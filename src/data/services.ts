@@ -3,6 +3,7 @@
 import { DOA_CATEGORIES, DOA_TOTAL } from "./doa";
 import { TAHLIL } from "./tahlil";
 import { YASIN } from "./yasin";
+import { KITAB_STATS } from "./kitab";
 
 export type Service = {
   id: string;
@@ -46,7 +47,6 @@ export const SERVICES: Service[] = [
     tone: "saffron",
     group: "harian",
     meta: `${DOA_TOTAL} doa · ${DOA_CATEGORIES.length} kategori`,
-    badge: "Baru",
   },
   {
     id: "tasbih",
@@ -103,6 +103,18 @@ export const SERVICES: Service[] = [
     group: "belajar",
     meta: "quran.nu.or.id",
     external: true,
+  },
+  {
+    id: "kitab",
+    title: "Kitab Kuning Digital",
+    arabic: "المكتبة",
+    text: "Indeks kitab tafsir, hadits, fiqih, hingga tasawuf, dengan judul Arab dan tautan terjemahnya.",
+    href: "/kitab/",
+    icon: "book",
+    tone: "saffron",
+    group: "belajar",
+    meta: `${KITAB_STATS.total} kitab · 2 sumber`,
+    badge: "Baru",
   },
   {
     id: "panduan",

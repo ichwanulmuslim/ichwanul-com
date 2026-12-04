@@ -1,0 +1,328 @@
+---
+import Layanan from "../../layouts/Layanan.astro";
+import AppIcon from "../../components/AppIcon.astro";
+import { BIDANG, KITAB, KITAB_SOURCES, KITAB_STATS as S, KITAB_SYNCED, KOREKSI, type Kitab } from "../../data/kitab";
+import { KKD_APPS, KKD_CATALOG, SITE } from "../../data/site";
+
+const SITE_NAME = { tk: "TerjemahKitab", ak: "Alkhoirot" } as const;
+const bidangOf = Object.fromEntries(BIDANG.map((b) => [b.id, b]));
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[’‘'`ʼ]/g, "")
+    .replace(/[-–—/:.,()]/g, " ")
+    .replace(/\s+/g, " ");
+const groups = (k: Kitab) =>
+  (["tk", "ak"] as const)
+    .map((site) => ({ site, list: k.sources.filter((s) => s.site === site) }))
+    .filter((g) => g.list.length);
+const fmtDate = new Date(KITAB_SYNCED).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+const description = `Indeks ${S.total} kitab kuning — ${BIDANG.slice(0, 6)
+  .map((b) => b.name.split(" ")[0].toLowerCase())
+  .join(", ")} — dari TerjemahKitab.com dan Alkhoirot.org, dengan judul Arab yang diperiksa ulang dan aplikasi Kitab Kuning Digital.`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Kitab Kuning Digital — Indeks Kitab",
+    url: `${SITE.url}/kitab/`,
+    inLanguage: "id",
+    description,
+    isBasedOn: [KITAB_SOURCES.terjemahkitab.url, KITAB_SOURCES.alkhoirot.url],
+  },
+];
+---
+<Layanan title="Kitab Kuning Digital — Indeks Kitab & Terjemah | ichwanul" description={description} image="/og/kitab.png" jsonLd={jsonLd}>
+  <section class="shell t-hero k-hero">
+    <div class="t-hero-copy">
+      <span class="eyebrow">KITAB KUNING DIGITAL / المكتبة</span>
+      <h1>Khazanah kitab kuning,<br /><em>dalam satu indeks.</em></h1>
+      <p class="intro">
+        {S.total} kitab dari katalog TerjemahKitab.com dan rekap Alkhoirot.org — tafsir, hadits, fiqih, nahwu, hingga
+        tasawuf. Judul Arab diperiksa ulang, tautan diuji satu per satu, lalu diarahkan ke situs penerjemahnya.
+      </p>
+      <label class="d-search">
+        <AppIcon name="search" size={20} />
+        <input type="search" placeholder="Cari kitab, pengarang, atau judul Arab…" data-k-search autocomplete="off" aria-label="Cari kitab" />
+        <kbd>/</kbd>
+      </label>
+      <dl class="t-stats">
+        <div><dt>Kitab</dt><dd>{S.total}</dd></div>
+        <div><dt>Judul Arab</dt><dd>{S.withAr}</dd></div>
+        <div><dt>Ada PDF</dt><dd>{S.pdf}</dd></div>
+      </dl>
+    </div>
+    <div class="k-hero-art" aria-hidden="true">
+      <span class="k-spine s1">فقه</span>
+      <span class="k-spine s2">تفسير</span>
+      <span class="k-spine s3">حديث</span>
+      <span class="k-spine s4">نحو</span>
+      <span class="k-spine s5">تصوف</span>
+      <span class="k-shelf"></span>
+    </div>
+  </section>
+
+  <section class="shell k-apps" aria-labelledby="k-apps-title">
+    <div class="k-apps-head">
+      <div>
+        <h2 id="k-apps-title" class="d-label">Aplikasi Kitab Kuning Digital</h2>
+        <p>Baca kitab pilihan langsung di Android, karya tim Kitab Kuning Digital.</p>
+      </div>
+      <div class="k-apps-links">
+        <a class="t-btn" href="/projects/kitab-kuning-digital/">Tentang proyek</a>
+        <a class="t-btn" href={KKD_CATALOG}>Semua di Google Play <AppIcon name="external" size={14} /></a>
+      </div>
+    </div>
+    <div class="k-app-grid">
+      {KKD_APPS.map((app, i) => (
+        <a class={`k-app tone-${["emerald", "gold", "rubric"][i % 3]}`} href={app.href}>
+          <span class="k-app-mono" lang="ar" dir="rtl">{app.monogram}</span>
+          <span class="k-app-body">
+            <strong>{app.title}</strong>
+            <span><AppIcon name="phone" size={14} /> Android · Google Play</span>
+          </span>
+          <AppIcon name="external" size={16} class="k-app-go" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <div class="t-toolbar k-toolbar" data-toolbar>
+    <div class="shell t-toolbar-inner k-filters">
+      <div class="k-seg" role="group" aria-label="Sumber">
+        <button type="button" data-src="all" aria-pressed="true">Semua</button>
+        <button type="button" data-src="tk" aria-pressed="false">TerjemahKitab</button>
+        <button type="button" data-src="ak" aria-pressed="false">Alkhoirot</button>
+      </div>
+      <label class="t-switch"><input type="checkbox" data-pdf /> <span>Ada PDF</span></label>
+      <span class="k-count" data-k-count aria-live="polite">{S.total} kitab</span>
+    </div>
+  </div>
+
+  <section class="shell k-index" aria-label="Daftar kitab">
+    <nav class="k-chips" aria-label="Bidang">
+      <button type="button" data-b="all" aria-pressed="true">Semua <span>{S.total}</span></button>
+      {S.perBidang.filter((b) => b.total).map((b) => (
+        <button type="button" class={`tone-${b.tone}`} data-b={b.id} aria-pressed="false">
+          <AppIcon name={b.icon} size={15} /> {b.name} <span>{b.total}</span>
+        </button>
+      ))}
+    </nav>
+
+    <ol class="k-list" data-k-list>
+      {KITAB.map((k) => {
+        const b = bidangOf[k.bidang];
+        const pdf = k.sources.some((s) => s.pdf);
+        const arText = k.sources.some((s) => s.arabic);
+        const sites = [...new Set(k.sources.map((s) => s.site))];
+        return (
+          <li
+            class={`k-item tone-${b.tone}`}
+            id={k.id}
+            data-b={k.bidang}
+            data-s={sites.join(" ")}
+            data-pdf={pdf ? "1" : undefined}
+            data-q={norm(`${k.name} ${k.author ?? ""} ${b.name}`) + " " + (k.ar ?? "").replace(/[\u064B-\u065F\u0670]/g, "")}
+          >
+            <div class="k-item-head">
+              <span class="k-bidang"><AppIcon name={b.icon} size={13} /> {b.name}</span>
+              {k.juz > 1 && <span class="k-tag">{k.juz} juz</span>}
+            </div>
+            {k.ar ? (
+              <p class="k-ar" lang="ar" dir="rtl" title={k.arSrc === "kurasi" ? "Judul Arab dari kurasi ichwanul.com" : k.arSrc === "koreksi" ? "Judul Arab dikoreksi" : "Judul Arab dari sumber"}>{k.ar}</p>
+            ) : (
+              <p class="k-ar k-ar-none" aria-hidden="true">—</p>
+            )}
+            <h3 class="k-name">{k.name}</h3>
+            {k.author && <p class="k-author">{k.author}</p>}
+            <div class="k-badges">
+              {pdf && <span class="k-badge k-badge-pdf"><AppIcon name="download" size={12} /> PDF</span>}
+              {arText && <span class="k-badge">Teks Arab</span>}
+              {k.arSrc === "koreksi" && <span class="k-badge k-badge-fix">Judul dikoreksi</span>}
+            </div>
+            <div class="k-links">
+              {groups(k).map(({ site, list }) =>
+                list.length === 1 ? (
+                  <a class={`k-src k-src-${site}`} href={list[0].url}>
+                    {SITE_NAME[site]} <AppIcon name="external" size={13} />
+                  </a>
+                ) : (
+                  <details class={`k-src-more k-src-${site}`}>
+                    <summary>{SITE_NAME[site]} · {list.length} bagian</summary>
+                    <div>
+                      {list.map((s, i) => <a href={s.url}>{s.label ?? `Bagian ${i + 1}`}</a>)}
+                    </div>
+                  </details>
+                ),
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="k-empty" data-k-empty hidden>Tidak ada kitab yang cocok. Coba kata lain, atau ejaan lain (mis. “sholihin” / “shalihin”).</p>
+  </section>
+
+  <section class="shell k-rekap" aria-labelledby="k-rekap-title">
+    <div class="k-rekap-grid">
+      <div>
+        <h2 id="k-rekap-title" class="d-label">Rekap per sumber</h2>
+        <div class="k-table-wrap">
+          <table class="k-table">
+            <thead>
+              <tr><th scope="col">Bidang</th><th scope="col">TerjemahKitab</th><th scope="col">Alkhoirot</th><th scope="col">Gabungan</th></tr>
+            </thead>
+            <tbody>
+              {S.perBidang.filter((b) => b.total).map((b) => (
+                <tr class={`tone-${b.tone}`}>
+                  <th scope="row"><span class="k-dot"></span>{b.name}</th>
+                  <td>{b.tk || "–"}</td>
+                  <td>{b.ak || "–"}</td>
+                  <td><strong>{b.total}</strong></td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Jumlah kitab</th><td>{S.tk}</td><td>{S.ak}</td><td><strong>{S.total}</strong></td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="k-note">
+          {S.both} kitab tersedia di kedua situs. Alkhoirot.org: {S.akPosts} artikel berlabel “Kitab” digabung per kitab
+          (artikel per juz/bab disatukan; daftar, buku umum, dan terjemahan berbahasa Inggris tidak dihitung).
+        </p>
+      </div>
+
+      <div class="k-valid">
+        <h2 class="d-label">Hasil validasi · {fmtDate}</h2>
+        <ul class="k-checks">
+          <li><AppIcon name="check" size={16} /><span><strong>{S.tkPages} halaman</strong> TerjemahKitab dibuka satu per satu — {S.tkBroken ? `${S.tkBroken} tautan rusak` : "semua aktif"}.</span></li>
+          <li><AppIcon name="check" size={16} /><span><strong>{S.arSumber}</strong> judul Arab dari sumber lolos pemeriksaan (huruf, bentuk glif, nama orang yang tersasar).</span></li>
+          <li><AppIcon name="check" size={16} /><span><strong>{S.arKoreksi}</strong> judul Arab dikoreksi — ejaan, nomor juz, atau judul yang tertukar.</span></li>
+          <li><AppIcon name="check" size={16} /><span><strong>{S.arKurasi}</strong> judul Arab ditambahkan dari kurasi manual untuk kitab yang sumbernya tanpa huruf Arab.</span></li>
+          <li><AppIcon name="spark" size={16} /><span><strong>{S.total - S.withAr}</strong> kitab dibiarkan tanpa judul Arab karena judul aslinya belum dapat dipastikan.</span></li>
+        </ul>
+        {KOREKSI.length > 0 && (
+          <details class="k-fixes">
+            <summary>Lihat {KOREKSI.length} koreksi</summary>
+            <ul>
+              {KOREKSI.map((c) => (
+                <li>
+                  <a href={c.url}>{c.name}</a>
+                  {c.before && <span class="k-fix-ar" lang="ar" dir="rtl"><del>{c.before}</del></span>}
+                  {c.after && <span class="k-fix-ar" lang={/[؀-ۿ]/.test(c.after) ? "ar" : undefined} dir="auto"><ins>{c.after}</ins></span>}
+                  <small>{c.note}</small>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <p slot="source">
+    Katalog disusun dari <a href={KITAB_SOURCES.terjemahkitab.url}>{KITAB_SOURCES.terjemahkitab.name} ↗</a>
+    ({KITAB_SOURCES.terjemahkitab.publisher}) dan <a href={KITAB_SOURCES.alkhoirot.url}>{KITAB_SOURCES.alkhoirot.name} ↗</a>
+    (Pondok Pesantren Al-Khoirot). Isi terjemah dan berkas PDF adalah karya masing-masing penerbit dan penerjemah, sehingga
+    tidak disalin di sini — buka tautan untuk membaca atau mengunduh. Diperbarui {fmtDate}.
+  </p>
+</Layanan>
+
+<script>
+  const list = document.querySelector<HTMLOListElement>("[data-k-list]")!;
+  const items = [...list.querySelectorAll<HTMLLIElement>(".k-item")];
+  const input = document.querySelector<HTMLInputElement>("[data-k-search]")!;
+  const count = document.querySelector<HTMLElement>("[data-k-count]")!;
+  const empty = document.querySelector<HTMLElement>("[data-k-empty]")!;
+  const pdf = document.querySelector<HTMLInputElement>("[data-pdf]")!;
+  const state = { b: "all", src: "all" };
+
+  // Ejaan Latin kitab sangat beragam (sholihin/shalihin, dz/dh/z): bandingkan kerangkanya.
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[’‘'`ʼ]/g, "")
+      .replace(/[-–—/:.,()]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  // Kerangka konsonan per kata: sholihin = shalihin = salihin, riyadus = riyadhus.
+  const loose = (s: string) =>
+    norm(s)
+      .split(" ")
+      .map((w) =>
+        w
+          .replace(/(ah|at|atu[lnsrdzt]|atusy|atuts)$/, "a") // ta marbuthah: safinah = safinatun
+          .replace(/(dz|dh|dl|zh|z)/g, "d")
+          .replace(/(sy|sh|ts|ch)/g, "s")
+          .replace(/th/g, "t")
+          .replace(/kh/g, "h")
+          .replace(/q/g, "k")
+          .replace(/(?<=.)[aiueo]/g, "")
+          .replace(/(.)\1+/g, "$1"),
+      )
+      .filter(Boolean)
+      .join(" ");
+  const hay = items.map((li) => " " + loose(li.dataset.q ?? "") + " " + (li.dataset.q ?? "") + " ");
+
+  function apply() {
+    const raw = input.value.trim().replace(/[\u064B-\u065F\u0670]/g, "");
+    // Huruf Arab dicari apa adanya. Huruf Latin lewat kerangka konsonan: kata pendek harus
+    // sama persis, kata yang lebih panjang boleh berupa awalan (sedang diketik).
+    const arabic = /[\u0600-\u06FF]/.test(raw);
+    const words = arabic ? [] : loose(raw).split(" ").filter(Boolean);
+    const hit = (i: number) =>
+      arabic
+        ? hay[i].includes(raw)
+        : words.every((w) => words.length && (w.length >= 3 ? hay[i].includes(" " + w) : hay[i].includes(" " + w + " ")));
+    let n = 0;
+    items.forEach((li, i) => {
+      const ok =
+        (state.b === "all" || li.dataset.b === state.b) &&
+        (state.src === "all" || (li.dataset.s ?? "").includes(state.src)) &&
+        (!pdf.checked || li.dataset.pdf === "1") &&
+        (!raw || hit(i));
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    count.textContent = `${n} kitab`;
+    empty.hidden = n > 0;
+  }
+  const press = (sel: string, attr: string, val: string) =>
+    document.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === val)));
+
+  document.querySelectorAll<HTMLButtonElement>(".k-chips button").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      state.b = btn.dataset.b!;
+      press(".k-chips button", "b", state.b);
+      apply();
+    }),
+  );
+  document.querySelectorAll<HTMLButtonElement>(".k-seg button").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      state.src = btn.dataset.src!;
+      press(".k-seg button", "src", state.src);
+      apply();
+    }),
+  );
+  pdf.addEventListener("change", apply);
+  input.addEventListener("input", apply);
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !(e.target as HTMLElement).closest("input, textarea")) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+  const q = new URLSearchParams(location.search);
+  if (q.get("q")) input.value = q.get("q")!;
+  if (q.get("sumber") === "alkhoirot" || q.get("sumber") === "terjemahkitab") {
+    state.src = q.get("sumber") === "alkhoirot" ? "ak" : "tk";
+    press(".k-seg button", "src", state.src);
+  }
+  apply();
+</script>

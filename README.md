@@ -18,6 +18,7 @@ ichwanul.com/
 | `npm run deploy` | Build + salin + unggah ke server (alias SSH `cpanel-kitab`) |
 | `npm run new:project -- "Nama Proyek"` | Buat file proyek baru (draf) |
 | `npm run sync:nu` | Ambil ulang teks tahlil, Yasin, dan doa dari Quran NU Online |
+| `npm run sync:kitab` | Sisir ulang katalog kitab (terjemahkitab.com + alkhoirot.org) dan periksa tautannya |
 | `npm run icons` | Buat ulang ikon PWA dari `public/favicon.svg` |
 
 ## Menambah / mengubah proyek
@@ -81,4 +82,11 @@ Sub-aplikasi bacaan tahlil: `/tahlilan/` (bacaan + mode majelis), `/tahlilan/yas
 - Terjemah hanya disimpan untuk doa yang bersumber dari ayat Al-Qur’an (terjemah Kemenag RI). Arti doa lainnya milik NU Online dan ditautkan, tidak disalin.
 - Ikon, warna, dan deskripsi kategori: `CATEGORY_META` di `src/data/doa.ts` (kategori baru dari NU perlu ditambahkan di sini).
 - Halaman: `src/pages/doa/index.astro` (cari + kategori) dan `src/pages/doa/[kategori].astro`; tata letak `src/layouts/Layanan.astro`; gaya `src/styles/layanan.css`.
+
+## Kitab Kuning Digital (`/kitab/`)
+
+- Data: `src/data/kitab-index.json`, hasil `npm run sync:kitab` (± 1,5 menit; `KITAB_FAST=1` untuk memakai ulang hasil cek terjemahkitab.com). Skrip membuka setiap halaman terjemahkitab.com (status, ada PDF, ada teks Arab) dan membaca kepala setiap artikel berlabel "Kitab" di alkhoirot.org (nama, judul Arab, pengarang, bidang).
+- Hanya metadata katalog yang disimpan; isi terjemah dan PDF tetap di situs penerbitnya dan ditautkan.
+- Kurasi manual di `src/data/kitab-kurasi.ts`: judul Arab untuk kitab yang sumbernya tanpa huruf Arab (`RAW`), perbaikan ejaan (`ORTHO`), koreksi per artikel (`FIXES`), dan artikel yang bukan kitab (`EXCLUDE`). Kitab yang judul aslinya meragukan sengaja dibiarkan tanpa judul Arab.
+- Penggabungan dua sumber, bidang, dan statistik: `src/data/kitab.ts`. Halaman: `src/pages/kitab/index.astro`, gaya di `src/styles/layanan.css` (kelas `k-*`).
 

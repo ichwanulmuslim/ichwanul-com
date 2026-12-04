@@ -33,6 +33,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
       },
     },
     {
+      params: { slug: "kitab" },
+      props: {
+        eyebrow: "KITAB KUNING DIGITAL · INDEKS KITAB",
+        title: "Khazanah kitab kuning, dalam satu indeks.",
+        subtitle: "TerjemahKitab.com & Alkhoirot.org — judul Arab diperiksa ulang.",
+      },
+    },
+    {
       params: { slug: "doa" },
       props: {
         eyebrow: "KUMPULAN DOA · ARAB & LATIN",

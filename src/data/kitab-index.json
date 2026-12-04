@@ -1,0 +1,7515 @@
+{
+ "synced": "2026-12-04",
+ "sources": {
+  "terjemahkitab": {
+   "name": "TerjemahKitab.com",
+   "url": "https://terjemahkitab.com/",
+   "publisher": "PT Pustaka Tarjamah Turats Arabi"
+  },
+  "alkhoirot": {
+   "name": "Alkhoirot.org",
+   "url": "https://www.alkhoirot.org/"
+  }
+ },
+ "report": {
+  "terjemahkitabPages": 376,
+  "terjemahkitabBooks": 292,
+  "terjemahkitabBroken": [],
+  "terjemahkitabWithArabic": 115,
+  "terjemahkitabWithPdf": 188,
+  "alkhoirotPosts": 201,
+  "alkhoirotArabicOk": 55,
+  "alkhoirotArabicReview": [],
+  "alkhoirotNoArabic": [
+   "Al-Majmuk Syarah Muhadzab",
+   "Aqidatul Awam",
+   "Nurud Dholam Syarah Aqidatul Awam",
+   "Sullamut Taufiq",
+   "Al-Tahzhib",
+   "Mukhtashar Al-Khiraqi",
+   "Al-Mustashfa min Ilm al-Ushul karya Imam Ghazali",
+   "Kutub Keempat: Hukum Pelaku Ijtihad yaitu Mujtahid | Al-Mustashfa",
+   "Kutub Ketiga: Cara Mengelola Hukum dari Dari Sumber-Sumber Asal | Al-Mustashfa",
+   "Kutub Kedua: Dalil-Dalil Hukum Syariah | Al-Mustasfha",
+   "Free Islamic Books Download in English",
+   "Tafsir Jalalain",
+   "Daftar Kitab Pesantren Salaf dan Modern",
+   "Al-Yaqut Al-Nafis Fi Madzhabi Ibni Idris",
+   "Tafsirul Ahlam",
+   "Ilmu Sharaf bagi Pemula",
+   "Al-Jawahir fi Tafsir al-Quran al-Karim atau Tafsir",
+   "101 Hadits Budi Luhur",
+   "Sejarah dan Perkembangan Ilmu Tafsir Abdul Mun'in Al-Nimr",
+   "Ilmu Tafsir",
+   "Daftar Buku Islam dan Umum",
+   "Hizib Nashor Arab",
+   "Durratun Nashihin",
+   "Idhotun Nasyi'in",
+   "Mirqatus Suud Syarah Sulam Taufiq",
+   "Sullam Munajat",
+   "Mutammimah",
+   "Lubbul Ushul",
+   "Ilmu Ushul Fiqih Abdul Wahab Khalaf",
+   "Jam'ul Jawamik",
+   "Al-Waraqat fil Ushul",
+   "Musthalah Hadits",
+   "Al-Faraidul Bahiyyah",
+   "Mabadi Awaliyah Kaidah Fikih dan Ushul Fiqh",
+   "Wasiyatul Musthofa",
+   "Haul al-Ihtifal bi Dzikra Maulid al-Nabawi",
+   "Maulid Simtudduror",
+   "Maulid Barzanji",
+   "Ihya Ulumuddin",
+   "Minhajut Thalibin",
+   "Al-Amtsilah al-Tashrifiyah",
+   "Ratib ar-Rifa'i Teks Arab Latin dan Terjemah",
+   "Raudhatuth Thalibin",
+   "Kifayatul Awam",
+   "Tafsir At-Tahrir wat Tanwir",
+   "Tafsir al-Baghawi atau Ma’alim al-Tanzil",
+   "Khulasoh Nurul Yaqin fi Sirah Sayyid Al-Mursalin",
+   "Kawakib Mutammimah",
+   "Tafsîr ath-Thabari",
+   "Buku Terputusnya Nasab Habib Kepada Nabi Muhammad Oleh Kyai Imaduddin",
+   "Menakar kesahihan Nasab Habib di Indonesia",
+   "Tafsir Al-Alzhar",
+   "Fathul Wahab",
+   "Al-Itqan fi Ulumil Quran",
+   "Al-Iqna’",
+   "Nashoihud Diniyah",
+   "Tuntunan Shalat Lengkap",
+   "Bacaan Ratib Al Haddad Arab dan Terjemahnya",
+   "Jawahirul Kalamiyah",
+   "Qasidah Burdah",
+   "Nashaihul Ibad",
+   "Matan Kailani",
+   "Al-Munqidz Minad Dhalal al-Ghazali",
+   "Alfiyah ibnu Malik",
+   "Tajwid Tuhfatul Athfal",
+   "Book: Legal Maxims of Islamic Jurisprudence",
+   "Doa Sehari-Hari dari al-Quran dan Sunnah",
+   "Khulasoh Nurul Yaqin fi Sirah Sayyid Al-Mursalin",
+   "Al-Quran Arabic English",
+   "Tafsir Ibnu Abbas al-Musamma Shahifah Ali bin Abi",
+   "Minhajul ‘Abidin",
+   "Kimiya al-Sa'adah",
+   "Jami'us Shaghir",
+   "Asybah wan Nadhair",
+   "Miftah Daris Saadah",
+   "Maulid Diba'",
+   "Tibyan Nawawi",
+   "Islamic Sharia: Theology and Jurisprudence",
+   "Qotrun Nada",
+   "Buku 18 Kitab Abad 3 sd 13 Putuskan Nasab Habib",
+   "Manuskrip Palsu Andalan Kaum Habib",
+   "Qomi'ut Tughyan",
+   "Al-Kabair",
+   "Ahlal Musamaroh fi Hikayati Auliya il al-Asyarah",
+   "Mabadi Fiqih Juz 2",
+   "Mabadi Fiqih Juz 1",
+   "Mabadi Fiqih Juz 1",
+   "Qowaidul I’lal",
+   "Al-Quran bahasa Indonesia dan Melayu",
+   "Maroqil 'Ubudiyah: Syarah Bidayatul Hidayah",
+   "Mabadiul Fiqhiyyah Juz 3",
+   "Sahih Bukhari",
+   "Bidayatul Mujtahid",
+   "Sahih Muslim",
+   "Buku Guruku Orang-orang dari Pesantren",
+   "Matan al-Baiquniyah",
+   "Al-Muhalla Ibnu Hazm",
+   "Kitab Metode Amtsilati Cara Mudah Membaca Kitab Kuning",
+   "Tafsir Al-Furqan",
+   "Tafsir Hidayatul Insan Bi Tafsir Alquran",
+   "Adabul Alim wal Muta'allim Etika Sosial Guru dan Murid",
+   "Risalah Muawanah",
+   "Tahafut al-Falasifah",
+   "Al-Ajurumiyah English Translation Arabic Grammar",
+   "Tahafut al-Tahafut Ibnu Rushdi",
+   "Fiqih",
+   "Tafsir Nurul Quran : sebuah tafsir sederhana menuju cahaya",
+   "Durusul Lughat Al-Arabiyah",
+   "Tafsir Fathul Qadir",
+   "Tafsir Fi Zhilalil Quran",
+   "Alala Tanalul ‘Ilma",
+   "Aunul Ma'bud Syarah Sunan Abu Dawud",
+   "Sirah Ibnu Hisyam",
+   "Tuhfatul Ahwadzi Syarah Sunan Tirmidzi",
+   "Zadul Ma'ad",
+   "Tafsir al-Ibriz",
+   "Al-Mughni Ibnu Qudamah",
+   "Tafsir Al-Qurthubi",
+   "Tafsir An-Nur",
+   "Tafsir al-Mishbah",
+   "Tafsir Qur'an Karim",
+   "Al-Mustadrak 'ala al-Sahihain",
+   "Al-Adzkar Nawawi",
+   "Buku Membongkar Skandal Ilmiyah sejarah dan Genealogi Ba’alwi",
+   "Ayyuhal Walad Imam Ghazali",
+   "Irsyadul Ibad",
+   "Uqudul Lujain",
+   "Fathul Izar",
+   "Download Kitab Kurikulum Bahasa Arab LIPIA",
+   "Husunul Hamidiyah",
+   "Ilmu Arudh Mukhtashar Syafi ala Matan Kafi",
+   "Jauharul Maknun",
+   "Ushfuriyah",
+   "Balaghah Wadhihah",
+   "Al-Akhlaq lil Banin Juz 4",
+   "Hasyiyah Ad Dasuqi Ala Ummil Barohin",
+   "Al-Akhlaq lil Banin Juz 3",
+   "Ilmu Balaghah",
+   "Metodologi Imam Syafi'i tentang Tafsir Al-Quran",
+   "Ilmu Falak dan Hisab Praktis",
+   "Tafsir Al-Munir",
+   "Profil Al-Khoirot Ponpes Kombinasi Salaf dan Modern",
+   "Akhlak Lil Banin Juz 2",
+   "Sunan",
+   "Muwatta’ Malik",
+   "Sunan Tirmidzi"
+  ]
+ },
+ "terjemahkitab": [
+  {
+   "title": "Al-Aqaid al-Islamiyah Sayyid Sabiq",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-aqaid-al-islamiyah-sayyid-sabiq/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Aqidah al-Islamiyah Bashri Al Marghubi",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-aqidah-al-islamiyah-bashri-al-marghubi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Aqidah al-Tahawiyah al-Imam al-Tahawi",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-aqidah-al-tahawiyah-al-imam-al-tahawi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Aqidah al-Wasithiyah",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-aqidah-al-wasithiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Dasuqi Ala Ummil Barohin",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hasyiyah-ad-dasuqi-ala-ummil-barohin/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Durr al-Nafis",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ad-durr-al-nafis/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Kharidah al-Bahiyah",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-khoridatul-bahiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Ruh Ibn Qayyim al-Jauziyah",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-ruh-ibn-qayyim-al-jauziyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Ibanah An Usul al-Diyanah al-Ashari",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-ibanah-an-usul-al-diyanah-al-imam-al-ashari/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Jawahir Al-Kalamiyah Tahir al-Jazairi",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-jawahir-al-kalamiyah-tahir-bin-salih-al-jazairi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Usul Al-Thalathah Muhammad bin Abd al-Wahhab",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-usul-al-thalathah-muhammad-bin-abd-al-wahhab/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Aqidah al-Awam Ahmad al-Marzuqi",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-aqidatul-awam/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Arbau Rosail",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-arbau-rosail/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bahjatul Qolaid",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bahjatul-qolaid/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Dlou'ul Ma'ali Syarah Bad'ul Amali",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-dlouul-maali-syarah-badul-amali/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Fathul Majid",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fathul-majid/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Husnul Hamidiyah",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-husunul-hamidiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Jauhar Tauhid",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-jauhar-tuhid/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Kifayah al-Awam Muhammad al-Fadali",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/kifayah-al-awam-muhammad-al-fadali/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Maqolat al-Islamiyyin",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/maqolat-al-islamiyyin-imam-abu-hasan-al-asyari-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/maqolat-al-islamiyyin-abu-hasan-al-asyari-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Nur al-Dholam",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nurud-dholam/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Qatrl al-Ghaits",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qotrul-ghoits/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sharh Lum'ah al-I'tiqad",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-syarah-lumatul-itiqad/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sharh Umm al-Barahin Imam al-Sanusi",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/sharh-umm-al-barahin-imam-al-sanusi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sulam al-Munawaroq",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sulam-munawaroq/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tijan al-Darori",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tijan-darori/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tuhfah al-Murid",
+   "bidang": "Aqidah & Filsafat",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tuhfatul-murid/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tafsir Ibnu Katsir",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tafsir-ibnu-katsir/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tafsir al-Jalalain",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/tafsir-al-jalalain/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tafsir al-Munir",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tafsir-al-munir/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tafsir al-Maraghi",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tafsir-al-maraghi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tafsir Qurthubi",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tafsir-qurthubi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tafsir Yasin Hamami",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-yasin-hamami/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tafsir Rowaiul Bayan",
+   "bidang": "Tafsir",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rowaiul-bayan/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Tibyan Fi Adab Hamalah al-Qur'an al-Imam al-Nawawi",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-tibyan-fi-adab-hamalah-al-quran-al-imam-al-nawawi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "At Tibyan Fi I'robil Quran",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-at-tibyan-fi-irobil-quran/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "At Tibyan Fi Ulumil Qur'an",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-at-tibyan-fi-ulumil-quran/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "An-Nasikh Wa Al-Mansukh Ibn Hazm",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-nasikh-wa-al-mansukh-ibn-hazm/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Hidayatul Mustafid",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hidayatul-mustafid/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Hidayatus Sibyan",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hidayatus-sibyan/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Jazariyah",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-jazariyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Lubabun Nuqul Fi Asbabin Nuzul",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-lubabun-nuqul-fi-asbabin-nuzul/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Mabahits Fi Ulum al-Quran Manna Khalil al-Qattan",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/mabahits-fi-ulum-al-quran-manna-khalil-al-qattan/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Syatibiyah",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-syatibiyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tuhfatul Athfal",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tuhfatul-athfal/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Qowaidul Asasiyah",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qowaidul-asasiyah-fi-ulumil-quran/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Zubdatul Itqon",
+   "bidang": "Ulumul Quran",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/zubdatul-itqon/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Luma' Fi Asbab Wurud al-Hadith al-Imam al-Suyuti",
+   "bidang": "Ulumul Hadist",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-luma-fi-asbab-wurud-al-hadith-al-imam-al-suyuti/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Manhalul Lathif",
+   "bidang": "Ulumul Hadist",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-manhalul-lathif-sayyid-muhammad-al-maliki-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Qowaidul Asasiyah",
+   "bidang": "Ulumul Hadist",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qowaidul-asasiyah-fi-musthalah-hadits/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Baiquniyah",
+   "bidang": "Ulumul Hadist",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-baiquniyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Minhah al-Mughith Hafid Hasan al-Masudi",
+   "bidang": "Ulumul Hadist",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/minhah-al-mughith-hafid-hasan-al-masudi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Abi Jamroh",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-abi-jamroh/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Lu’lu wal Marjan",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-lulu-wal-marjan/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al Adab Al Mufrad",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-adab-al-mufrad/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Adzkar an-Nawawi",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-adzkar-an-nawawi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Majalis al-Saniyah Muhsin al-Amin",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-majalisus-saniyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Arbain Nawawi",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-arbain-nawawi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Aunul Ma'bud",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/aunul-mabud-syarah-sunan-abu-dawud/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bulughul Maram",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bulughul-maram/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Faidhul َQodir",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/faidhul-qodir/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Jawahir al-Bukhari Mustafa Imarah",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/jawahir-al-bukhari-mustafa-imarah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Lubabul Hadits",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-lubabul-hadits/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Mukhtarul Ahadits",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-mukhtarul-ahadits/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Riyadhus Shalihin",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-riyadhus-shalihin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Shahih Bukhari",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-shahih-bukhari/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tanqihul Qoul",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tanqihul-qoul/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tuhfatul Ahwadzi",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/tuhfatul-ahwadzi-syarah-sunan-at-turmudzi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Umdatul Ahkam",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-umdatul-ahkam/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Muwatto'",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-muwatto-imam-malik-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-muwatto-imam-malik-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Ahadis Ismail bin Jakfar",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ahadis-ismail-bin-jakfar-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Zuhdu wa Roqoiq li Ibn Mubarok",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-zuhdu-wa-roqoiq-li-ibn-mubarok-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Zuhdu li Nu'aim bin Hammad",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-zuhdu-li-nuaim-bin-hammad-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Atsar li Abi Yusuf",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-atsar-li-abi-yusuf-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Atsar li Muhammad bin al-Hasan",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-atsar-li-muhammad-bin-al-hasan-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Jami li Ibn Wahb",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-jami-li-ibn-wahb-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musnad Abu Dawud al-Toyalisi",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/musnad-abu-dawud-al-toyalisi-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/musnad-abu-dawud-al-toyalisi-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/musnad-abu-dawud-al-toyalisi-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/musnad-abu-dawud-al-toyalisi-juz-4-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musnad al-Syafii",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-musnad-al-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Amali fi Atsar al-Sohabah li Abdurrazaq al-San'ani",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-amali-fi-atsar-al-sohabah-li-abdurrazaq-al-sanani-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musonnaf Abdurrazaq al-Son'ani",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-4-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 5",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-5-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 7",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-6-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 8",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 9",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-9-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 10",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-abdurrazaq-al-sonani-juz-10-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musnad al-Humaidi",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-musnad-al-humaidi-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-musnad-al-humaidi-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Iman li Qasim bin Sallam",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-iman-li-qasim-bin-sallam-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Tohur li al-Qosim bin Sallam",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-tohur-li-al-qosim-bin-sallam-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Sunan Said bin Mansur",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-sunan-said-bin-mansur-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-sunan-said-bin-mansur-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Fitan li Nu'aim bin Hammad",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-al-fitan-li-nuaim-bin-hammad-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-al-fitan-li-nuaim-bin-hammad-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musnad Ibn al-Ja'd",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-musnad-abi-al-jad-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Adab li Ibn Abi Syaibah",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-adab-li-ibn-abi-syaibah-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musnad Ibn Abi Syaibah",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-musnad-ibn-abi-syaibah-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-musnad-ibn-abi-syaibah-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musonnaf Ibn Abi Syaibah",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-4-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 5",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-5-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 6",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-6-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 7",
+     "url": "https://terjemahkitab.com/terjemah-musonnaf-ibn-abi-syaibah-juz-7-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Musnad Ishaq bin Rohawaih",
+   "bidang": "Hadits",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-musnad-ishaq-bin-rohawaih-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-musnad-ishaq-bin-rohawaih-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-musnad-ishaq-bin-rohawaih-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-musnad-ishaq-bin-rohawaih-juz-4-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Alluma'",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/alluma-ushul-fiqh/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al Asybah Wan Nadhoir",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-asybah-wan-nadhoir/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Faraidul Bahiyyah",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-faraidul-bahiyyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bidayatul Mujtahid",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bidayatul-mujtahid/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ghayatul Wushul",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/ghayatul-wushul/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Hikmatut Tasyri",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/hikmatut-tasyri-wa-falsafatuhu/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Jam’ul Jawami",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-jamul-jawami/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Lubbul Usul",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-lubbul-ushul-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Rohmatul Ummah",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rohmatul-ummah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Waraqot",
+   "bidang": "Ushul Fiqih & Kaidah Fiqiyah",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-waraqat/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Ahkamun Nisa Ibnul Jauzi",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ahkamun-nisa-ibnul-jauzi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ahkam Sulthaniyah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/tejemah-kitab-ahkam-sulthaniyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Durarul bahiyyah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-durarul-bahiyyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Mukhtasar al-Latif Abdullah Bafadl",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-mukhtashar-al-latif/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Tadzkirah al-Hadramiyah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-tadzkirah-al-hadramiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Tadzhib Fi Adillati Matnil Ghoyah Wat Taqrib",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-at-tadzhib-fi-adillati-matnil-ghoyah-wat-taqrib/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bugyatul Mustarsyidin",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bugyatul-mustarsyidin/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Busyrol Karim",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-busyrol-karim-syarah-masailit-talim/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Durusul fiqhiyah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-ad-durusul-fiqhiyah-juz-1/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terad-durusul-fiqhiyah-juz-2/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-ad-durusul-fiqhiyah-juz-3/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Fathul Ilah Muhammad Ibn Husein al-Habsyi",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fathul-ilah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Fathul Muin Zainuddin al-Malibari",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fathul-muin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Fathul Qarib Fi Sharh Alfad Taqrib",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fathul-qorib/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Fathul wahab",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/fathul-wahab/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Fiqhut Taamul Baina Zaujain Mustafa al-Adawi",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fiqh-al-taamul-bain-al-zaujain-mustafa-al-adawi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Hasyiyatul Bajuri",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/hasyiyatul-bajuri-ala-ibn-qosim/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Iddatul Farid",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-iddatul-farid/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Mabadiul Fiqhiyah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-mabadiul-fiqhiyah-juz-1/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-mabadiul-fiqhiyah-juz-2/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-mabadiul-fiqhiyah-juz-3/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-mabadiul-fiqhiyah-juz-4/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Minhaj al-Muslim Abu Bakr Jabir al-Jazairy",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/minhaj-al-muslim-abu-bakr-jabir-al-jazairy/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Nail al-Raja Sharah Safinah al-Naja",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nail-al-raja-sharah-safinah-al-naja/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Nihayatuz Zain",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nihayatuz-zain/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Nazham sullam Taufiq",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nazham-sullam-taufiq/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Risalatul Mahid",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-risalatul-mahid/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Riyadhul Badiah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-riyadhul-badiah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Salat al-Muqarrabin",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-salat-al-muqarrabin-hasan-al-bahr/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Safinatun Najah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-safinatun-najah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Sulam Taufiq",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sulam-taufiq/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sulamul Munajat",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sulamul-munajat/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Risalatus Shiyam Li Tantawi",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/risalatus-shiyam-tantawi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Risalah Jamiah Wa Tadzkirah Nafiah",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-risalah-jamiah-wa-tadzkirah-nafiah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Taqrib",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-taqrib/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tuhfatul Muhtaj Fi Syarhil Minhaj",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tuhfatul-muhtaj-fi-syarhil-minhaj/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tuhfatut Thullab",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tuhfatut-thullab/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Umdatus Salik",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-umdatus-salik-matan-anwarul-masalik/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Yaqutun Nafis",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-yaqutun-nafis/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Zubad",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-zubad/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Umm",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-karya-imam-syafii-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-juz-2-karya-imam-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-juz-3-karya-imamsyafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-juz-4-karya-imam-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 5",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-juz-5-karya-imam-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 6",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-juz-6-karya-imam-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 7",
+     "url": "https://terjemahkitab.com/terjemah-al-umm-juz-7-karya-imam-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 8",
+     "url": "https://terjemahkitab.com/terjamah-al-umm-juz-8-karya-imam-syafii-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Mukhtasor Muzani",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-mukhtasor-muzani-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Muhadzdzab",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-al-muhadzdzab-karya-abu-ishaq-al-syairozi-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-al-muhadzdzab-karya-abu-ishaq-al-syairozi-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-al-muhadzdzab-karya-abu-ishaq-al-syairozi-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Hawi al-Kabir",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-4-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 5",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-5-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 6",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-6-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 7",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-7-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 8",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-8-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 9",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-9-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 10",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-10-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 11",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-11-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 12",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-12-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 13",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-13-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 14",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-14-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 15",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-15-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 16",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-16-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 17",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-17-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 18",
+     "url": "https://terjemahkitab.com/terjemah-al-hawi-al-kabir-karya-al-mawardi-juz-18-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Tanbih Fi Fiqh al-Syafii",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-tanbih-fi-fiqh-al-syafii-karya-al-syairozi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Muhadzdzab Li Syairozi",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-al-muhadzdzab-karya-syairozi-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-al-muhadzdzab-karya-syairozi-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-al-muhadzdzab-karya-syairozi-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Nihayatul Matlab",
+   "bidang": "Fiqih",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-1-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-2-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-3-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-4-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 5",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-5-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 6",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-6-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 7",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-7-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 8",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-8-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 9",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-9-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 10",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-10-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 11",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-11-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 12",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-12-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 13",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-13-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 14",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-14-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 15",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-15/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 16",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-16-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 17",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-17-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 18",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-18-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 19",
+     "url": "https://terjemahkitab.com/terjemah-nihayatul-matlab-fi-dirayatil-madzhab-juz-19-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Alfiyah Ibn Malik",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-alfiyah-ibn-malik/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Amtsilatut Tashrifiyah",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-amtsilatut-tashrifiyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Awamil Jurjani",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-awamil-jurjani/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bina' Wal Asas",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bina-wal-asas/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Hasyiyah Al Asymawi",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hasyiyah-al-asymawi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Imrithi",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-Imrithi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Jurumiyah",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-jurumiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Mutammimah Jurumiyah",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-mutammimah-jurumiyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Nadzom Maqsud",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nadzom-maqsud/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tuhfatul Ahbab Wa Turfatul Ashab",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/tuhfatul-ahbab-wa-turfatul-ashab/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tashrif al-Izzi",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tashrif-al-izzi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Qowaidul i’lal",
+   "bidang": "Nahwu Shorof",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qowaidul-ilal/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Jauharul Maknun",
+   "bidang": "Balaghoh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-jauharul-maknun/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Balaghah Wadhihah",
+   "bidang": "Balaghoh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-balaghah-wadhihah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Durusul Balaghah",
+   "bidang": "Balaghoh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-durusul-balaghah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ro’sun Sirah",
+   "bidang": "Lughoh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rosun-sirah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Qiroatur Rosyidah",
+   "bidang": "Lughoh",
+   "parts": [
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-qiroatur-rosyidah-juz-3/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Ahlal Musamaroh",
+   "bidang": "Tarikh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ahlal-musamaroh/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Bidayah wan Nihayah",
+   "bidang": "Tarikh",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-al-bidayah-wan-nihayah-juz-1/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Durus At-Tarikh Al-Islami al-Khayyat",
+   "bidang": "Tarikh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-durusut-tarikh-al-islami/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Qasasul Anbiya",
+   "bidang": "Tarikh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qasasul-anbiya/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tarikh al-Tasyri' Al-islami al-Khudari",
+   "bidang": "Tarikh",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tarikh-al-tasyri-al-islami/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Busyro fi Manaqib Khadijah al-Kubro",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-busyro-fi-manaqib-sayyidah-khadijah-al-kubro/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Rahiq al-Makhtum al-Mubakfuri",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-rahiq-al-makhtum-al-mubakfuri/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Shamail al-Muhammadiyyah- Al-Tirmidhi",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-syamail-muhammadiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Syifa",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-asy-syifa-bi-tarifil-huquqil-musthofa/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Burdah",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-burdah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Dardir Mi’raj",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-dardir-miraj/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Hayat Muhammad — Husain Haikal",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/sejarah-hidup-muhammad-husain-haekal-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Jalaul Afham — Ibn Qayyim",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-jalaul-afham-ibn-qayyim-al-jauziyah-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Khulasoh Nurul Yaqin",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-khulasoh-nurul-yaqin-juz-1/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-khulashoh-nurul-yaqin-juz-2/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-khulashoh-nurul-yaqin-juz-3/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Lujain al-Dani Fi Manaqib al-Jailani",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/lujain-al-dani-fi-manaqib-abd-al-qadir-al-jailani-jakfar-al-barzanji/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Madarijus Su'ud",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-madarijus-suud-syarah-maulid-al-barzanji-karya-nawawi-al-bantani-pdf/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Maulid Barzanji",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-maulid-barzanji/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Maulid Diba",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-maulid-diba/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Maulid Dhiyaul Lami",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-maulid-dhiyaul-lami/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Maulid Syaroful Anam",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-maulid-syaroful-anam/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Maulid Simtudduror",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-maulid-simtudduror/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Nurul Yaqin Khudlori Bek",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nurul-yaqin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sirah Ibn Hisyam",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-sirah-al-nabawiyah-karya-ibn-hisham-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tanwir al-Ma'ali",
+   "bidang": "Siroh & Syama'il",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/download/terjemah-tanwir-al-maali/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Afdholus Sholawat",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/download/terjemah-afdholus-sholawat-yusuf-al-nabhani-pdf/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sirrul Jalil Fi Khawas Hasbunallah Wani'mal Wakil",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-as-sirrul-jalil/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Qirthass Syarah Rotib al-Attos",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-qirthass-syarah-ratib-al-attas/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bashair al-Khairat Abdul Qadir al-Jailani",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/bashair-al-khairat-abdul-qadir-al-jailani/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sholawat Fatih",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sholawat-fatih/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sholawat Nariyah",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sholawat-nariyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sholawat Munjiyat",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sholawat-munjiyat/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sholawat Tibbil Qulub",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sholawat-tibbil-qulub/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Hizib Nashor Abdullah al-Haddad",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hizib-nashor-imam-haddad/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Hizib Nashor Abdul Qodir Jaelani",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hizib-nashor-syekh-abdul-qodir-jaelani/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Terjemah Miftahus Shudur",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-miftahus-shudur/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Rotibul Haddad",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rotibul-haddad/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Rotibul Attos",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rotibul-attos/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Hisnul Muslim",
+   "bidang": "Adzkar",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hisnul-muslim/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Abwabul Faroj — Sayyid Muhammad al-Maliki",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-abwabul-faroj-sayyid-muhammad-al-maliki-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adabud Dunya Wad Din",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabud-dunya-wad-din/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adab al-Alim Wa al-Muta'allim Hasyim Asy'ari",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabul-alim-wal-mutaallim/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adab al-Suluk Wa al-Tawassul Ila Manazil al-Muluk",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/adab-al-suluk-wa-al-tawassul-ila-manazil-al-muluk-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adabul Insan Fil Islam",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabul-insan-fil-islam/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adabul Islam Fi Nidhomil Usroh",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabul-islam-fi-nidhomil-usroh/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adabul Muridin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabul-muridin/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adabu Sulukil Murid — Abdullah al-Haddad",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabu-sulukil-murid/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adzkiya Ibnul Jauzi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adzkiya-ibnul-jauzi/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ad Dakwah At Tammah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-dakwah-at-tammah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Adabun Nufus — Al-Muhasibi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adabun-nufus-imam-al-muhasibi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Afat al-Lisan Imam al-Ghazali",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-afat-al-lisan-imam-al-ghazali-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Alala",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-alala/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Akhlaq Lil Banat",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-akhlaq-lil-banat-juz-1/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/akhlaq-lil-banat-juz-2/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-akhlaq-lil-banat-juz-3/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Akhlaq Lil Banin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-akhlaq-lil-banin-juz-1/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 2",
+     "url": "https://terjemahkitab.com/terjemah-akhlaq-lil-banin-juz-2/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 3",
+     "url": "https://terjemahkitab.com/terjemah-akhlaq-lil-banin-juz-3/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    },
+    {
+     "label": "Juz 4",
+     "url": "https://terjemahkitab.com/terjemah-akhlaq-lil-banin-juz-4/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Anwarul Muhammadiyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-anwarul-muhammadiyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Anwarul Qudsiyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-anwarul-qudsiyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Fusul al-Ilmiyyah Wa al-Usul al-Hikmiyyah Abdullah al-Haddad",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-fusulul-ilmiyyah-wal-usulul-hikamiyyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Hikam",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-hikam/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Al-Fath al-Rabbani Abd al-Qadir al-Jailani",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fathur-rabbani/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Kasyfu Wa At-tabyin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-kasyfu-wa-at-tabyin-imam-al-ghozali-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Lama'at Bediuzzaman Said Nursi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-lamaat-bediuzzaman-said-nursi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Makasib al-Harith al-Muhasibi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-makasib-al-harith-al-muhasibi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Nafais al-Uluwiyyah Abdullah al-Haddad",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-nafais-al-uluwiyyah-abdullah-al-haddad/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Risalah al-Qushairiyah Abdul Karim bin Hawazin al-Qusyairi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-risalah-al-qushairiyah-abdul-karim-bin-hawazin-al-qusyairi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Tadzkirah Fi Ahwal al-Mauta Wa Umur al-Akhirah al-Imam al-Qurtubi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/al-tadzkirah-fi-ahwal-al-mauta-wa-umur-al-akhirah-al-imam-al-qurtubi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "At Tahliyah Wat Targhib",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-at-tahliyah-wat-targhib/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "At Tanwir Fi Isqothit Tadbir",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-at-tanwir-fi-isqothit-tadbir/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Targhib Wa al-Tarhib al-Mundhiri",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-attarghib-wat-tarhib/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ayyuha al-Walad al-Imam al-Ghazali",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ayyuhal-walad/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Bidayatul Hidayah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bidayatul-hidayah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Bidayatussalikin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bidayatussalikin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Daqoiq al-Akhbar Abd al-Rahim Bin Ahmad al-Qadi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-daqoiqul-akhbar/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Dalailul Khoirot",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-dalailul-khoirot/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Durrah al-Nasihin Uthman al-Khuwairi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-durratun-nasihin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Futuh al-Ghaib Abd al-Qadir al-Jailani",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/futuh-al-ghaib-abd-al-qadir-al-jailani/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Fusus al-Hikam",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fususul-hikam-ibn-arabi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Hidayatul Adzkiya",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hidayatul-adzkiya/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Hilyatul Auliya",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-hilyatul-auliya/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Idhotun Nasyiin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-idhotun-nasyiin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ighastah al-Lahfan Min Masayid Shaitan Ibn Qayyim al-Jauziyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/ighastah-al-lahfan-min-masayid-shaitan-ibn-qayyim-al-jauziyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ihya’ Ulumiddin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "Juz 1",
+     "url": "https://terjemahkitab.com/terjemah-ihya-ulumiddin-jilid-1/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Irsyadul Ibad",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-irsyadul-ibad/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Itthaf Sail",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ittihaf-sail/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Kanz al-Najah Wa Surur Abd al-Hamid al-Makki",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-kanzun-najah-was-surur/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Kasyful Ghummah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-kasyful-ghummah-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Kifayatul Atqiya",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-kifayatul-atqiya/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Khozinatul Asror",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-khozinatul-asror/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Madza Fi Sya'ba",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-madza-fi-syaban/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Madarjus salikin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-madarijus-salikin-ibn-qayyim-al-jauziyah-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Maroqil Ubudiyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-maroqil-ubudiyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Miftah al-Ma'iyah Abdul Ghani al-Nabulsi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/miftah-al-maiyah-abdul-ghani-al-nabulsi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Minhajul Abidin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-minhajul-abidin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Minhajul Arifin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-minhajul-arifin-imam-ghozali-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Mukhtashar Minhajul Qashidin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-mukhtashar-minhajul-qashidin-ibn-qudamah-al-maqdisi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Minahus Saniyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-minahus-saniyah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Misykatul Anwar",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-misykatul-anwar/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Mukasyafatul Qulub",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/mukashafah-al-qulub-al-imam-al-ghazali/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Mukhtasar Shuab al-Iman Li al-Baihaqi al-Qazwini",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/mukhtasar-shuab-al-iman-li-al-baihaqi-al-qazwini/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Nashoihul Ibad",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nashoihul-ibad/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Nashoihud Diniyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-nashoihud-diniyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Qami al-Tugyan Nawawi al-Jawi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qomiut-tughyan/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Qurrotul Uyun",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-qurrotul-uyun/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Rasail Junaid",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rasail-junaid-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Raudhatul Muhibbin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-raudlah-al-muhibbin-ibn-qayyim-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Raudah al-Talibin Wa Umdah al-Salikin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-rauda-al-talibin-al-ghazali/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Risalatul Amin",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-risalatul-amin-abu-hasan-as-syadzili-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Risalatul Muawanah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-risalatul-muawanah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Risalah Mudzakarah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-risalah-mudzakarah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Sabilul Iddikar",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-sabilul-iddikar/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Syamsul Ma'arif",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-syamsul-maarif/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Sirru al-Asrar Abdul Qadir al-Jailani",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/sirru-al-asrar-abdul-qadir-al-jailani/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Salalim al-Fudala",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-salalimul-fudala-syarah-hidayah-al-adzkiya-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ta’lim Muta’alim",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-talim-mutaalim/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tanbih al-Ghafilin Abu al-Laith al-Samarqandi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tanbihul-ghafilin/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Tarbiyatul Aulad Fil Islam",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/tarbiyatul-aulad-fil-islam-abdullah-nasih-ulwan/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Talbis Iblis Ibnu Jauzi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-talbis-iblis-ibnu-jauzi-pdf/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Taisirul Kholaq",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-taisirul-kholaq/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Tanwir al-Qulub Amin al-Kurdi",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-tanwirul-qulub/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Uqudul Lujain",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-uqudul-lujain/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Usfuriyah",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-usfuriyah/",
+     "status": 200,
+     "pdf": false,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Wasiyah al-Mustafa Abd al-Wahhab al-Sharani",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-wasiatul-mustofa/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Washoya",
+   "bidang": "Tasawwuf & Akhlak",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-washoya/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  },
+  {
+   "title": "Abu Masyar Al-Falaki",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-abu-masyar-al-falaki/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Adda Wad Dawa",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-adda-wad-dawa/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ajaibul Makhluqot",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ajaibul-makhluqot/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Ajaibul Malakut",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-ajaibul-malakut/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Aufaq",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-aufaq/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al Miftah Li Babin Nikah",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-al-miftah-li-babin-nikah/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "An Nawadir",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-an-nawadir/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Asrorul Jima",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-asrorul-jima/",
+     "status": 200,
+     "pdf": false,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "As-Sabiyyat Fi Mawaidzil Bariyyat",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-as-sabiyyat-fi-mawaidzil-bariyyat/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Bathinul Itsmi",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-bathinul-itsmi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Al-Tibb al-Nabawi Ibn Qayyim",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-thibbun-nabawi/",
+     "status": 200,
+     "pdf": true,
+     "arabic": false
+    }
+   ]
+  },
+  {
+   "title": "Fath al-Izar",
+   "bidang": "Anwa'",
+   "parts": [
+    {
+     "label": "",
+     "url": "https://terjemahkitab.com/terjemah-fathul-izar/",
+     "status": 200,
+     "pdf": true,
+     "arabic": true
+    }
+   ]
+  }
+ ],
+ "alkhoirot": [
+  {
+   "name": "Bulughul Maram",
+   "title": "Terjemah Bulughul Maram",
+   "ar": "بُلُوغُ اَلْمَرَامِ مِنْ أَدِلَّةِ اَلْأَحْكَامِ",
+   "arOk": true,
+   "note": "bentuk huruf dinormalisasi",
+   "author": "Ibnu Hajar Al Asqalani",
+   "bidang": "Hadits dan Hukum syariah (fikih)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2017/09/terjemah-bulughul-maram.html",
+   "status": 200,
+   "published": "2026-11-25"
+  },
+  {
+   "name": "Al-Majmuk Syarah Muhadzab",
+   "title": "Terjemah Al-Majmuk (al-Majmu') Syarah Muhadzab",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Nawawi",
+   "bidang": "Fiqih madzhab Syafi'i dan perbandingan 4 mazhab.",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/terjemah-al-majmu-syarah-muhadzab.html",
+   "status": 200,
+   "published": "2026-10-31"
+  },
+  {
+   "name": "Al-Akhlaq lil Banin Juz 1",
+   "title": "Terjemah Akhlak lil Banin Juz 1",
+   "ar": "الأخلاق للبنين الجزء الأول لطلاب المدارس الإسلامية بإندونيسيا",
+   "arOk": true,
+   "note": "bentuk huruf dinormalisasi",
+   "author": "Umar bin Ahmad Baraja",
+   "bidang": "Etika budi pekerti Islam (akhlak)",
+   "labels": [
+    "Akhlak"
+   ],
+   "url": "https://www.alkhoirot.org/2017/01/terjemah-akhlak-lil-banin-juz-1.html",
+   "status": 200,
+   "published": "2026-10-25"
+  },
+  {
+   "name": "Matan Imrithi Nazham Ajurumiyah",
+   "title": "Terjemah Imrithi",
+   "ar": "الدرة البهية نظم الآجرومية",
+   "arOk": true,
+   "author": "Syarafuddin Yahya bin Musa bin Ramadan bin Umairah al-Imrithi",
+   "bidang": "Ilmu gramatika bahasa Arab Nahwu",
+   "labels": [
+    "Bahasa Arab",
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2017/01/terjemah-matan-imrithi.html",
+   "status": 200,
+   "published": "2026-10-25"
+  },
+  {
+   "name": "Aqidatul Awam",
+   "title": "Terjemah Aqidatul Awam",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syekh Ahmad Marzuki al-Maliki",
+   "bidang": "Aqidah Iman Tauhid Ahlussunnah Wal Jamaah (Asy'ariyah)",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2017/06/terjemah-aqidatul-awam.html",
+   "status": 200,
+   "published": "2026-10-17"
+  },
+  {
+   "name": "Nurud Dholam Syarah Aqidatul Awam",
+   "title": "Terjemah Nurudz Dholam Syarah Aqidatul Awam",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-nurud-dholam.html",
+   "status": 200,
+   "published": "2026-10-17"
+  },
+  {
+   "name": "Sullamut Taufiq",
+   "title": "Terjemah Sullamut Taufiq",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdullah bin Husain bin Tohir bin Hasyim al-Alawi al-Hasani Al-Hadhromi Al-Syafi'i",
+   "bidang": "Aqidah, Tasawuf dan Fiqih",
+   "labels": [
+    "Aqidah",
+    "Fiqih",
+    "Tasawuf",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2017/05/terjemah-sullamut-taufiq.html",
+   "status": 200,
+   "published": "2026-10-02"
+  },
+  {
+   "name": "Al-Tahzhib",
+   "title": "Terjemah At Tahzhib Dalil Al-Quran dan Sunnah dari Kitab Taqrib",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Mustofa Daib Al-Bigha Al-Maidani Al-Dimasyqi Al-Syafi'i",
+   "bidang": "Dalil Quran dan Hadits fiqih madzhab Syafi'i dalam Kitab Matan",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2018/01/al-tahdzib-fi-adillat-matan-taqrib.html",
+   "status": 200,
+   "published": "2026-09-28"
+  },
+  {
+   "name": "Mukhtashar Al-Khiraqi",
+   "title": "Terjemah Mukhtashar Al-Khiraqi Fikih Mazhab Hanbali",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu al-Qasim Umar ibn al-Husain bin",
+   "bidang": "",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/06/terjemah-mukhtashar-al-khiraqi-fikih.html",
+   "status": 200,
+   "published": "2026-09-18"
+  },
+  {
+   "name": "Al-Mustashfa min Ilm al-Ushul karya Imam Ghazali",
+   "title": "Terjemah Al-Mustashfa min Ilm al-Ushul karya Imam Ghazali",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Hamid Muhammad bin",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/08/terjemah-al-mustashfa-min-ilm-al-ushul.html",
+   "status": 200,
+   "published": "2026-09-18"
+  },
+  {
+   "name": "Kutub Keempat: Hukum Pelaku Ijtihad yaitu Mujtahid | Al-Mustashfa",
+   "title": "Kutub Keempat: Hukum Pelaku Ijtihad yaitu Mujtahid | Al-Mustashfa",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Hamid Muhammad bin",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/09/kutub-keempat-hukum-pelaku-mujtahid-dan.html",
+   "status": 200,
+   "published": "2026-09-18"
+  },
+  {
+   "name": "Kutub Ketiga: Cara Mengelola Hukum dari Dari Sumber-Sumber Asal | Al-Mustashfa",
+   "title": "Kutub Ketiga: Cara Mengelola Hukum dari Dari Sumber-Sumber Asal | Al-Mustashfa",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Hamid Muhammad bin",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/09/kutub-ketiga-cara-mengelola-mengisi.html",
+   "status": 200,
+   "published": "2026-09-18"
+  },
+  {
+   "name": "Kutub Kedua: Dalil-Dalil Hukum Syariah | Al-Mustasfha",
+   "title": "Kutub Kedua: Dalil-Dalil Hukum Syariah | Al-Mustasfha",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Hamid Muhammad bin Muhammad Al-Ghazali",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/09/kutub-kedua-dalil-dalil-hukum-al.html",
+   "status": 200,
+   "published": "2026-09-17"
+  },
+  {
+   "name": "Taqrib. matan Taqrib",
+   "title": "Terjemah Kitab Taqrib Abu Syuja'",
+   "ar": "متن الغاية والتقريب",
+   "arOk": true,
+   "author": "Syihabuddin Abu Syujak Al-Ashfahani",
+   "bidang": "Fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2012/05/terjemah-kitab-matan-taqrib.html",
+   "status": 200,
+   "published": "2026-07-03"
+  },
+  {
+   "name": "Fathul Muin",
+   "title": "Terjemah Fathul Muin",
+   "ar": "فتح المعين بشرح قرة العين بمهمات الدين",
+   "arOk": true,
+   "author": "Ahmad bin Abdul Aziz bin Zainuddin bin Ali bin Ahmad Al-Mabari",
+   "bidang": "Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2018/11/terjemah-fathul-muin.html",
+   "status": 200,
+   "published": "2026-06-04"
+  },
+  {
+   "name": "Free Islamic Books Download in English",
+   "title": "Free Islamic Books Download in English",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [],
+   "url": "https://www.alkhoirot.org/2024/11/free-islamic-books-download.html",
+   "status": 200,
+   "published": "2026-06-04"
+  },
+  {
+   "name": "Tafsir Jalalain",
+   "title": "Terjemah Tafsir Jalalain",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2017/11/terjemah-kitab-tafsir-jalalain.html",
+   "status": 200,
+   "published": "2026-05-30"
+  },
+  {
+   "name": "Daftar Kitab Pesantren Salaf dan Modern",
+   "title": "Daftar Kitab Pesantren Salaf dan Modern",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Pesantren"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/terjemah-kitab-pesantren.html",
+   "status": 200,
+   "published": "2026-05-30"
+  },
+  {
+   "name": "Al-Yaqut Al-Nafis Fi Madzhabi Ibni Idris",
+   "title": "Terjemah Al-Yaqut Al-Nafis",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ahmad bin",
+   "bidang": "Fiqih madzhab",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2025/02/terjemah-al-yaqut-al-nafis.html",
+   "status": 200,
+   "published": "2026-05-02"
+  },
+  {
+   "name": "Tafsirul Ahlam",
+   "title": "Terjemah Tafsir Mimpi (Tafsir Ahlam) Ibnu Sirin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad Ibn Sirin",
+   "bidang": "tafsir mimpi",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-tafsir-mimpi-tafsir-ahlam.html",
+   "status": 200,
+   "published": "2026-05-02"
+  },
+  {
+   "name": "Ghayatul Wushul",
+   "title": "Terjemah Ghayatul Wushul",
+   "ar": "لب الأصول في أصول الفقه والدين",
+   "arOk": true,
+   "author": "Syaikhul Islam Zakariya",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/02/terjemah-ghayatul-wushul.html",
+   "status": 200,
+   "published": "2026-05-02"
+  },
+  {
+   "name": "Ilmu Sharaf bagi Pemula",
+   "title": "Ilmu Sharaf bagi Pemula",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Nor Kandir",
+   "bidang": "ilmu",
+   "labels": [
+    "Bahasa Arab",
+    "Sharaf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/ilmu-sharaf-bagi-pemula.html",
+   "status": 200,
+   "published": "2026-04-06"
+  },
+  {
+   "name": "Tafsir Al-Manar",
+   "title": "Tafsir Al-Manar",
+   "ar": "تفسير القرآن الحكيم الشهير باسم تفسير المنار",
+   "arOk": true,
+   "author": "Rasyid Ridha",
+   "bidang": "Tafsir al Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2026/03/tafsir-al-manar.html",
+   "status": 200,
+   "published": "2026-03-06"
+  },
+  {
+   "name": "Tafsir Al-Maraghi",
+   "title": "Tafsir Al-Maraghi",
+   "ar": "تفسير المراغي",
+   "arOk": true,
+   "author": "Ahmad Mushthafa Al-Maraghi",
+   "bidang": "Tafsir al Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2026/03/tafsir-al-maraghi.html",
+   "status": 200,
+   "published": "2026-03-06"
+  },
+  {
+   "name": "Al-Jawahir fi Tafsir al-Quran al-Karim atau Tafsir",
+   "title": "Tafsir Al-Jawahir Thanthawi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tafsir al Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2026/03/tafsir-al-jawahir.html",
+   "status": 200,
+   "published": "2026-03-06"
+  },
+  {
+   "name": "101 Hadits Budi Luhur",
+   "title": "101 Hadits Budi Luhur dan Akhlak Mulia",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "M. Said",
+   "bidang": "Hadits, Akhlak",
+   "labels": [
+    "Hadits",
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2024/12/101-hadits-budi-luhur-dan-akhlak-mulia.html",
+   "status": 200,
+   "published": "2026-03-05"
+  },
+  {
+   "name": "Ushul Fikih Madzhab Maliki Al-Muqaddimah fi",
+   "title": "Terjemah Ushul Fikih Madzhab Maliki",
+   "ar": "المقدمة في الأصول للقصار",
+   "arOk": true,
+   "author": "Imam Abul Hasan Ibn al-Qashshar / al-Qassar",
+   "bidang": "Ushul",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2026/02/terjemah-ushul-fikih-madzhab-maliki.html",
+   "status": 200,
+   "published": "2026-02-25"
+  },
+  {
+   "name": "Sejarah dan Perkembangan Ilmu Tafsir Abdul Mun'in Al-Nimr",
+   "title": "Terjemah Sejarah dan Perkembangan Ilmu Tafsir Abdul Mun'in Al-Nimr",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Prof. Dr. Abdel Moneim Al-Nimr / Abd al-Mun'im al-Nimr / Abdul Mun'in",
+   "bidang": "Ulum Al-Quran, Ilmu Tafsir",
+   "labels": [
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2026/02/sejarah-ilmu-tafsir.html",
+   "status": 200,
+   "published": "2026-02-17"
+  },
+  {
+   "name": "Kasyifatus Saja Syarah Safinatun Naja",
+   "title": "Terjemah Kasyifatus Saja Syarah Safinatun Naja",
+   "ar": "كاشفة السجا شرح سفينة النجا",
+   "arOk": true,
+   "bidang": "Fiqih mazhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2022/08/terjemah-kitab-kasyifatus-saja.html",
+   "status": 200,
+   "published": "2026-02-15"
+  },
+  {
+   "name": "Ilmu Tafsir",
+   "title": "Terjemah Ilmu Tafsir al-Dzahabi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Husain al-Dzahabi",
+   "bidang": "Ulum Al-Quran, Ilmu",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-ilmu-tafsir-al-dzahabi.html",
+   "status": 200,
+   "published": "2026-02-11"
+  },
+  {
+   "name": "Daftar Buku Islam dan Umum",
+   "title": "Daftar Buku Islam dan Umum",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [],
+   "url": "https://www.alkhoirot.org/2025/01/daftar-buku-islam-dan-umum.html",
+   "status": 200,
+   "published": "2026-01-27"
+  },
+  {
+   "name": "Hizib Nashor Arab",
+   "title": "Hizib Nashor Arab, Latin, dan Terjemahnya",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syekh Abi Hasan as-Syadzili, pendiri tarekat",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2026/01/hizib-nashor-arab-latin-dan-artinya.html",
+   "status": 200,
+   "published": "2026-01-04"
+  },
+  {
+   "name": "Durratun Nashihin",
+   "title": "Terjemah Durratun Nashihin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar bin Hasan bin Ahmad al-Syakir",
+   "bidang": "Etika",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/terjemah-durratun-nashihin.html",
+   "status": 200,
+   "published": "2025-12-27"
+  },
+  {
+   "name": "Idhotun Nasyi'in",
+   "title": "Terjemah Idhotun (Idhatun) Nasyi'in",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Mustafa al-Ghulayaini",
+   "bidang": "Ilmu",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/terjemah-idhotun-nasyiin.html",
+   "status": 200,
+   "published": "2025-12-27"
+  },
+  {
+   "name": "Mirqatus Suud Syarah Sulam Taufiq",
+   "title": "Terjemah Mirqatus Suud Syarah Sullam Taufiq",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syekh",
+   "bidang": "Akidah",
+   "labels": [
+    "Aqidah",
+    "Fiqih",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-mirqatus-suud-syarah-sulam.html",
+   "status": 200,
+   "published": "2025-12-23"
+  },
+  {
+   "name": "Sullam Munajat",
+   "title": "Terjemah Sullam Munajat",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syekh Nawawi al-Banteni",
+   "bidang": "fikih, hukum Islam",
+   "labels": [
+    "Fiqih",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-sullamul-munajat.html",
+   "status": 200,
+   "published": "2025-12-23"
+  },
+  {
+   "name": "Mutammimah",
+   "title": "Terjemah Mutammimah Al-Ajurumiyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syamsuddin Muhammad bin Muhammad",
+   "bidang": "Gramatika tata bahasa Arab, nahwu dan sharaf tingkat",
+   "labels": [
+    "Bahasa Arab",
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2025/03/terjemah-mutammimah-al-ajurumiyah.html",
+   "status": 200,
+   "published": "2025-12-20"
+  },
+  {
+   "name": "Lubbul Ushul",
+   "title": "Terjemah Lubbul Ushul (Lubb al-Ushul)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Ushul Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2023/04/terjemah-lubbul-ushul.html",
+   "status": 200,
+   "published": "2025-12-18"
+  },
+  {
+   "name": "Ilmu Ushul Fiqih Abdul Wahab Khalaf",
+   "title": "Terjemah Ilmu Ushul Fiqih Abdul Wahab Khalaf",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdul Wahab Khalaf",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2019/04/terjemah-ilmu-ushul-fiqih.html",
+   "status": 200,
+   "published": "2025-12-16"
+  },
+  {
+   "name": "Jam'ul Jawamik",
+   "title": "Terjemah Kitab Jam'ul Jawamik",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Tajuddin Aѕ-Subkі",
+   "bidang": "Ushul Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2023/03/terjemah-kitab-jamul-jawamik.html",
+   "status": 200,
+   "published": "2025-12-05"
+  },
+  {
+   "name": "Al-Waraqat fil Ushul",
+   "title": "Terjemah Al-Waraqat Ushul Fiqh",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Al-Haramain",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2023/01/terjemah-al-waraqat-ushul-fiqh.html",
+   "status": 200,
+   "published": "2025-12-02"
+  },
+  {
+   "name": "Lathaiful Isyarat",
+   "title": "Terjemah Lathaiful Isyarat (Ushul Fikih)",
+   "ar": "لطائف الإشارات على تسهيل الطرقات لنظم الورقات",
+   "arOk": true,
+   "author": "Abdul Hamid bin Muhammad bin Ali Kudus",
+   "bidang": "Kaidah fiqih dan Ushul Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/02/terjemah-lathaiful-isyarat.html",
+   "status": 200,
+   "published": "2025-12-02"
+  },
+  {
+   "name": "Musthalah Hadits",
+   "title": "Terjemah Mustholah Hadits",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Ilmu Hadits / MUSTHOLAH HADITS",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2019/10/terjemah-mustholah-hadits.html",
+   "status": 200,
+   "published": "2025-11-23"
+  },
+  {
+   "name": "Al-Faraidul Bahiyyah",
+   "title": "Terjemah al-Faraidul Bahiyyah (Kaidah Fikih)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Bakar bin Abi al-Qasim",
+   "bidang": "Kaidah",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2025/10/terjemah-al-faraidul-bahiyyah.html",
+   "status": 200,
+   "published": "2025-11-17"
+  },
+  {
+   "name": "Mabadi Awaliyah Kaidah Fikih dan Ushul Fiqh",
+   "title": "Terjemah Kitab Mabadi Awaliyah Kaidah Fikih dan Ushul Fiqh",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdul Hamid Hakim",
+   "bidang": "Kaidah dan Ushul Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2020/01/terjemah-kaidah-fikih-dan-ushul-fiqh.html",
+   "status": 200,
+   "published": "2025-11-14"
+  },
+  {
+   "name": "Wasiyatul Musthofa",
+   "title": "Terjemah Wasiyatul Musthofa Asy-Sya'rani",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdul Wahab Asy-Sya’rani",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-wasiyatul-musthofa.html",
+   "status": 200,
+   "published": "2025-10-02"
+  },
+  {
+   "name": "Haul al-Ihtifal bi Dzikra Maulid al-Nabawi",
+   "title": "Terjemah Hukum Merayakan Maulid Nabi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abuya Dr. Sayyid Muhammad bin Alawi Al-Maliki Al-Hasani",
+   "bidang": "Fiqih Ahlussunnah wal Jamaah",
+   "labels": [
+    "Aqidah",
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2023/10/maulid-alawi.html",
+   "status": 200,
+   "published": "2025-09-14"
+  },
+  {
+   "name": "Husnul Maqshid fi Amalil Maulid Imam Suyuthi tentang",
+   "title": "Terjemah Husnul Maqsid fi Amalil Maulid (Hukum Merayakan Maulid) Imam Suyuthi",
+   "ar": "حسن المقصد في عمل المولد",
+   "arOk": true,
+   "author": "Imam Suyuthi / Suyuti",
+   "bidang": "Sejarah dan Hukum syariah",
+   "labels": [
+    "Fiqih",
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2018/12/sejarah-dan-hukum-peringatan-maulid-nabi.html",
+   "status": 200,
+   "published": "2025-09-07"
+  },
+  {
+   "name": "Maulid Simtudduror",
+   "title": "Terjemah Simtudduror",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Habib Ali Al",
+   "labels": [
+    "Sejarah",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-maulid-simtudduror.html",
+   "status": 200,
+   "published": "2025-09-06"
+  },
+  {
+   "name": "Maulid Barzanji",
+   "title": "Terjemah Maulid Al-Barzanji",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Sayyid Jafar al",
+   "bidang": "sejarah Nabi, shalawat dan pujian pada Nabi, Tasawuf",
+   "labels": [
+    "Akhlak",
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-maulid-al-barzanji.html",
+   "status": 200,
+   "published": "2025-09-06"
+  },
+  {
+   "name": "Safinatun Najah",
+   "title": "Terjemah Kitab Safinatun Najah",
+   "ar": "متن سفينة النجا في ما يجب على العبد لمولاه",
+   "arOk": true,
+   "author": "Syaikh Salim bin Samir Al-Hadrami",
+   "bidang": "Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2012/12/terjemah-kitab-safinah.html",
+   "status": 200,
+   "published": "2025-08-16"
+  },
+  {
+   "name": "Ihya Ulumuddin",
+   "title": "Terjemah Ihya Ulumuddin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Hamid Al-Ghazali",
+   "bidang": "Fikih akidah tasawuf",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/terjemah-ihya-ulumuddin.html",
+   "status": 200,
+   "published": "2025-08-16"
+  },
+  {
+   "name": "Minhajut Thalibin",
+   "title": "Terjemah Minhajut Thalibin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Nawaw / Muhyiddin Abu Zakariya Yahya bin Syaraf bin",
+   "bidang": "Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2019/12/terjemah-minhajut-thalibin.html",
+   "status": 200,
+   "published": "2025-07-15"
+  },
+  {
+   "name": "Al-Amtsilah al-Tashrifiyah",
+   "title": "Terjemah Sharaf Amtsilah Tashrifiyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "KH Muhammad Ma’shum bin Ali, Jombang",
+   "bidang": "bahasa",
+   "labels": [
+    "Bahasa Arab"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-al-amtsilah-at-tashrifiyah.html",
+   "status": 200,
+   "published": "2025-06-22"
+  },
+  {
+   "name": "Sullamul Munawraq",
+   "title": "Terjemah Ilmu Mantiq Sullamul Munawraq",
+   "ar": "متن السلم المنورق",
+   "arOk": true,
+   "author": "Abu Zaid Abdurrahman Al-Akhdari",
+   "bidang": "Ilmu Mantiq (logika)",
+   "labels": [
+    "Bahasa Arab",
+    "Filsafat"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-mantiq-sullamul-munauraq.html",
+   "status": 200,
+   "published": "2025-06-20"
+  },
+  {
+   "name": "Ratib ar-Rifa'i Teks Arab Latin dan Terjemah",
+   "title": "Ratib ar-Rifa'i Teks Arab Latin dan Terjemah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syeikh Ahmad Ar-Rifa'i al-Kabir",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2025/06/ratib-ar-rifai-teks-arab-latin-dan.html",
+   "status": 200,
+   "published": "2025-06-15"
+  },
+  {
+   "name": "Raudhatuth Thalibin",
+   "title": "Terjemah Raudhatuth Thalibin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam",
+   "bidang": "Fiqih madzhab Syafi'i .",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-raudhatuth-thalibin.html",
+   "status": 200,
+   "published": "2025-06-09"
+  },
+  {
+   "name": "Nazham Maqsud",
+   "title": "Terjemah Nazham Maqsud (Maqshud) Ilmu Sharaf",
+   "ar": "نظم المقصود في علم الصرف",
+   "arOk": true,
+   "author": "Ahmad bin Abdurrohim Al-Tahtawi",
+   "bidang": "Ilmu Sharaf (Morfologi) Gramatika Bahasa Arab",
+   "labels": [
+    "Bahasa Arab",
+    "Sharaf"
+   ],
+   "url": "https://www.alkhoirot.org/2017/07/terjemah-nazham-maqsud.html",
+   "status": 200,
+   "published": "2025-06-09"
+  },
+  {
+   "name": "Kifayatul Awam",
+   "title": "Terjemah Kifayatul Awam",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad Al-Fudhali",
+   "bidang": "Akidah Ahlussunnah Wal",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2024/05/terjemah-kifayatul-awam.html",
+   "status": 200,
+   "published": "2025-03-31"
+  },
+  {
+   "name": "Tafsir At-Tahrir wat Tanwir",
+   "title": "Tafsir Ibnu Asyur At-Tahrir wat Tanwir",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2025/03/tafsir-ibnu-asyur-at-tahrir-wat-tanwir.html",
+   "status": 200,
+   "published": "2025-03-30"
+  },
+  {
+   "name": "Tafsir al-Baghawi atau Ma’alim al-Tanzil",
+   "title": "Tafsir Al-Baghawi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Muḥammad al-Baghawi",
+   "bidang": "Tafsir Al-Quran bercorak tafsir fiqhi",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2025/03/tafsir-al-baghawi.html",
+   "status": 200,
+   "published": "2025-03-22"
+  },
+  {
+   "name": "Khulasoh Nurul Yaqin fi Sirah Sayyid Al-Mursalin",
+   "title": "Terjemah Nurul Yaqin Juz 2 (Sejarah Nabi)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar Abdul Jabbar",
+   "bidang": "Sejarah Nabi Muhammad",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-nurul-yaqin-juz-2-sejarah-nabi.html",
+   "status": 200,
+   "published": "2025-03-21"
+  },
+  {
+   "name": "Kawakib Mutammimah",
+   "title": "Terjemah Kawakib Syarah Mutammimah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad ibn Ahmad bin Abdul Bari Al-Ahdal",
+   "bidang": "Gramatika tata",
+   "labels": [
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2025/02/terjemah-kawakib-mutammimah.html",
+   "status": 200,
+   "published": "2025-02-28"
+  },
+  {
+   "name": "Tafsîr ath-Thabari",
+   "title": "Terjemah Tafsîr ath-Thabari",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad ibnu Jarir",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-tafsir-ath-thabari.html",
+   "status": 200,
+   "published": "2025-02-08"
+  },
+  {
+   "name": "Buku Terputusnya Nasab Habib Kepada Nabi Muhammad Oleh Kyai Imaduddin",
+   "title": "Buku Terputusnya Nasab Habib Kepada Nabi Muhammad Oleh Kyai Imaduddin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Sejarah Baalawi, ilmu nasab, sejarah Islam",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/buku-terputusnya-nasab-habib-kepada.html",
+   "status": 200,
+   "published": "2025-02-08"
+  },
+  {
+   "name": "Menakar kesahihan Nasab Habib di Indonesia",
+   "title": "Menakar kesahihan Nasab Habib di Indonesia",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "KH",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2023/05/menakar-kesahihan-nasab-habib-di.html",
+   "status": 200,
+   "published": "2025-01-26"
+  },
+  {
+   "name": "Tafsir Al-Alzhar",
+   "title": "Tafsir Al-Azhar Hamka",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Prof",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/01/tafsir-al-azhar.html",
+   "status": 200,
+   "published": "2025-01-25"
+  },
+  {
+   "name": "Al-Quran dan Tafsirnya",
+   "title": "Tafsir Al-Quran Kemenag",
+   "ar": "القرأن الكريم وتفسيره",
+   "arOk": true,
+   "author": "Tim Kemenag",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/tafsir-al-quran-kemenag.html",
+   "status": 200,
+   "published": "2025-01-20"
+  },
+  {
+   "name": "Matan Ajurumiyah",
+   "title": "Terjemah Matan Jurumiyah (al-Ajurumiyah)",
+   "ar": "متن الآجرومية",
+   "arOk": true,
+   "author": "Muhammad bin Muhammad bin Dawud Al-Shonhaji Abu Abdillah",
+   "bidang": "Ilmu Nahwu (Gramatika Bahasa Arab)",
+   "labels": [
+    "Bahasa Arab",
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2012/08/terjemah-kitab-matan-jurumiyah.html",
+   "status": 200,
+   "published": "2025-01-19"
+  },
+  {
+   "name": "Fathul Wahab",
+   "title": "Terjemah Fathul Wahab",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu",
+   "bidang": "Fiqih madzhab",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/10/terjemah-fathul-wahab.html",
+   "status": 200,
+   "published": "2025-01-15"
+  },
+  {
+   "name": "Al-Itqan fi Ulumil Quran",
+   "title": "Terjemah Al-Itqan (Itqon) fi Ulumil Quran Suyuthi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Jalaluddin Al-Suyuti",
+   "bidang": "Ulum",
+   "labels": [
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-al-itqan-fi-ulum-al-quran.html",
+   "status": 200,
+   "published": "2025-01-14"
+  },
+  {
+   "name": "Kifayatul Akhyar",
+   "title": "Terjemah Kifayatul Akhyar",
+   "ar": "كفاية الأخيار",
+   "arOk": true,
+   "author": "Taqiuddin al-Hishni - [تقي الدين الحصني]",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2025/01/terjemah-kifayatul-akhyar.html",
+   "status": 200,
+   "published": "2025-01-12"
+  },
+  {
+   "name": "Al-Iqna’",
+   "title": "Kitab Al-Iqna’",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Al-Khatib Al-Syirbini",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2025/01/kitab-al-iqna.html",
+   "status": 200,
+   "published": "2025-01-11"
+  },
+  {
+   "name": "Al-Muhadzab",
+   "title": "Kitab Al-Muhadzab",
+   "ar": "المهذب فى فقه الامام الشافعى",
+   "arOk": true,
+   "author": "Abu Ishaq al-Syirazi",
+   "bidang": "Fikih madzhab Syafi'iyah",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2025/01/kitab-al-muhadzab.html",
+   "status": 200,
+   "published": "2025-01-11"
+  },
+  {
+   "name": "Nashoihud Diniyah",
+   "title": "Terjemah Nashoihud Diniyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Habib",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/terjemah-nashoihud-diniyah.html",
+   "status": 200,
+   "published": "2025-01-05"
+  },
+  {
+   "name": "Tuntunan Shalat Lengkap",
+   "title": "Tuntunan Shalat Lengkap",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Drs Moh. Rifa'i",
+   "bidang": "Fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/12/tuntunan-shalat-lengkap.html",
+   "status": 200,
+   "published": "2024-12-31"
+  },
+  {
+   "name": "Bacaan Ratib Al Haddad Arab dan Terjemahnya",
+   "title": "Bacaan Ratib Al Haddad Arab dan Terjemahnya",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/12/bacaan-ratib-al-haddad-arab-dan.html",
+   "status": 200,
+   "published": "2024-12-31"
+  },
+  {
+   "name": "Jawahirul Kalamiyah",
+   "title": "Terjemah Jawahirul Kalamiyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Tahir bin Saleh Al-Jazairi",
+   "bidang": "Akidah Ahlussunnah Wal Jamaah (Aswaja) Asy’ariyah, ilmu kalam",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/terjemah-jawahirul-kalamiyah.html",
+   "status": 200,
+   "published": "2024-12-28"
+  },
+  {
+   "name": "Qasidah Burdah",
+   "title": "Terjemah Burdah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam al-Bushiri",
+   "bidang": "shalawat, tasawuf",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/terjemah-qasidah-burdah.html",
+   "status": 200,
+   "published": "2024-12-27"
+  },
+  {
+   "name": "Nashaihul Ibad",
+   "title": "Terjemah Nashoihul Ibad",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Nawawi bin Umar al-Bantani",
+   "bidang": "Tasawuf, Akhlaq",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/01/terjemah-nashaihul-ibad.html",
+   "status": 200,
+   "published": "2024-12-27"
+  },
+  {
+   "name": "Matan Kailani",
+   "title": "Terjemah Matan Kailani / Tashrif Izzi (Ilmu Shorof Dasar)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Ilmu",
+   "labels": [
+    "Bahasa Arab"
+   ],
+   "url": "https://www.alkhoirot.org/2022/12/terjemah-matan-kailani.html",
+   "status": 200,
+   "published": "2024-12-25"
+  },
+  {
+   "name": "Hikam",
+   "title": "Terjemah Al Hikam",
+   "ar": "متن الحكم العطائية",
+   "arOk": true,
+   "author": "Ibnu Athaillah Al-Iskandari",
+   "bidang": "Tasawuf",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2018/05/terjemah-al-hikam.html",
+   "status": 200,
+   "published": "2024-12-25"
+  },
+  {
+   "name": "Hidayatush Shibyan",
+   "title": "Terjemah Hidayatush Shibyan (Ilmu Tajwid Dasar)",
+   "ar": "منظومة هداية الصبيان",
+   "arOk": true,
+   "author": "Said Al-Hadhrami",
+   "labels": [
+    "Quran",
+    "Tajwid"
+   ],
+   "url": "https://www.alkhoirot.org/2023/11/terjemah-hidayatush-shibyan.html",
+   "status": 200,
+   "published": "2024-12-23"
+  },
+  {
+   "name": "Bidayatul Hidayah",
+   "title": "Terjemah Bidayatul Hidayah Al Ghazali",
+   "ar": "بداية الهداية للإمام الغزالي",
+   "arOk": true,
+   "author": "Imam Ghazali",
+   "bidang": "Tasawuf, akhlak, sufi, tarekat",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2018/01/terjemah-bidayatul-hidayah-al-ghazali.html",
+   "status": 200,
+   "published": "2024-12-22"
+  },
+  {
+   "name": "Al-Munqidz Minad Dhalal al-Ghazali",
+   "title": "Terjemah Al-Munqidz Minad Dhalal al-Ghazali",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Al-Ghazali",
+   "bidang": "",
+   "labels": [
+    "Filsafat",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-kitab-al-munqidz-minad-dhalal.html",
+   "status": 200,
+   "published": "2024-12-20"
+  },
+  {
+   "name": "Alfiyah ibnu Malik",
+   "title": "Terjemah Alfiyah ibnu Malik (Ilmu Nahwu dan Sharaf)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu Malik",
+   "bidang": "Gramatika tata bahasa Arab / Ilmu Nahwu & sharaf",
+   "labels": [
+    "Bahasa Arab",
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/terjemah-alfiyah-ibnu-malik.html",
+   "status": 200,
+   "published": "2024-12-20"
+  },
+  {
+   "name": "Tajwid Tuhfatul Athfal",
+   "title": "Terjemah Tajwid Tuhfatul Athfal",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syaikh Sulaiman bin Hasan bin Muhammad Al Jamzuriy",
+   "bidang": "Ilmu Tajwid Al-Qur'an (ilmu membaca Al-Quran dengan fasih, benar",
+   "labels": [
+    "Quran",
+    "Tajwid"
+   ],
+   "url": "https://www.alkhoirot.org/2017/01/terjemah-tajwid-tuhfatul-athfal.html",
+   "status": 200,
+   "published": "2024-12-16"
+  },
+  {
+   "name": "Book: Legal Maxims of Islamic Jurisprudence",
+   "title": "Book: Legal Maxims of Islamic Jurisprudence (Qaidah Fiqh)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/12/legal-maxims-of-islamic-jurisprudence.html",
+   "status": 200,
+   "published": "2024-12-15"
+  },
+  {
+   "name": "Hidayatul Mustafid",
+   "title": "Terjemah Hidayatul Mustafid (Ilmu Tajwid Dasar)",
+   "ar": "هداية المستفيد في احكام التجويد",
+   "arOk": true,
+   "author": "Muhammad al-Mahmud al-Najjar Abu Raima",
+   "bidang": "ilmu",
+   "labels": [
+    "Tajwid"
+   ],
+   "url": "https://www.alkhoirot.org/2023/11/terjemah-hidayatul-mustafid.html",
+   "status": 200,
+   "published": "2024-12-10"
+  },
+  {
+   "name": "Matan Al-Jazariyah",
+   "title": "Terjemah Al-Jazariyah (Ilmu Tajwid Al-Quran)",
+   "ar": "متن الجزرية",
+   "arOk": true,
+   "author": "Syamsuddin Abul Khair Muhammad bin Muhamad bin Muhammad bin Ali bin",
+   "bidang": "Ilmu Tajwid (Cara membaca makharijul huruf al-Quran)",
+   "labels": [
+    "Quran",
+    "Tajwid"
+   ],
+   "url": "https://www.alkhoirot.org/2018/02/matan-al-jazariyah.html",
+   "status": 200,
+   "published": "2024-12-09"
+  },
+  {
+   "name": "Doa Sehari-Hari dari al-Quran dan Sunnah",
+   "title": "Doa Sehari-Hari dari al-Quran dan Sunnah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Tim Penyusun",
+   "bidang": "Hadits, akhlak",
+   "labels": [
+    "Akhlak",
+    "Hadits",
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2024/12/doa-sehari-hari.html",
+   "status": 200,
+   "published": "2024-12-09"
+  },
+  {
+   "name": "Siyar A'lam An-Nubala",
+   "title": "Terjemah Siyar A'lam An-Nubala adz-Dzahabi",
+   "ar": "سير أعلام النبلاء",
+   "arOk": true,
+   "author": "Syamsuddin adz-Dzahabi, al-Dhahabi, al-Zhahabi, Zahabi",
+   "bidang": "Sejarah dan biografi tokoh dan ulama Islam dari Rasulullah, para Sahabat Nabi dan generasi setelahnya",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/12/terjemah-siyar-alam-nubala-adz-dzahabi.html",
+   "status": 200,
+   "published": "2024-12-08"
+  },
+  {
+   "name": "Al-Bidayah wan Nihayah",
+   "title": "Terjemah Al-Bidayah wan Nihayah",
+   "ar": "البداية والنهاية",
+   "arOk": true,
+   "author": "Ibnu Katsir",
+   "bidang": "Sejarah Islam dan",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2018/11/terjemah-al-hidayah-wan-nihayah.html",
+   "status": 200,
+   "published": "2024-12-07"
+  },
+  {
+   "name": "Khulasoh Nurul Yaqin fi Sirah Sayyid Al-Mursalin",
+   "title": "Terjemah Nurul Yaqin Juz 1 (Sejarah Nabi)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar Abdul Jabbar",
+   "bidang": "Sejarah Nabi Muhammad",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2017/04/terjemah-nurul-yaqin-sejarah-nabi.html",
+   "status": 200,
+   "published": "2024-12-07"
+  },
+  {
+   "name": "Ta'lim Muta'alim",
+   "title": "Terjemah Ta'lim Muta'allim (Akhlak Santri)",
+   "ar": "تعليم المتعلم طريق التعلم",
+   "arOk": true,
+   "author": "Burhanul Islam Al-Zarnuji",
+   "bidang": "Akhlak, tasawuf dan budi pekerti",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2017/08/terjemah-talim-mutaallim.html",
+   "status": 200,
+   "published": "2024-12-06"
+  },
+  {
+   "name": "Al-Quran Arabic English",
+   "title": "Al-Quran Arabic English",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/al-quran-arabic-english.html",
+   "status": 200,
+   "published": "2024-11-28"
+  },
+  {
+   "name": "Tafsir Ibnu Abbas al-Musamma Shahifah Ali bin Abi",
+   "title": "Terjemah Tafsir Ibnu Abbas",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-tafsir-ibnu-abbas.html",
+   "status": 200,
+   "published": "2024-11-25"
+  },
+  {
+   "name": "Minhajul ‘Abidin",
+   "title": "Terjemah Minhajul Abidin Al-Ghazali",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Al-Ghazali",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2022/12/terjemah-minhajul-abidin.html",
+   "status": 200,
+   "published": "2024-11-23"
+  },
+  {
+   "name": "Kimiya al-Sa'adah",
+   "title": "Terjemah Kimiyaus Sa'adah Al-Ghazali",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Ghazali",
+   "bidang": "Tasawuf, akhlak, sufi, tarekat",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-kimiyaus-saadah.html",
+   "status": 200,
+   "published": "2024-11-22"
+  },
+  {
+   "name": "Fihi Ma Fihi Mengarungi Samudera Kebijaksanaan",
+   "title": "Terjemah Fihi Ma Fihi Jalaluddin Rumi",
+   "ar": "فيه ما فيه",
+   "arOk": true,
+   "author": "Jalaluddin",
+   "bidang": "Tasawuf, sufisme",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-fihi-ma-fihi-jalaluddin-rumi.html",
+   "status": 200,
+   "published": "2024-11-20"
+  },
+  {
+   "name": "Jami'us Shaghir",
+   "title": "Terjemah Jamius Shaghir Suyuthi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Suyuthi /",
+   "bidang": "Hadits Nabi (Al Sunnah), kumpulan dan",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-jamius-shaghir.html",
+   "status": 200,
+   "published": "2024-11-18"
+  },
+  {
+   "name": "Al-Akhlaq lil Banat Juz 2",
+   "title": "Terjemah Akhlak lil Banat Juz 2",
+   "ar": "الأخلاق للبنات الجزء الثاني لطلاب المدارس الإسلامية بإندونيسيا",
+   "arOk": true,
+   "note": "bentuk huruf dinormalisasi",
+   "author": "Umar bin Ahmad Baraja",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/akhlak-lil-banat-juz-2.html",
+   "status": 200,
+   "published": "2024-11-15"
+  },
+  {
+   "name": "Al-Akhlaq lil Banat Juz 1",
+   "title": "Terjemah Akhlak lil Banat Juz 1",
+   "ar": "الأخلاق للبنات الجزء الأول لطلاب المدارس الإسلامية بإندونيسيا",
+   "arOk": true,
+   "note": "bentuk huruf dinormalisasi",
+   "author": "Umar bin Ahmad Baraja",
+   "bidang": "Etika",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-akhlak-lil-banat-juz-1.html",
+   "status": 200,
+   "published": "2024-11-15"
+  },
+  {
+   "name": "Asybah wan Nadhair",
+   "title": "Terjemah Asybah wan Nadhair",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Suyuthi / Suyuti",
+   "bidang": "Ushul fikih, Hukum syariah",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-asybah-wan-nadhair.html",
+   "status": 200,
+   "published": "2024-11-15"
+  },
+  {
+   "name": "Fiqh Lailatul Qadar",
+   "title": "Terjemah Fiqih Lailatul Qadar Nawawi",
+   "ar": "فقه ليلة القدر للنووي",
+   "arOk": true,
+   "author": "Imam Nawawi",
+   "bidang": "Fiqih",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-fiqh-lailatul-qadar-karya-imam.html",
+   "status": 200,
+   "published": "2024-11-14"
+  },
+  {
+   "name": "Miftah Daris Saadah",
+   "title": "Terjemah Miftah Daris Sa'adah Ibnu Qayyim",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tasawuf",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/11/terjemah-miftah-daris-saadah-ibnu-qayyim.html",
+   "status": 200,
+   "published": "2024-11-12"
+  },
+  {
+   "name": "Maulid Diba'",
+   "title": "Terjemah Maulid Diba'",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdur Rohman Ad-Diba’i",
+   "labels": [
+    "Sejarah",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/05/terjemah-maulid-diba.html",
+   "status": 200,
+   "published": "2024-11-08"
+  },
+  {
+   "name": "Tibyan Nawawi",
+   "title": "Terjemah Tibyan Nawawi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam",
+   "bidang": "Ulumul Quran, Sunnah, fikih",
+   "labels": [
+    "Akhlak",
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-tibyan-nawawi.html",
+   "status": 200,
+   "published": "2024-11-08"
+  },
+  {
+   "name": "Islamic Sharia: Theology and Jurisprudence",
+   "title": "Islamic Sharia: Theology and Jurisprudence",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Aqidah",
+    "Fiqih",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2024/10/islamic-sharia.html",
+   "status": 200,
+   "published": "2024-10-30"
+  },
+  {
+   "name": "Qotrun Nada",
+   "title": "Terjemah Qotrun Nada",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu Hisyam, Abu",
+   "bidang": "Gramatika",
+   "labels": [
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2024/10/terjemah-qotrun-nada.html",
+   "status": 200,
+   "published": "2024-10-17"
+  },
+  {
+   "name": "Buku 18 Kitab Abad 3 sd 13 Putuskan Nasab Habib",
+   "title": "Buku 18 Kitab Abad 3 sd 13 Putuskan Nasab Habib",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "K.H. Imaduddin",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/10/18-kitab-abad-3-sd-13-putuskan-nasab.html",
+   "status": 200,
+   "published": "2024-10-03"
+  },
+  {
+   "name": "Manuskrip Palsu Andalan Kaum Habib",
+   "title": "Manuskrip Palsu Andalan Kaum Habib",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "K.H. Imaduddin Utsman Al-Bantanie",
+   "bidang": "sejarah, Ilmu nasab, genealogi",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/10/manuskrip-palsu-andalan-kaum-habib.html",
+   "status": 200,
+   "published": "2024-09-30"
+  },
+  {
+   "name": "Qomi'ut Tughyan",
+   "title": "Terjemah kitab Qomi' At-Tughyan",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syeikh Muhammad Nawawi",
+   "bidang": "Aqidah, tauhid dan Akhlak budi pekerti luhur",
+   "labels": [
+    "Akhlak",
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/terjemah-kitab-qomi-at-tughyan.html",
+   "status": 200,
+   "published": "2024-09-24"
+  },
+  {
+   "name": "Jauhar Tauhid",
+   "title": "Terjemah Jauhar Tauhid",
+   "ar": "متن جوهرة التوحيد",
+   "arOk": true,
+   "author": "Ibrahim bin Ibrahim bin Hasan bin Ali",
+   "bidang": "Aqidah Iman Tauhid Ahlussunnah Wal Jamaah (Asy'ariyah)",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/terjemah-jauharatut-tauhid.html",
+   "status": 200,
+   "published": "2024-09-16"
+  },
+  {
+   "name": "Al-Kabair",
+   "title": "Terjemah Al-Kabair (Dosa-dosa Besar) dalam Islam",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Abdillah Muhammad bin Ahmad bin Utsman bin Qaimaz bin",
+   "bidang": "Fikih",
+   "labels": [
+    "Fiqih",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/terjemah-al-kabair-dosa-dosa-besar-al.html",
+   "status": 200,
+   "published": "2024-09-12"
+  },
+  {
+   "name": "Ahlal Musamaroh fi Hikayati Auliya il al-Asyarah",
+   "title": "Terjemah Ahlal Musamaroh (10 Wali Tanah Jawa)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syekh Kyai Abu Fadhol Senori",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/09/terjemah-ahlal-musamaroh.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Nahwu Wadhih",
+   "title": "Terjemah Nahwu Wadhih Juz 1",
+   "ar": "النحو الواضح في قواعد اللغة العربية",
+   "arOk": true,
+   "author": "Ali al-Jarim dan Mustafa Amin",
+   "bidang": "Gramatika tata bahasa Arab, nahwu dan sharaf",
+   "labels": [
+    "Bahasa Arab",
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/terjemah-nahwu-wadhih.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Risalah Ahlussunnah Wal Jamaah",
+   "title": "Terjemah Risalah Ahlussunnah Wal Jamaah Kyai Hasyim Asy'ari",
+   "ar": "رسالة أهل السنة و الجماعة في حديث الموتي و أشراط الساعة و بيان مفهوم السنة و البدعة",
+   "arOk": true,
+   "author": "Hadratusy Syaikh Kyai Hasyim Asy'ari",
+   "bidang": "Aqidah Ahlussunnah Wal Jamaah (Aswaja)",
+   "labels": [
+    "Aqidah",
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2017/06/terjemah-risalah-ahlussunnah-wal-jamaah.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Mabadi Fiqih Juz 2",
+   "title": "Terjemah Mabadiul Fiqhiyyah Juz 2",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-mabadiul-fiqhiyyah-juz-2.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Mabadi Fiqih Juz 1",
+   "title": "Terjemah Mabadiul Fiqhiyyah Juz 1",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar",
+   "bidang": "Fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-mabadi-fiqih-juz-1.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Mabadi Fiqih Juz 1",
+   "title": "Terjemah Mabadi Fiqih",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-mabadi-fiqih.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Qowaidul I’lal",
+   "title": "Terjemah Qowaidul I’lal (Ilmu Shorof Dasar)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Mundzir Nadzir",
+   "bidang": "Ilmu gramatika",
+   "labels": [
+    "Bahasa Arab",
+    "Sharaf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/01/terjemah-qowaidul-ilal.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Al-Quran bahasa Indonesia dan Melayu",
+   "title": "Terjemah Al-Quran bahasa Indonesia dan Melayu (Malay)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/terjemah-al-quran.html",
+   "status": 200,
+   "published": "2024-09-10"
+  },
+  {
+   "name": "Maroqil 'Ubudiyah: Syarah Bidayatul Hidayah",
+   "title": "Terjemah Maroqil Ubudiyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syeikh Muhammad Nawawi",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-maroqil-ubudiyah.html",
+   "status": 200,
+   "published": "2024-08-29"
+  },
+  {
+   "name": "Mabadiul Fiqhiyyah Juz 3",
+   "title": "Terjemah Mabadiul Fiqhiyyah Juz 3",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar Abdul",
+   "bidang": "Fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-mabadiul-fiqhiyyah-juz-3.html",
+   "status": 200,
+   "published": "2024-08-26"
+  },
+  {
+   "name": "Sahih Bukhari",
+   "title": "Terjemah Shahih Bukhari",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad bin Ismail Al-Bukhari",
+   "bidang": "Hadits / As-Sunnah",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-sahih-bukhari.html",
+   "status": 200,
+   "published": "2024-08-16"
+  },
+  {
+   "name": "Sunan Abu Dawud",
+   "title": "Terjemah Sunan Abu Dawud",
+   "ar": "سنن أبي داود",
+   "arOk": true,
+   "author": "Imam Abu Daud Sulaiman bin Al-Asy'ats Al-Sajistani)",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-sunan-abu-dawud.html",
+   "status": 200,
+   "published": "2024-08-16"
+  },
+  {
+   "name": "Shahih Ibnu Khuzaimah",
+   "title": "Terjemah Shahih Ibnu Khuzaimah",
+   "ar": "صحيح ابن خزيمة",
+   "arOk": true,
+   "author": "Ibnu Khuzaimah",
+   "bidang": "Hadits Nabi, al-Sunnah, syarah matan",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-shahih-ibnu-khuzaimah.html",
+   "status": 200,
+   "published": "2024-08-15"
+  },
+  {
+   "name": "Bidayatul Mujtahid",
+   "title": "Terjemah Bidayatul Mujtahid Ibnu Rusyd",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu Rusyd, Ibn Rushd, Ibnu Rusydi, Averroes",
+   "bidang": "Fiqih",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-bidayatul-mujtahid.html",
+   "status": 200,
+   "published": "2024-08-14"
+  },
+  {
+   "name": "Nailul Authar",
+   "title": "Terjemah Nailul Authar",
+   "ar": "نيل الأوطار",
+   "arOk": true,
+   "author": "Badruddin Ali al-Syaukani",
+   "bidang": "Hadits Nabi",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/terjemah-nailul-authar.html",
+   "status": 200,
+   "published": "2024-08-14"
+  },
+  {
+   "name": "Syarah Shahih Muslim",
+   "title": "Terjemah Syarah Shahih Muslim",
+   "ar": "المنهاج في شرح صحيح مسلم بن الحجاج",
+   "arOk": true,
+   "author": "Al-Imam Al-Hafizh Muhyiddin Abu Zakaria Yahya bin Syaraf bin Murri An-Nawawi",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2019/09/terjemah-syarah-shahih-muslim.html",
+   "status": 200,
+   "published": "2024-08-13"
+  },
+  {
+   "name": "Fathul Bari Syarah Sahih Al-Bukhari",
+   "title": "Terjemah Fathul Bari Syarah Bukhari",
+   "ar": "فتح الباري شرح صحيح البخاري",
+   "arOk": true,
+   "author": "Ibnu Hajar Asqalani",
+   "bidang": "Syarah hadits, hadits, al-sunnah",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/11/terjemah-fathul-bari.html",
+   "status": 200,
+   "published": "2024-08-12"
+  },
+  {
+   "name": "Sahih Muslim",
+   "title": "Terjemah Shahih Muslim",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Muslim",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-shahih-muslim.html",
+   "status": 200,
+   "published": "2024-08-11"
+  },
+  {
+   "name": "Hadits Arbain Nawawi",
+   "title": "Terjemah Hadits Arbain Nawawi",
+   "ar": "الأربعون النووية",
+   "arOk": true,
+   "author": "Yahya bin Syaraf An-Nawawi atau Imam Nawawi",
+   "bidang": "Hadits Nabi",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2017/01/terjemah-hadits-arbain-nawawi.html",
+   "status": 200,
+   "published": "2024-08-08"
+  },
+  {
+   "name": "Buku Guruku Orang-orang dari Pesantren",
+   "title": "Buku Guruku Orang-orang dari Pesantren",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Prof. KH",
+   "bidang": "Sejarah , pesantren",
+   "labels": [
+    "Pesantren",
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/08/guruku-orang-orang-dari-pesantren.html",
+   "status": 200,
+   "published": "2024-08-07"
+  },
+  {
+   "name": "Matan al-Baiquniyah",
+   "title": "Terjemah Matan al-Baiquniyah (Ilmu Mustalah Hadis)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar /Taha ibn Muhammad bin Futuh al-Baiquni al-Dimashqi",
+   "bidang": "ilmu hadits, musthalah hadis",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2023/11/terjemah-matan-al-baiquniyah.html",
+   "status": 200,
+   "published": "2024-08-07"
+  },
+  {
+   "name": "Al-Mu’jam Ash-Shaghir",
+   "title": "Terjemah Al Mu’jam Ash-Shaghir Thabrani",
+   "ar": "المعجم الصغير",
+   "arOk": true,
+   "author": "Imam Thabrani, Tabrani, Thabarani",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-al-mujam-ash-shaghir-thabrani.html",
+   "status": 200,
+   "published": "2024-07-31"
+  },
+  {
+   "name": "Al-Muhalla Ibnu Hazm",
+   "title": "Terjemah Al-Muhalla Ibnu Hazm",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu Hazm, Ibn Hazm",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-al-muhalla-ibnu-hazm.html",
+   "status": 200,
+   "published": "2024-07-30"
+  },
+  {
+   "name": "Kitab Metode Amtsilati Cara Mudah Membaca Kitab Kuning",
+   "title": "Kitab Metode Amtsilati Cara Mudah Membaca Kitab Kuning",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "H. Taufiqul Hakim",
+   "bidang": "Ilmu Nahwu dan",
+   "labels": [
+    "Nahwu",
+    "Sharaf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/kitab-amtsilati.html",
+   "status": 200,
+   "published": "2024-07-29"
+  },
+  {
+   "name": "Tafsir Al-Furqan",
+   "title": "Tafsir Al-Furqan A. Hassan",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "A",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/tafsir-al-furqan-hassan.html",
+   "status": 200,
+   "published": "2024-07-29"
+  },
+  {
+   "name": "Tafsir Hidayatul Insan Bi Tafsir Alquran",
+   "title": "Tafsir Hidayatul Insan bi Tafsir al-Quran",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Marwan bin Musa",
+   "bidang": "Tafsir",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/tafsir-hidayatul-insan-bi-tafsir-al.html",
+   "status": 200,
+   "published": "2024-07-28"
+  },
+  {
+   "name": "Adabul Alim wal Muta'allim Etika Sosial Guru dan Murid",
+   "title": "Terjemah Adabul Alim wal Muta'allim Etika Sosial Guru dan Murid",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Hadratusy Syekh Kyai Haji Hasyim Asy'ari",
+   "bidang": "Akhlaq dan Tasawuf",
+   "labels": [
+    "Akhlak"
+   ],
+   "url": "https://www.alkhoirot.org/2019/12/terjemah-adabul-alim-wal-mutaallim.html",
+   "status": 200,
+   "published": "2024-07-27"
+  },
+  {
+   "name": "Risalah Muawanah",
+   "title": "Terjemah Risalah Muawanah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdullah al-Haddad",
+   "bidang": "Tasawuf",
+   "labels": [
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-risalah-muawanah.html",
+   "status": 200,
+   "published": "2024-07-27"
+  },
+  {
+   "name": "Tahafut al-Falasifah",
+   "title": "Terjemah Tahafut al-Falasifah (Kerancuan Filsafat) Imam Ghazali",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam",
+   "bidang": "Tasawuf, filsafat",
+   "labels": [
+    "Filsafat"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-tahafut-al-falasifah-kerancuan.html",
+   "status": 200,
+   "published": "2024-07-27"
+  },
+  {
+   "name": "Al-Ajurumiyah English Translation Arabic Grammar",
+   "title": "Al-Ajurumiyah English Translation Arabic Grammar",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/al-ajurumiyah-english-translation.html",
+   "status": 200,
+   "published": "2024-07-25"
+  },
+  {
+   "name": "Tahafut al-Tahafut Ibnu Rushdi",
+   "title": "Terjemah Tahafut al-Tahafut Ibnu Rushdi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tasawuf, filsafat",
+   "labels": [
+    "Filsafat"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-tahafut-al-tahafut.html",
+   "status": 200,
+   "published": "2024-07-25"
+  },
+  {
+   "name": "Fiqih",
+   "title": "Terjemah Fiqih Empat Madzhab",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdurrahman Al-Jaziri",
+   "bidang": "Fiqih perbandingan (muqaran) empat madzhab",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-fiqih-empat-madzhab.html",
+   "status": 200,
+   "published": "2024-07-24"
+  },
+  {
+   "name": "Tafsir Nurul Quran : sebuah tafsir sederhana menuju cahaya",
+   "title": "Terjemah Tafsir Nurul Quran",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Allamah Kamal Faqih Imani",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-tafsir-nurul-quran.html",
+   "status": 200,
+   "published": "2024-07-11"
+  },
+  {
+   "name": "Durusul Lughat Al-Arabiyah",
+   "title": "Terjemah Durusul Lughat Al-Arabiyah V. Rahim",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Prof. Dr Vaniya Abdur Rahim",
+   "labels": [
+    "Bahasa Arab"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-durusul-lughat-al-arabiyah-v.html",
+   "status": 200,
+   "published": "2024-07-09"
+  },
+  {
+   "name": "Tafsir Fathul Qadir",
+   "title": "Terjemah Tafsir Fathul Qadir Al-Syaukani",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-tafsir-fathul-qadir-al-syaukani.html",
+   "status": 200,
+   "published": "2024-07-08"
+  },
+  {
+   "name": "Tafsir Fi Zhilalil Quran",
+   "title": "Terjemah Tafsir Fi Zhilalil Quran",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Sayyid Qutub",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/07/terjemah-tafsir-fi-zhilalil-quran.html",
+   "status": 200,
+   "published": "2024-07-07"
+  },
+  {
+   "name": "Alala Tanalul ‘Ilma",
+   "title": "Terjemah Alala Tanalul ‘Ilma",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "akhlak santri dalam mencari ilmu",
+   "labels": [
+    "Akhlak"
+   ],
+   "url": "https://www.alkhoirot.org/2023/05/terjemah-alala-tanalul-ilma.html",
+   "status": 200,
+   "published": "2024-06-29"
+  },
+  {
+   "name": "Aunul Ma'bud Syarah Sunan Abu Dawud",
+   "title": "Terjemah Aunul Ma'bud Syarah Sunan Abu Dawud",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Thayyib Muhammad Syamsul Haq Al-Adzim Abadi",
+   "bidang": "Hadits, al-Sunnah, penjelasan hadits nabawi",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-aunul-mabud-syarah-sunan-abu.html",
+   "status": 200,
+   "published": "2024-06-29"
+  },
+  {
+   "name": "Sirah Ibnu Hisyam",
+   "title": "Terjemah Sirah Nabawiyah Ibnu Hisyam (Ibn Hisham)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu",
+   "bidang": "Sejarah",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-sirah-nabawiyah-ibnu-hisyam.html",
+   "status": 200,
+   "published": "2024-06-22"
+  },
+  {
+   "name": "Tuhfatul Ahwadzi Syarah Sunan Tirmidzi",
+   "title": "Terjemah Tuhfatul Ahwadzi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abdurrahman Al",
+   "bidang": "",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-tuhfatul-ahwadzi.html",
+   "status": 200,
+   "published": "2024-06-20"
+  },
+  {
+   "name": "Zadul Ma'ad",
+   "title": "Terjemah Zadul Ma'ad Ibnu Qayyim",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu Qayyim Al-Jauziyyah",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-zadul-maad.html",
+   "status": 200,
+   "published": "2024-06-20"
+  },
+  {
+   "name": "Tafsir al-Ibriz",
+   "title": "Tafsir al-Ibriz",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "BISRI MUSTHOFA",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/tafsir-al-ibriz.html",
+   "status": 200,
+   "published": "2024-06-18"
+  },
+  {
+   "name": "Al-Mughni Ibnu Qudamah",
+   "title": "Terjemah Al-Mughni Ibnu Qudamah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ibnu",
+   "bidang": "Fikih madzhab",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-al-mughni-ibnu-qudamah.html",
+   "status": 200,
+   "published": "2024-06-18"
+  },
+  {
+   "name": "Tafsir Al-Qurthubi",
+   "title": "Terjemah Tafsir Al-Qurthubi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Syamsuddin Al-Qurtubi",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/terjemah-tafsir-al-qurthubi.html",
+   "status": 200,
+   "published": "2024-06-17"
+  },
+  {
+   "name": "Tafsir An-Nur",
+   "title": "Tafsir An-Nur Hasbi Ash-Shiddieqy",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/tafsir-nur-hasbi-ash-shiddieqy.html",
+   "status": 200,
+   "published": "2024-06-14"
+  },
+  {
+   "name": "Tafsir al-Mishbah",
+   "title": "Tafsir al-Mishbah Quraish Shihab",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Tafsir",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/tafsir-al-mishbah.html",
+   "status": 200,
+   "published": "2024-06-11"
+  },
+  {
+   "name": "Tafsir Qur'an Karim",
+   "title": "Tafsir Qur'an Karim Mahmud Yunus",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Prof. Dr. H. Mahmud Yunus",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/tafsir-quran-karim-mahmud-yunus.html",
+   "status": 200,
+   "published": "2024-06-11"
+  },
+  {
+   "name": "Al-Mustadrak 'ala al-Sahihain",
+   "title": "Terjemah Mustadrak Al-Hakim",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Hakim",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2024/06/mustadrak-al-hakim.html",
+   "status": 200,
+   "published": "2024-06-10"
+  },
+  {
+   "name": "Al-Adzkar Nawawi",
+   "title": "Terjemah Al-Adzkar Nawawi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Abu Zakariyah Muhyiddin Yahya bin Syarof An-Nawawi",
+   "bidang": "Tasawuf dan Dzikir berdasarkan dalil Quran dan hadis",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2019/04/terjemah-al-adzkar-nawawi.html",
+   "status": 200,
+   "published": "2024-06-09"
+  },
+  {
+   "name": "Musnad Ahmad",
+   "title": "Terjemah Musnad Ahmad",
+   "ar": "مسند أحمد",
+   "arOk": true,
+   "author": "Ahmad bin Hanbal",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-musnad-ahmad.html",
+   "status": 200,
+   "published": "2024-06-09"
+  },
+  {
+   "name": "Riyadus Sholihin",
+   "title": "Terjemah Riyadhus Shalihin",
+   "ar": "رياض الصالحين من كلام سيد المرسلين",
+   "arOk": true,
+   "author": "Imam Nawawi",
+   "bidang": "Kumpulan hadits",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/11/terjemah-riyadhus-shalihin.html",
+   "status": 200,
+   "published": "2024-05-21"
+  },
+  {
+   "name": "Tafsir Ibnu Katsir",
+   "title": "Terjemah Tafsir Ibnu Katsir",
+   "ar": "تفسير القرأن العظيم",
+   "arOk": true,
+   "author": "Ismail ibnu Katsir",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Quran",
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2018/11/terjemah-tafsir-ibnu-katsir.html",
+   "status": 200,
+   "published": "2024-05-19"
+  },
+  {
+   "name": "Buku Membongkar Skandal Ilmiyah sejarah dan Genealogi Ba’alwi",
+   "title": "Buku Membongkar Skandal Ilmiyah sejarah dan Genealogi Ba’alwi (Habaib) oleh Kyai Imaduddin",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Sejarah Baalawi, ilmu nasab, sejarah Islam",
+   "labels": [
+    "Sejarah"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/membongkar-skandal-ilmiyah-sejarah-dan.html",
+   "status": 200,
+   "published": "2024-03-24"
+  },
+  {
+   "name": "Nahwu Wadhih",
+   "title": "Terjemah Nahwu Wadhih Juz 2",
+   "ar": "النحو الواضح في قواعد اللغة العربية",
+   "arOk": true,
+   "author": "Ali al-Jarim dan Mustafa Amin",
+   "bidang": "Gramatika tata bahasa Arab",
+   "labels": [
+    "Bahasa Arab",
+    "Nahwu"
+   ],
+   "url": "https://www.alkhoirot.org/2024/03/terjemah-nahwu-wadhih-juz-2.html",
+   "status": 200,
+   "published": "2024-03-14"
+  },
+  {
+   "name": "Ayyuhal Walad Imam Ghazali",
+   "title": "Terjemah Ayyuhal Walad 25 Nasihat Imam Ghazali pada Generasi Muda",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Ghazali",
+   "bidang": "Tasawuf, Akhlaq",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/02/terjemah-ayyuhal-walad.html",
+   "status": 200,
+   "published": "2024-03-03"
+  },
+  {
+   "name": "Irsyadul Ibad",
+   "title": "Terjemah Irsyadul Ibad",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Zainuddin Al-Malibari",
+   "labels": [
+    "Aqidah",
+    "Fiqih",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2022/12/terjemah-irsyadul-ibad.html",
+   "status": 200,
+   "published": "2024-03-03"
+  },
+  {
+   "name": "Ibanatul Ahkam",
+   "title": "Terjemah Ibanatul Ahkam Syarah Bulughul Maram",
+   "ar": "إبانة الأحكام شرح بلوغ المرام في شرح أحاديث الأحكام",
+   "arOk": true,
+   "author": "Sayid Alawi bin Abbas Al-Maliki",
+   "bidang": "Hadits hukum",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/01/terjemah-ibanatul-ahkam.html",
+   "status": 200,
+   "published": "2024-02-25"
+  },
+  {
+   "name": "Uqudul Lujain",
+   "title": "Terjemah Uqudul Lujain",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Ilmu tasawuf, akhlak, etika berumah tangga",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2022/12/terjemah-uqudul-lujain.html",
+   "status": 200,
+   "published": "2024-02-25"
+  },
+  {
+   "name": "Fathul Izar",
+   "title": "Terjemah Fathul Izar",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "KH. Abdullah Fauzi",
+   "bidang": "fikih",
+   "labels": [
+    "Akhlak"
+   ],
+   "url": "https://www.alkhoirot.org/2024/02/terjemah-fathul-izar.html",
+   "status": 200,
+   "published": "2024-02-22"
+  },
+  {
+   "name": "Download Kitab Kurikulum Bahasa Arab LIPIA",
+   "title": "Download Kitab Kurikulum Bahasa Arab LIPIA",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [],
+   "url": "https://www.alkhoirot.org/2024/02/download-kitab-kurikulum-bahasa-arab.html",
+   "status": 200,
+   "published": "2024-02-16"
+  },
+  {
+   "name": "Husunul Hamidiyah",
+   "title": "Terjemah Husunul Hamidiyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Sayyid Husain Afandi",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2022/11/terjemah-hushunul-hamidiyah.html",
+   "status": 200,
+   "published": "2024-01-20"
+  },
+  {
+   "name": "Ilmu Arudh Mukhtashar Syafi ala Matan Kafi",
+   "title": "Terjemah Kitab Arudh dan Qawafi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Al-Damanhuri",
+   "bidang": "Sastra Arab, ilmu tentang bait syair",
+   "labels": [],
+   "url": "https://www.alkhoirot.org/2022/10/terjemah-ilmu-arudh-mukhtashar-as-syafi.html",
+   "status": 200,
+   "published": "2024-01-20"
+  },
+  {
+   "name": "Jauharul Maknun",
+   "title": "Terjemah Jauharul Maknun (Ilmu Balaghah)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [
+    "Bahasa Arab"
+   ],
+   "url": "https://www.alkhoirot.org/2024/01/terjemah-jauharul-maknun.html",
+   "status": 200,
+   "published": "2024-01-15"
+  },
+  {
+   "name": "Ushfuriyah",
+   "title": "Terjemah Kitab Usfuriyah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2024/01/terjemah-kitab-usfuriyah.html",
+   "status": 200,
+   "published": "2024-01-10"
+  },
+  {
+   "name": "Balaghah Wadhihah",
+   "title": "Terjemah Balaghah Wadhihah (Sastra Arab)",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Ali Jarim dan Mustafa Amin",
+   "bidang": "bahasa Arab, sastra Arab, ma'ani, bayan, badi', prosa, syair, puisi, sajak, fiksi, non-fiksi",
+   "labels": [
+    "Bahasa Arab"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-balaghah-wadhihah.html",
+   "status": 200,
+   "published": "2023-12-20"
+  },
+  {
+   "name": "Al-Akhlaq lil Banin Juz 4",
+   "title": "Terjemah Akhlak lil Banin Juz 4",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar bin Ahmad Baradja",
+   "bidang": "Etika budi",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-akhlak-lil-banin-juz-4.html",
+   "status": 200,
+   "published": "2023-12-17"
+  },
+  {
+   "name": "Al-Akhlaq lil Banat Juz 3",
+   "title": "Terjemah Akhlak lil Banat Jilid 3",
+   "ar": "الأخلاق للبنات الجزء الثاني لطلاب المدارس الإسلامية بإندونيسيا",
+   "arOk": true,
+   "note": "bentuk huruf dinormalisasi",
+   "author": "Umar bin Ahmad Baraja",
+   "labels": [
+    "Akhlak",
+    "Tasawuf"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-akhlak-lil-banat-jilid-3.html",
+   "status": 200,
+   "published": "2023-12-16"
+  },
+  {
+   "name": "Matan Kitab Tijan Darari / Tiijaan Al Daraari / Darori",
+   "title": "Terjemah Matan Al-Bajuri Tijan Darari",
+   "ar": "تيجان الدراري في التوحيد",
+   "arOk": true,
+   "author": "Ibrahim Al-Bajuri",
+   "bidang": "Ilmu Tauhid Ahlussunnah Wal Jamaah (Asy'ariyah)",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2018/10/terjemah-matan-al-bajuri-tijan-darari.html",
+   "status": 200,
+   "published": "2023-12-11"
+  },
+  {
+   "name": "Hasyiyah Al-Bajuriyah Matan Kitab Tijan Darari / Tiijaan Al",
+   "title": "Terjemah Tauhid Hasyiyah Al-Bajuri",
+   "ar": "تيجان الدراري في التوحيد",
+   "arOk": true,
+   "author": "Ibrahim Al-Bajuri",
+   "bidang": "Ilmu Tauhid Ahlussunnah Wal Jamaah (Asy'ariyah)",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2018/10/terjemah-tauhid-hasyiyah-al-bajuri.html",
+   "status": 200,
+   "published": "2023-12-11"
+  },
+  {
+   "name": "Hasyiyah Ad Dasuqi Ala Ummil Barohin",
+   "title": "Terjemah Hasyiyah Ad Dasuqi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad Arafah al-Dasuqi",
+   "bidang": "Tauhid, Akidah Ahlussunnah Wal Jamaah (Aswaja) Asy'ariyah, ilmu",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2023/12/terjemah-hasyiyah-ad-dasuqi.html",
+   "status": 200,
+   "published": "2023-12-10"
+  },
+  {
+   "name": "Matan Tauhid Aqidah Sanusiyah",
+   "title": "Terjemah Tauhid Sanusiyah (Ummul Barahin)",
+   "ar": "العقيدة الصغرى",
+   "arOk": true,
+   "author": "Abu Abdillah Muhammad bin Yusuf Al-Sanusi Al-Hasani",
+   "bidang": "Akidah Ahlussunnah Wal Jamaah (Aswaja) Asy'ariyah, ilmu kalam, ushuluddin.",
+   "labels": [
+    "Aqidah",
+    "Tauhid"
+   ],
+   "url": "https://www.alkhoirot.org/2017/06/terjemah-aqidah-sanusiyah.html",
+   "status": 200,
+   "published": "2023-12-10"
+  },
+  {
+   "name": "Al-Akhlaq lil Banin Juz 3",
+   "title": "Terjemah Akhlak lil Banin Juz 3",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar",
+   "bidang": "Etika budi pekerti Islam (akhlak)",
+   "labels": [
+    "Akhlak"
+   ],
+   "url": "https://www.alkhoirot.org/2023/11/terjemah-akhlak-lil-banin-juz-3.html",
+   "status": 200,
+   "published": "2023-12-01"
+  },
+  {
+   "name": "Ilmu Balaghah",
+   "title": "Ilmu Balaghah",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "DR. Hj. Rumadani Sagala, M.Ag",
+   "bidang": "Bahasa Arab, sastra",
+   "labels": [
+    "Bahasa Arab"
+   ],
+   "url": "https://www.alkhoirot.org/2023/11/ilmu-balaghah.html",
+   "status": 200,
+   "published": "2023-11-03"
+  },
+  {
+   "name": "Metodologi Imam Syafi'i tentang Tafsir Al-Quran",
+   "title": "Metodologi Imam Syafi'i tentang Tafsir Al-Quran",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Muhammad Misbah",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2023/09/pemikiran-imam-al-shafii-tentang-tafsir.html",
+   "status": 200,
+   "published": "2023-09-26"
+  },
+  {
+   "name": "Ilmu Falak dan Hisab Praktis",
+   "title": "Ilmu Falak dan Hisab Praktis",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "bidang": "Ilmu falak",
+   "labels": [
+    "Falak"
+   ],
+   "url": "https://www.alkhoirot.org/2023/02/ilmu-falak-praktik.html",
+   "status": 200,
+   "published": "2023-03-11"
+  },
+  {
+   "name": "Tafsir Al-Munir",
+   "title": "Terjemah Tafsir Munir Wahbah Zuhaili",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Dr. Wahbah al-Zuhaili",
+   "bidang": "Tafsir Al-Quran",
+   "labels": [
+    "Tafsir"
+   ],
+   "url": "https://www.alkhoirot.org/2022/09/terjemah-tafsir-munir.html",
+   "status": 200,
+   "published": "2023-02-12"
+  },
+  {
+   "name": "Asbabun Nuzul",
+   "title": "Terjemah Asbabun Nuzul Jalaluddin Suyuti",
+   "ar": "أسباب النزول المسمى لباب النقول في أسباب النزول",
+   "arOk": true,
+   "author": "Jalaluddin Suyuthi",
+   "bidang": "Ilmu Al-Quran",
+   "labels": [
+    "Quran"
+   ],
+   "url": "https://www.alkhoirot.org/2018/11/terjemah-asbabun-nuzul-suyuti.html",
+   "status": 200,
+   "published": "2022-12-18"
+  },
+  {
+   "name": "Bab Thaharah Bersuci",
+   "title": "Bab Thaharah Bersuci",
+   "ar": "منهاج الطالبين وعمدة المفتين في فقه مذهب الإمام الشافعي",
+   "arOk": true,
+   "author": "Imam Nawaw / Muhyiddin Abu Zakariya Yahya bin Syaraf bin Murrii",
+   "bidang": "Fikih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2022/08/bab-thaharah-bersuci.html",
+   "status": 200,
+   "published": "2022-08-21"
+  },
+  {
+   "name": "Profil Al-Khoirot Ponpes Kombinasi Salaf dan Modern",
+   "title": "Profil Al-Khoirot Ponpes Kombinasi Salaf dan Modern",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "labels": [],
+   "url": "https://www.alkhoirot.org/2022/02/pondok-pesantren-al-khoirot.html",
+   "status": 200,
+   "published": "2022-02-03"
+  },
+  {
+   "name": "Akhlak Lil Banin Juz 2",
+   "title": "Terjemah Akhlak Lil Banin Juz 2",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Umar bin Ahmad Baraja",
+   "bidang": "Etika budi pekerti Islam (akhlak)",
+   "labels": [
+    "Akhlak"
+   ],
+   "url": "https://www.alkhoirot.org/2017/11/terjemah-akhlaq-lil-banin-juz-2.html",
+   "status": 200,
+   "published": "2021-02-01"
+  },
+  {
+   "name": "Terjamah Kitab Al-Umm",
+   "title": "Terjemah Kitab Al-Umm Imam Syafi'i",
+   "ar": "الأم",
+   "arOk": true,
+   "author": "Imam Syafi'i",
+   "bidang": "fiqih madzhab Syafi'i",
+   "labels": [
+    "Fiqih"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-kitab-al-umm.html",
+   "status": 200,
+   "published": "2021-02-01"
+  },
+  {
+   "name": "Sunan",
+   "title": "Terjemah Sunan Musnad Ad-Darimi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Ad-Darimi",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2021/02/sunan-musnad-ad-darimi.html",
+   "status": 200,
+   "published": "2021-02-01"
+  },
+  {
+   "name": "Muwatta’ Malik",
+   "title": "Terjemah Muwatta Malik",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Malik bin Anas",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2021/01/terjemah-muwatta-malik.html",
+   "status": 200,
+   "published": "2021-01-31"
+  },
+  {
+   "name": "Sunan Ibnu Majah",
+   "title": "Terjemah Sunan Ibnu Majah",
+   "ar": "سنن ابن ماجة",
+   "arOk": true,
+   "author": "Imam Ibnu Majah",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-sunan-ibnu-majah.html",
+   "status": 200,
+   "published": "2021-01-31"
+  },
+  {
+   "name": "Sunan Nasa'i",
+   "title": "Terjemah Sunan Nasa'i",
+   "ar": "سنن النسائي",
+   "arOk": true,
+   "author": "Imam Nasa'i",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-sunan-nasai.html",
+   "status": 200,
+   "published": "2021-01-31"
+  },
+  {
+   "name": "Sunan Tirmidzi",
+   "title": "Terjemah Sunan Tirmidzi",
+   "ar": "",
+   "arOk": false,
+   "note": "tanpa judul Arab",
+   "author": "Imam Tirmidzi",
+   "bidang": "Hadits Nabi (Al Sunnah)",
+   "labels": [
+    "Hadits"
+   ],
+   "url": "https://www.alkhoirot.org/2018/04/terjemah-sunan-tirmidzi.html",
+   "status": 200,
+   "published": "2021-01-31"
+  }
+ ]
+}
