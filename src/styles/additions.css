@@ -487,3 +487,49 @@
     transform: none;
   }
 }
+
+/* ---------- Nada warna ikon layanan (Home, Doa, Tahlilan) ---------- */
+.tone-lapis { --tone-a: #2a37c9; --tone-b: #6b7cff; }
+.tone-emerald { --tone-a: #0b7a66; --tone-b: #34c9a2; }
+.tone-saffron { --tone-a: #d27a00; --tone-b: #f5b82e; }
+.tone-rubric { --tone-a: #c4321a; --tone-b: #ff7a59; }
+.tone-violet { --tone-a: #5b2fd0; --tone-b: #a77bff; }
+.tone-teal { --tone-a: #0b6f79; --tone-b: #29bfc4; }
+.tone-night { --tone-a: #14184a; --tone-b: #4a4fb0; }
+.tone-gold { --tone-a: #9a6a12; --tone-b: #e0ad4a; }
+.tone-rose { --tone-a: #b3144f; --tone-b: #ff6f9a; }
+
+.svc-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--tone-a, #2a37c9), var(--tone-b, #6b7cff));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 8px 18px -10px var(--tone-a, #2a37c9);
+  isolation: isolate;
+  overflow: hidden;
+}
+.svc-icon::after {
+  /* kilau lembut di sudut atas, seperti ikon aplikasi */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(80% 60% at 20% 0%, rgb(255 255 255 / 0.35), transparent 60%);
+}
+.svc-icon-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+}
+.svc-icon-xl {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+}

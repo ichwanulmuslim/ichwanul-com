@@ -32,6 +32,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
         subtitle: "Arab, Latin & terjemah Kemenag — mode majelis.",
       },
     },
+    {
+      params: { slug: "doa" },
+      props: {
+        eyebrow: "KUMPULAN DOA · ARAB & LATIN",
+        title: "Doa untuk setiap langkah.",
+        subtitle: "180 doa dalam 16 kategori — teks NU Online.",
+      },
+    },
     ...projects.map((p) => ({
       params: { slug: p.id },
       props: {

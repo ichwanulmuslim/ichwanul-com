@@ -38,73 +38,10 @@ import { GUIDES } from "../data/site";
       ))}
     </div>
   </div>
-  <a class="tahlil-callout" href="/tahlilan/">
-    <span class="tahlil-callout-ar" lang="ar" dir="rtl">التهليل</span>
-    <span class="tahlil-callout-text">
-      <span class="tahlil-callout-tag">BARU</span>
-      <strong>Tahlilan digital</strong>
-      <span>Surat Yasin, bacaan tahlil lengkap, mode majelis, tasbih, dan kalkulator hari peringatan.</span>
-    </span>
-    <span class="tahlil-callout-go" aria-hidden="true">→</span>
-  </a>
   <p class="worship-credit">Artikel dan layanan Al-Qur’an tersedia di situs NU Online. Tautan di atas membawa Anda ke sumber untuk membaca selengkapnya.</p>
 </section>
 
 <style>
-.tahlil-callout {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 28px;
-  padding: 20px 26px;
-  border-radius: 18px;
-  color: #f6f1e3;
-  text-decoration: none;
-  background:
-    radial-gradient(60% 120% at 100% 0%, rgb(246 196 84 / 0.3), transparent 70%),
-    linear-gradient(135deg, #0b1f2a, #14184a 60%, #0d8a74);
-  transition: transform 0.2s;
-}
-.tahlil-callout:hover {
-  transform: translateY(-2px);
-}
-.tahlil-callout-ar {
-  font-family: var(--font-arabic);
-  font-size: 2.4rem;
-  color: #f6c454;
-  line-height: 1.2;
-}
-.tahlil-callout-text {
-  display: grid;
-  gap: 2px;
-  flex: 1;
-}
-.tahlil-callout-text strong {
-  font-size: 1.2rem;
-}
-.tahlil-callout-text span:last-child {
-  color: rgb(246 241 227 / 0.75);
-  font-size: 0.92rem;
-}
-.tahlil-callout-tag {
-  justify-self: start;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: #1b1a2e;
-  background: #6fe6c6;
-}
-.tahlil-callout-go {
-  font-size: 1.6rem;
-  color: #f6c454;
-}
-@media (max-width: 640px) {
-  .tahlil-callout-ar {
-    display: none;
-  }
-}
 .worship-section {
   border-bottom: 1px solid var(--line);
   padding-block: 65px;

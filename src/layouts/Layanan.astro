@@ -1,0 +1,32 @@
+---
+// Tata letak layanan non-Tahlilan (mis. /doa/): palet "malam majelis" + toolbar lengket.
+import "../styles/tahlil.css";
+import "../styles/layanan.css";
+import Site from "./Site.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>[];
+}
+const { title, description, image, jsonLd } = Astro.props;
+---
+<Site title={title} description={description} image={image} jsonLd={jsonLd}>
+  <div class="tahlil-app layanan-app">
+    <slot />
+    <aside class="shell t-source">
+      <slot name="source" />
+    </aside>
+  </div>
+</Site>
+
+<script>
+  // Header situs ikut lengket: toolbar layanan diletakkan tepat di bawahnya.
+  const siteHeader = document.querySelector<HTMLElement>("header.header");
+  if (siteHeader) {
+    const setHead = () => document.documentElement.style.setProperty("--t-head", `${siteHeader.offsetHeight}px`);
+    new ResizeObserver(setHead).observe(siteHeader);
+    setHead();
+  }
+</script>

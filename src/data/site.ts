@@ -28,6 +28,7 @@ export const NAV = [
   { href: "/#daily", label: "Jadwal salat" },
   { href: "https://quran.nu.or.id/", label: "Baca Al-Qur’an", external: true },
   { href: "/#ibadah", label: "Panduan ibadah" },
+  { href: "/doa/", label: "Kumpulan doa" },
   { href: "/tahlilan/", label: "Tahlilan" },
   { href: SITE.blog, label: "Tulisan", external: true },
   { href: "/#konsultasi", label: "Konsultasi" },

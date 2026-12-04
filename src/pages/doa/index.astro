@@ -1,0 +1,195 @@
+---
+import Layanan from "../../layouts/Layanan.astro";
+import AppIcon from "../../components/AppIcon.astro";
+import { DOA_CATEGORIES, DOA_SOURCE, DOA_TOTAL, doaUrl } from "../../data/doa";
+import { SITE } from "../../data/site";
+
+// Doa yang paling sering dicari untuk akses cepat (slug kategori/doa di NU Online).
+const PICKS: [string, string][] = [
+  ["doa-keseharian", "doa-bangun-tidur"],
+  ["doa-keseharian", "doa-sebelum-makan"],
+  ["doa-keseharian", "doa-keluar-rumah"],
+  ["doa-perjalanan", "doa-naik-kendaraan"],
+  ["doa-shalat", "doa-usai-shalat-fardhu"],
+  ["doa-shalat", "doa-qunut"],
+  ["doa-keseharian", "doa-untuk-kedua-orang-tua"],
+  ["doa-keseharian", "doa-hendak-tidur"],
+];
+const picks = PICKS.flatMap(([c, d]) => {
+  const cat = DOA_CATEGORIES.find((x) => x.slug === c);
+  const doa = cat?.doa.find((x) => x.slug === d);
+  return cat && doa ? [{ cat, doa }] : [];
+});
+
+// Indeks pencarian ringan: nama doa, kategori, dan awal transliterasi.
+const searchIndex = DOA_CATEGORIES.flatMap((c) =>
+  c.doa.map((d) => ({
+    n: d.name,
+    c: c.name,
+    i: c.icon,
+    t: c.tone,
+    u: doaUrl(c, d),
+    l: (d.parts.find((p) => p.latin)?.latin ?? "").slice(0, 90),
+  })),
+);
+
+const description = `Kumpulan ${DOA_TOTAL} doa dalam ${DOA_CATEGORIES.length} kategori — keseharian, shalat, wudhu, rezeki, perjalanan, pernikahan, haji — teks Arab dan Latin dari Quran NU Online.`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Kumpulan Doa",
+    url: `${SITE.url}/doa/`,
+    inLanguage: "id",
+    description,
+    isBasedOn: DOA_SOURCE.url,
+  },
+];
+---
+<Layanan title="Kumpulan Doa Harian Arab & Latin — ichwanul" description={description} image="/og/doa.png" jsonLd={jsonLd}>
+  <section class="shell t-hero d-hero">
+    <div class="t-hero-copy">
+      <span class="eyebrow">KUMPULAN DOA / الأدعية</span>
+      <h1>Doa untuk<br /><em>setiap langkah.</em></h1>
+      <p class="intro">
+        Dari bangun tidur hingga tawaf, dari wudhu hingga mendoakan orang tua. {DOA_TOTAL} doa dalam {DOA_CATEGORIES.length}
+        kategori, teks Arab dan Latin dari Quran NU Online.
+      </p>
+      <label class="d-search">
+        <AppIcon name="search" size={20} />
+        <input type="search" placeholder="Cari doa — mis. tidur, hujan, utang, ujian…" data-search autocomplete="off" aria-label="Cari doa" />
+        <kbd>/</kbd>
+      </label>
+      <dl class="t-stats">
+        <div><dt>Doa</dt><dd>{DOA_TOTAL}</dd></div>
+        <div><dt>Kategori</dt><dd>{DOA_CATEGORIES.length}</dd></div>
+        <div><dt>Sumber</dt><dd class="d-stat-src">NU</dd></div>
+      </dl>
+    </div>
+    <div class="d-hero-art" aria-hidden="true">
+      <span class="d-hero-glow"></span>
+      <span class="d-hero-icon"><AppIcon name="hands" size={150} /></span>
+      <span class="d-hero-ar" lang="ar" dir="rtl">آمِين</span>
+    </div>
+  </section>
+
+  <section class="shell d-results" data-results hidden aria-live="polite">
+    <div class="d-results-head">
+      <h2 data-results-title>Hasil pencarian</h2>
+      <button class="t-btn" type="button" data-search-clear>Hapus pencarian</button>
+    </div>
+    <ol class="d-results-list" data-results-list></ol>
+  </section>
+
+  <div data-browse>
+    <section class="shell d-picks" aria-labelledby="d-picks-title">
+      <h2 id="d-picks-title" class="d-label">Paling sering dibaca</h2>
+      <div class="d-picks-row">
+        {picks.map(({ cat, doa }) => (
+          <a class={`d-pick tone-${cat.tone}`} href={doaUrl(cat, doa)}>
+            <span class="svc-icon"><AppIcon name={cat.icon} size={20} /></span>
+            <span>{doa.name}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="shell d-cats" aria-labelledby="d-cats-title">
+      <h2 id="d-cats-title" class="d-label">Semua kategori</h2>
+      <div class="d-cat-grid">
+        {DOA_CATEGORIES.map((c) => (
+          <a class={`d-cat tone-${c.tone}`} href={doaUrl(c)}>
+            <span class="svc-icon svc-icon-lg"><AppIcon name={c.icon} size={26} /></span>
+            <span class="d-cat-body">
+              <strong>{c.name}</strong>
+              <span>{c.blurb}</span>
+            </span>
+            <span class="d-cat-count">{c.doa.length}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <p slot="source">
+    Teks Arab dan Latin doa bersumber dari <a href={DOA_SOURCE.url}>{DOA_SOURCE.name} ↗</a> (Nahdlatul Ulama), lengkap
+    dengan nama penyalin dan pentransliterasinya di setiap doa. Untuk arti dan penjelasan lengkap, buka tautan “Arti di
+    NU Online” pada masing-masing doa.
+  </p>
+</Layanan>
+
+<script is:inline type="application/json" id="doa-index" set:html={JSON.stringify(searchIndex)}></script>
+
+<script>
+  type Entry = { n: string; c: string; i: string; t: string; u: string; l: string };
+  const index: Entry[] = JSON.parse(document.getElementById("doa-index")!.textContent || "[]");
+  const input = document.querySelector<HTMLInputElement>("[data-search]")!;
+  const results = document.querySelector<HTMLElement>("[data-results]")!;
+  const list = document.querySelector<HTMLOListElement>("[data-results-list]")!;
+  const browse = document.querySelector<HTMLElement>("[data-browse]")!;
+  const title = document.querySelector<HTMLElement>("[data-results-title]")!;
+
+  // Pencarian tanpa memedulikan huruf besar & tanda baca/diakritik Latin (ḫ, â, ‘).
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[‘’'`ʼ-]/g, "")
+      .replace(/\s+/g, " ");
+  const hay = index.map((e) => norm(`${e.n} ${e.c} ${e.l}`));
+
+  function run() {
+    const q = norm(input.value.trim());
+    if (q.length < 2) {
+      results.hidden = true;
+      browse.hidden = false;
+      return;
+    }
+    const words = q.split(" ");
+    const hits = index
+      .map((e, i) => ({ e, score: words.every((w) => hay[i].includes(w)) ? (norm(e.n).includes(q) ? 2 : 1) : 0 }))
+      .filter((h) => h.score)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 40);
+    title.textContent = hits.length ? `${hits.length} doa untuk “${input.value.trim()}”` : `Belum ada doa untuk “${input.value.trim()}”`;
+    list.replaceChildren(
+      ...hits.map(({ e }) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = e.u;
+        a.className = `d-hit tone-${e.t}`;
+        const name = document.createElement("strong");
+        name.textContent = e.n;
+        const cat = document.createElement("span");
+        cat.className = "d-hit-cat";
+        cat.textContent = e.c;
+        const lat = document.createElement("span");
+        lat.className = "d-hit-latin";
+        lat.textContent = e.l ? e.l + "…" : "";
+        a.append(name, cat, lat);
+        li.append(a);
+        return li;
+      }),
+    );
+    results.hidden = false;
+    browse.hidden = true;
+  }
+  input.addEventListener("input", run);
+  document.querySelector("[data-search-clear]")!.addEventListener("click", () => {
+    input.value = "";
+    run();
+    input.focus();
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== input && !(e.target as HTMLElement).closest("input, textarea")) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) {
+    input.value = q;
+    run();
+  }
+</script>

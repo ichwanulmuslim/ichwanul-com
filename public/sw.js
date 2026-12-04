@@ -4,11 +4,11 @@
  * - API AlAdhan: network-first dengan cache (jadwal tetap tampil saat luring).
  * Naikkan VERSION untuk memaksa pembaruan cache.
  */
-const VERSION = "v7";
+const VERSION = "v8";
 const STATIC = `static-${VERSION}`;
 const PAGES = `pages-${VERSION}`;
 const API = `api-${VERSION}`;
-const PRECACHE = ["/", "/projects/", "/offline/", "/tahlilan/", "/tahlilan/yasin/", "/tahlilan/tasbih/", "/tahlilan/peringatan/", "/favicon.svg", "/manifest.webmanifest", "/icons/icon-192.png"];
+const PRECACHE = ["/", "/projects/", "/offline/", "/tahlilan/", "/tahlilan/yasin/", "/tahlilan/tasbih/", "/tahlilan/peringatan/", "/doa/", "/favicon.svg", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

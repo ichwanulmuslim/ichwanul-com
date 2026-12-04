@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Home — katalog layanan (bagian atas) + hero portofolio sebagai bagian kedua
+   Data: src/data/services.ts · Ikon: src/components/AppIcon.astro
+   ========================================================================== */
+
+.svc-hero {
+  position: relative;
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+.svc-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40px -10vw 45% 45%;
+  background: linear-gradient(120deg, var(--saffron), var(--rubric) 55%, var(--accent));
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat, radial-gradient(closest-side, #000, transparent);
+  -webkit-mask-composite: source-in;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat, radial-gradient(closest-side, #000, transparent);
+  mask-composite: intersect;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+.svc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+}
+.svc-copy .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-ink);
+}
+.svc-copy .status-dot {
+  background: var(--malachite);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--malachite) 25%, transparent);
+}
+.svc-copy h1 {
+  margin: 26px 0 18px;
+  font-size: clamp(46px, 5.4vw, 80px);
+}
+.svc-copy .intro {
+  max-width: 62ch;
+  margin: 0;
+}
+.svc-kibo {
+  position: relative;
+  padding-right: 8px;
+  filter: drop-shadow(0 14px 18px rgb(26 31 99 / 0.22));
+}
+.svc-kibo .kibo-bubble {
+  right: 112px;
+  top: -18px;
+  border-bottom-right-radius: 4px;
+  animation: bubble-in 0.6s 0.8s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Lanjutkan ---------- */
+.svc-continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.svc-continue[hidden] {
+  display: none;
+}
+.svc-continue-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.svc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone-b) 45%, var(--line));
+  background: color-mix(in srgb, var(--tone-b) 10%, var(--card));
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.svc-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tone-a), var(--tone-b));
+}
+.svc-chip::after {
+  content: "→";
+  color: var(--muted);
+}
+
+/* ---------- Grup & tile ---------- */
+.svc-groups {
+  display: grid;
+  gap: 26px;
+  margin-top: 40px;
+}
+.svc-group {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.svc-group-title {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.svc-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 100%;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.18s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.svc-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--tone-b) 14%, transparent), transparent 70%);
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.svc-tile:hover,
+.svc-tile:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tone-b) 55%, var(--line));
+  box-shadow: 0 20px 40px -26px var(--tone-a);
+}
+.svc-tile:hover::before {
+  opacity: 1;
+}
+.svc-tile:hover .svc-icon {
+  transform: rotate(-6deg) scale(1.05);
+}
+.svc-tile .svc-icon {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.svc-body {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.svc-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.svc-title strong {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.svc-ext {
+  color: var(--muted);
+}
+.svc-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rubric), var(--saffron));
+}
+.svc-text {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.svc-meta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--tone-a);
+}
+[data-theme="dark"] .svc-meta {
+  color: var(--tone-b);
+}
+.svc-ar {
+  position: absolute;
+  right: 14px;
+  bottom: 6px;
+  z-index: -1;
+  font-size: 30px;
+  line-height: 1.4;
+  color: var(--tone-b);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* ---------- Hero portofolio (kini bagian kedua) ---------- */
+.hero-portfolio {
+  padding-top: 70px;
+  border-bottom: 1px solid var(--line);
+}
+.hero .hero-title {
+  margin: 0 0 26px;
+  font-size: clamp(46px, 5.6vw, 84px);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* ---------- Responsif ---------- */
+@media (width<=1100px) {
+  .svc-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .svc-group-title {
+    margin: 0;
+  }
+}
+@media (width<=900px) {
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svc-kibo .kibo {
+    width: 120px;
+    height: 120px;
+  }
+  .svc-kibo .kibo-bubble {
+    right: 90px;
+  }
+}
+@media (width<=640px) {
+  .svc-hero {
+    padding-top: 28px;
+  }
+  .svc-head {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .svc-kibo {
+    position: absolute;
+    right: 0;
+    top: 12px;
+    padding: 0;
+  }
+  .svc-kibo .kibo {
+    width: 84px;
+    height: 84px;
+  }
+  .svc-kibo .kibo-bubble {
+    display: none;
+  }
+  .svc-copy h1 {
+    font-size: clamp(40px, 11vw, 56px);
+    letter-spacing: -0.03em;
+    margin-top: 22px;
+  }
+  .svc-groups {
+    margin-top: 30px;
+    gap: 22px;
+  }
+  .svc-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .svc-tile {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .svc-text {
+    font-size: 13px;
+  }
+  .hero .hero-title {
+    font-size: clamp(40px, 11vw, 60px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-kibo .kibo-bubble {
+    animation: none;
+  }
+  .svc-tile,
+  .svc-tile .svc-icon {
+    transition: none;
+  }
+}

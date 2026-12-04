@@ -17,6 +17,7 @@ ichwanul.com/
 | `npm run release` | Build + salin ke `../main` (siap unggah) |
 | `npm run deploy` | Build + salin + unggah ke server (alias SSH `cpanel-kitab`) |
 | `npm run new:project -- "Nama Proyek"` | Buat file proyek baru (draf) |
+| `npm run sync:nu` | Ambil ulang teks tahlil, Yasin, dan doa dari Quran NU Online |
 | `npm run icons` | Buat ulang ikon PWA dari `public/favicon.svg` |
 
 ## Menambah / mengubah proyek
@@ -39,6 +40,7 @@ Draf saat ini: `dashboard-splp.md`, `mui.md` — lengkapi lalu terbitkan.
 ## Data lain yang sering diubah
 - `src/data/site.ts` — navigasi, WhatsApp, topik konsultasi, panduan ibadah, aplikasi KKD.
 - `src/data/cities.ts` — daftar kota jadwal salat.
+- `src/data/services.ts` — katalog layanan di bagian atas Home (judul, ikon, warna, grup). Ikon tersedia di `src/components/AppIcon.astro`; warna `tone-*` di `src/styles/additions.css`.
 
 ## Fitur
 - **SEO:** Open Graph & Twitter card, gambar OG per proyek (dibuat otomatis saat build), JSON-LD (Person, WebSite, CreativeWork, Breadcrumb), sitemap otomatis.
@@ -66,9 +68,17 @@ Workflow ada di `.github/workflows/deploy.yml`; isi secret yang disebut di bagia
 
 Sub-aplikasi bacaan tahlil: `/tahlilan/` (bacaan + mode majelis), `/tahlilan/yasin/`, `/tahlilan/tasbih/`, `/tahlilan/peringatan/`.
 
-- Teks Arab & Latin: `src/data/tahlil-nu.json`, diambil dari https://quran.nu.or.id/tahlil dengan `npm run sync:tahlil`. Periksa diff sebelum commit.
-- Surat Yasin: `src/data/yasin-nu.json` (Arab, Latin, terjemah Kemenag RI) dari https://quran.nu.or.id/yasin lewat perintah yang sama. Tanda mushaf yang belum ada di font Amiri dipetakan di `src/data/yasin.ts`.
+- Teks Arab & Latin: `src/data/tahlil-nu.json`, diambil dari https://quran.nu.or.id/tahlil dengan `npm run sync:nu`. Periksa diff sebelum commit.
+- Surat Yasin: `src/data/yasin-nu.json` (Arab, Latin, terjemah Kemenag RI) dari https://quran.nu.or.id/yasin lewat perintah yang sama. Tanda mushaf yang belum ada di font Amiri dipetakan di `src/data/arabic.ts` (dipakai juga oleh doa).
 - Mode majelis dipakai bersama: `src/components/Majelis.astro`.
 - Judul, bagian, jumlah ulangan, dan makna ringkas: `src/data/tahlil.ts` (ditulis sendiri, bukan salinan terjemah NU). Bila NU menambah bacaan, skrip/bangun akan gagal sampai nomornya diberi metadata di sini.
 - Gaya: `src/styles/tahlil.css`; tata letak bersama: `src/layouts/Tahlil.astro`.
 - Nama almarhum, pengaturan, hitungan tasbih, dan tanggal wafat hanya disimpan di `localStorage` perangkat pengguna.
+
+## Kumpulan Doa (`/doa/`)
+
+- Teks Arab & Latin: `src/data/doa-nu.json` (16 kategori, 180 doa) dari https://quran.nu.or.id/doa lewat `npm run sync:nu`.
+- Terjemah hanya disimpan untuk doa yang bersumber dari ayat Al-Qur’an (terjemah Kemenag RI). Arti doa lainnya milik NU Online dan ditautkan, tidak disalin.
+- Ikon, warna, dan deskripsi kategori: `CATEGORY_META` di `src/data/doa.ts` (kategori baru dari NU perlu ditambahkan di sini).
+- Halaman: `src/pages/doa/index.astro` (cari + kategori) dan `src/pages/doa/[kategori].astro`; tata letak `src/layouts/Layanan.astro`; gaya `src/styles/layanan.css`.
+

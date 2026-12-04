@@ -6,6 +6,9 @@ import Worship from "../components/Worship.astro";
 import Consultation from "../components/Consultation.astro";
 import Fihris from "../components/Fihris.astro";
 import Kibo from "../components/Kibo.astro";
+import AppIcon from "../components/AppIcon.astro";
+import { SERVICES, SERVICE_GROUPS } from "../data/services";
+import "../styles/catalog.css";
 import { FOCUS, KKD_APPS, KKD_CATALOG, SITE } from "../data/site";
 import { getProjects } from "../lib/projects";
 
@@ -33,7 +36,55 @@ const jsonLd = [
 ];
 ---
 <Site jsonLd={jsonLd}>
-  <section class="shell hero">
+  <section class="shell svc-hero" aria-labelledby="svc-title">
+    <div class="svc-head">
+      <div class="svc-copy">
+        <span class="eyebrow"><span class="status-dot"></span> LAYANAN ICHWANUL.COM</span>
+        <h1 id="svc-title">Teman ibadah<br /><em>setiap hari.</em></h1>
+        <p class="intro">
+          Jadwal salat, kumpulan doa, tasbih, Surat Yasin, dan tahlil — gratis, tanpa iklan,<br class="desktop-break" />
+          dan tetap bisa dibuka tanpa internet. Teks bersumber dari NU Online.
+        </p>
+        <div class="svc-continue" data-continue hidden>
+          <span class="svc-continue-label">Lanjutkan</span>
+        </div>
+      </div>
+      <div class="svc-kibo">
+        <Kibo mood="wave" size={150} label="Kibo, maskot ichwanul.com, sedang melambai" />
+        <span class="kibo-bubble">Mau buka layanan apa hari ini?</span>
+      </div>
+    </div>
+
+    <div class="svc-groups">
+      {SERVICE_GROUPS.map((g) => (
+        <section class="svc-group" aria-labelledby={`svc-g-${g.id}`}>
+          <h2 class="svc-group-title" id={`svc-g-${g.id}`}>{g.label}</h2>
+          <div class="svc-grid">
+            {SERVICES.filter((s) => s.group === g.id).map((s) => (
+              <a class={`svc-tile tone-${s.tone}`} href={s.href} data-svc={s.id}>
+                <span class="svc-icon svc-icon-lg"><AppIcon name={s.icon} size={26} /></span>
+                <span class="svc-body">
+                  <span class="svc-title">
+                    <strong>{s.title}</strong>
+                    {s.badge && <span class="svc-badge">{s.badge}</span>}
+                    {s.external && <AppIcon name="external" size={14} class="svc-ext" />}
+                  </span>
+                  <span class="svc-text">{s.text}</span>
+                  <span class="svc-meta">{s.meta}</span>
+                </span>
+                {s.arabic && <span class="svc-ar" lang="ar" dir="rtl" aria-hidden="true">{s.arabic}</span>}
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <DailyPrayer />
+  <Worship />
+
+  <section class="shell hero hero-portfolio" id="tentang" aria-labelledby="hero-title">
     <div class="hero-top">
       <span class="eyebrow"><span class="status-dot"></span> SOFTWARE · SYSTEMS · CONNECTIONS</span>
       <span class="edition">A PERSONAL PORTFOLIO / 02</span>
@@ -41,7 +92,7 @@ const jsonLd = [
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="hello">Halo, saya ichwanul.</p>
-        <h1>Merangkai kode.<br />Menghubungkan<br /><em>pengetahuan.</em></h1>
+        <h2 class="hero-title" id="hero-title">Merangkai kode.<br />Menghubungkan<br /><em>pengetahuan.</em></h2>
         <p class="intro">
           Software engineering, arsitektur, dan integrasi sistem.<br class="desktop-break" />
           Dengan ruang khusus untuk pengembangan aplikasi Android Kitab Kuning Digital.
@@ -53,10 +104,6 @@ const jsonLd = [
       </div>
       <div class="hero-art">
         <BookScene />
-        <div class="hero-kibo">
-          <Kibo mood="wave" size={172} label="Kibo, maskot ichwanul.com, sedang melambai" />
-          <span class="kibo-bubble">Assalamu’alaikum!</span>
-        </div>
         <div class="hero-art-note">
           <span>FEATURED COLLABORATION</span>
           <a href="/projects/kitab-kuning-digital/">Kitab Kuning Digital ↗</a>
@@ -71,8 +118,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <DailyPrayer />
-  <Worship />
 
   <section class="shell section" id="work">
     <div class="section-heading">
@@ -190,3 +235,33 @@ const jsonLd = [
     </div>
   </section>
 </Site>
+
+<script>
+  // "Lanjutkan": tampilkan pintasan dari progres yang tersimpan di perangkat ini.
+  const box = document.querySelector<HTMLElement>("[data-continue]");
+  const read = (k: string) => {
+    try {
+      return JSON.parse(localStorage.getItem(k) || "null");
+    } catch {
+      return null;
+    }
+  };
+  const items: [string, string, string][] = [];
+  const yasin = read("yasin:v1");
+  if (yasin?.last > 3 && yasin.last < 83) items.push([`/tahlilan/yasin/#ayat-${yasin.last}`, "violet", `Yasin ayat ${yasin.last}`]);
+  const tasbih = read("tasbih:v1");
+  if (tasbih?.day === new Date().toLocaleDateString("sv-SE")) {
+    const total = Object.values<number>(tasbih.today || {}).reduce((a, b) => a + b, 0);
+    if (total > 0) items.push(["/tahlilan/tasbih/", "teal", `Tasbih · ${total} hari ini`]);
+  }
+  if (box && items.length) {
+    for (const [href, tone, label] of items) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.className = `svc-chip tone-${tone}`;
+      a.textContent = label;
+      box.append(a);
+    }
+    box.hidden = false;
+  }
+</script>

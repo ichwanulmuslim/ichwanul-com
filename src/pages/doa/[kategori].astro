@@ -1,0 +1,248 @@
+---
+import Layanan from "../../layouts/Layanan.astro";
+import AppIcon from "../../components/AppIcon.astro";
+import { DOA_CATEGORIES, DOA_SOURCE, doaUrl, type DoaCategory } from "../../data/doa";
+import { SITE } from "../../data/site";
+
+export function getStaticPaths() {
+  return DOA_CATEGORIES.map((cat, i) => ({
+    params: { kategori: cat.slug },
+    props: { cat, prev: DOA_CATEGORIES[i - 1] ?? null, next: DOA_CATEGORIES[i + 1] ?? null },
+  }));
+}
+interface Props {
+  cat: DoaCategory;
+  prev: DoaCategory | null;
+  next: DoaCategory | null;
+}
+const { cat, prev, next } = Astro.props;
+const description = `${cat.doa.length} ${cat.name.toLowerCase()} — ${cat.blurb} Teks Arab dan Latin dari Quran NU Online.`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: cat.name,
+    url: `${SITE.url}${doaUrl(cat)}`,
+    inLanguage: "id",
+    description,
+    isBasedOn: `${DOA_SOURCE.url}/${cat.slug}`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "Kumpulan Doa", item: `${SITE.url}/doa/` },
+      { "@type": "ListItem", position: 3, name: cat.name, item: `${SITE.url}${doaUrl(cat)}` },
+    ],
+  },
+];
+---
+<Layanan title={`${cat.name} — Arab & Latin | Kumpulan Doa ichwanul`} description={description} image="/og/doa.png" jsonLd={jsonLd}>
+  <nav class="shell d-crumbs" aria-label="Kategori doa">
+    <a class="d-crumb-home" href="/doa/"><AppIcon name="hands" size={18} /> Kumpulan Doa</a>
+    <div class="d-chips">
+      {DOA_CATEGORIES.map((c) => (
+        <a href={doaUrl(c)} class={`tone-${c.tone}`} aria-current={c.slug === cat.slug ? "page" : undefined}>
+          <AppIcon name={c.icon} size={16} />
+          {c.name.replace(/^Doa /, "")}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <header class={`shell d-cat-hero tone-${cat.tone}`}>
+    <span class="svc-icon svc-icon-xl"><AppIcon name={cat.icon} size={38} /></span>
+    <div>
+      <span class="eyebrow">KUMPULAN DOA / {cat.doa.length} DOA</span>
+      <h1>{cat.name}</h1>
+      <p class="intro">{cat.blurb}</p>
+    </div>
+  </header>
+
+  <div class="t-toolbar" data-toolbar>
+    <div class="shell t-toolbar-inner">
+      <label class="y-jump">
+        <span>Doa</span>
+        <select data-jump aria-label="Lompat ke doa">
+          {cat.doa.map((d) => <option value={d.slug}>{d.name}</option>)}
+        </select>
+      </label>
+      <div class="t-toggles">
+        <label class="t-switch"><input type="checkbox" data-opt="latin" checked /> <span>Latin</span></label>
+        <div class="t-size" role="group" aria-label="Ukuran teks Arab">
+          <button type="button" data-size="-1" aria-label="Perkecil teks Arab">A−</button>
+          <button type="button" data-size="1" aria-label="Perbesar teks Arab">A+</button>
+        </div>
+      </div>
+      <div class="t-tools">
+        <a class="t-btn" href="/doa/"><AppIcon name="search" size={16} /> <span class="t-lbl">Cari doa</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell d-layout">
+    <nav class="t-toc d-toc" aria-label={`Daftar ${cat.name}`}>
+      <span class="t-toc-title">{cat.doa.length} doa</span>
+      <ol>
+        {cat.doa.map((d, i) => (
+          <li>
+            <a href={`#${d.slug}`} data-toc={d.slug}>
+              <span class="t-toc-num">{String(i + 1).padStart(2, "0")}</span>
+              <span>{d.name}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="t-reader d-reader" data-reader>
+      {cat.doa.map((d, i) => (
+        <article class="t-item d-doa" id={d.slug} data-doa={d.slug} tabindex="-1">
+          <header class="d-doa-head">
+            <span class="d-doa-num">{String(i + 1).padStart(2, "0")}</span>
+            <h2>{d.name}</h2>
+          </header>
+          {d.parts.map((p) =>
+            p.heading ? (
+              <h3 class="d-sub">{p.heading}</h3>
+            ) : (
+              <div class="d-part">
+                <p class="t-ar" lang="ar" dir="rtl">{p.ar}</p>
+                {p.latin && <p class="t-latin">{p.latin}</p>}
+                {p.terjemah && (
+                  <p class="t-makna"><span>Terjemah Kemenag</span>{p.terjemah}</p>
+                )}
+              </div>
+            ),
+          )}
+          <footer class="d-doa-foot">
+            {d.citation && <p class="d-cite">{d.citation}</p>}
+            {d.credits.length > 0 && <p class="d-credits">NU Online — {d.credits.join(" · ")}</p>}
+            <div class="d-actions">
+              <button class="t-btn" type="button" data-copy>
+                <AppIcon name="copy" size={16} /> <span data-copy-label>Salin</span>
+              </button>
+              <button class="t-btn" type="button" data-share-doa>
+                <AppIcon name="arrow" size={16} /> Bagikan
+              </button>
+              <a class="t-btn" href={d.nuUrl}>
+                Arti di NU Online <AppIcon name="external" size={15} />
+              </a>
+            </div>
+          </footer>
+        </article>
+      ))}
+
+      <nav class="d-pager" aria-label="Kategori lain">
+        {prev ? (
+          <a href={doaUrl(prev)} class={`tone-${prev.tone}`}>
+            <span>← Kategori sebelumnya</span>
+            <strong>{prev.name}</strong>
+          </a>
+        ) : <span></span>}
+        {next ? (
+          <a href={doaUrl(next)} class={`d-pager-next tone-${next.tone}`}>
+            <span>Kategori berikutnya →</span>
+            <strong>{next.name}</strong>
+          </a>
+        ) : <span></span>}
+      </nav>
+    </div>
+  </div>
+
+  <p slot="source">
+    Teks Arab dan Latin bersumber dari <a href={`${DOA_SOURCE.url}/${cat.slug}`}>{DOA_SOURCE.name} — {cat.name} ↗</a>
+    (Nahdlatul Ulama); nama penyalin, penerjemah, dan pentransliterasi tercantum di setiap doa. Terjemah hanya ditampilkan
+    untuk doa dari ayat Al-Qur’an (terjemah Kemenag RI); arti doa lainnya dapat dibaca di NU Online.
+  </p>
+</Layanan>
+
+<script>
+  const KEY = "doa:v1";
+  type State = { latin: boolean; size: number };
+  let state: State = { latin: true, size: 0 };
+  try {
+    state = { ...state, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+  } catch {}
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {}
+  };
+  const reader = document.querySelector<HTMLElement>("[data-reader]")!;
+  const apply = () => {
+    reader.classList.toggle("hide-latin", !state.latin);
+    document.documentElement.style.setProperty("--t-ar-scale", String(1 + state.size * 0.12));
+    document.querySelector<HTMLInputElement>("[data-opt=latin]")!.checked = state.latin;
+  };
+  document.querySelector<HTMLInputElement>("[data-opt=latin]")!.addEventListener("change", (e) => {
+    state.latin = (e.target as HTMLInputElement).checked;
+    save();
+    apply();
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-size]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.size = Math.max(-2, Math.min(5, state.size + Number(b.dataset.size)));
+      save();
+      apply();
+    }),
+  );
+
+  // Lompat ke doa & sorot daftar isi.
+  const jump = document.querySelector<HTMLSelectElement>("[data-jump]")!;
+  jump.addEventListener("change", () => {
+    const el = document.getElementById(jump.value);
+    el?.scrollIntoView({ block: "start" });
+    el?.focus({ preventScroll: true });
+    history.replaceState(null, "", `#${jump.value}`);
+  });
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")];
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = (en.target as HTMLElement).dataset.doa!;
+        tocLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.toc === id));
+        jump.value = id;
+      }),
+    { rootMargin: "-30% 0px -60% 0px" },
+  );
+  document.querySelectorAll("[data-doa]").forEach((d) => io.observe(d));
+
+  // Salin & bagikan per doa.
+  const flash = (btn: HTMLElement, text: string) => {
+    const old = btn.innerHTML;
+    btn.textContent = text;
+    setTimeout(() => (btn.innerHTML = old), 1600);
+  };
+  reader.addEventListener("click", async (e) => {
+    const t = e.target as HTMLElement;
+    const doa = t.closest<HTMLElement>("[data-doa]");
+    if (!doa) return;
+    const url = `${location.origin}${location.pathname}#${doa.dataset.doa}`;
+    const name = doa.querySelector("h2")!.textContent!.trim();
+    if (t.closest("[data-copy]")) {
+      const body = [...doa.querySelectorAll(".d-sub, .t-ar, .t-latin, .t-makna")]
+        .filter((el) => (el as HTMLElement).offsetParent !== null || el.classList.contains("t-ar"))
+        .map((el) => el.textContent!.trim())
+        .join("\n\n");
+      try {
+        await navigator.clipboard.writeText(`${name}\n\n${body}\n\nSumber: NU Online — ${url}`);
+        flash(t.closest("[data-copy]")!, "Tersalin ✓");
+      } catch {
+        flash(t.closest("[data-copy]")!, "Gagal menyalin");
+      }
+    } else if (t.closest("[data-share-doa]")) {
+      try {
+        if (navigator.share) await navigator.share({ title: name, url });
+        else {
+          await navigator.clipboard.writeText(url);
+          flash(t.closest("[data-share-doa]")!, "Tautan tersalin ✓");
+        }
+      } catch {}
+    }
+  });
+
+  apply();
+</script>
