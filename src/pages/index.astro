@@ -1,0 +1,187 @@
+---
+import Site from "../layouts/Site.astro";
+import BookScene from "../components/BookScene.astro";
+import DailyPrayer from "../components/DailyPrayer.astro";
+import Worship from "../components/Worship.astro";
+import Consultation from "../components/Consultation.astro";
+import Fihris from "../components/Fihris.astro";
+import { FOCUS, KKD_APPS, KKD_CATALOG, SITE } from "../data/site";
+import { getProjects } from "../lib/projects";
+
+const projects = await getProjects();
+const others = projects.filter((p) => p.id !== "kitab-kuning-digital");
+const shown = others.slice(0, 5);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ichwanul",
+    url: SITE.url,
+    inLanguage: "id",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE.author,
+    url: SITE.url,
+    sameAs: [SITE.instagram, SITE.blog],
+    jobTitle: "Software Engineer",
+    knowsAbout: ["Software Engineering", "System Architecture", "API Integration", "Interoperability", "Android"],
+  },
+];
+---
+<Site jsonLd={jsonLd}>
+  <section class="shell hero">
+    <div class="hero-top">
+      <span class="eyebrow"><span class="status-dot"></span> SOFTWARE · SYSTEMS · CONNECTIONS</span>
+      <span class="edition">A PERSONAL PORTFOLIO / 02</span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hello">Halo, saya ichwanul.</p>
+        <h1>Merangkai kode.<br />Menghubungkan<br /><em>pengetahuan.</em></h1>
+        <p class="intro">
+          Software engineering, arsitektur, dan integrasi sistem.<br class="desktop-break" />
+          Dengan ruang khusus untuk pengembangan aplikasi Android Kitab Kuning Digital.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Lihat karya pilihan <span>↗</span></a>
+          <a class="text-link" href="#focus">Kenali fokus saya <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <BookScene />
+        <div class="hero-art-note">
+          <span>FEATURED COLLABORATION</span>
+          <a href="/projects/kitab-kuning-digital/">Kitab Kuning Digital ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <span>Software Engineering</span>
+      <span>System Architecture</span>
+      <span>API Integration</span>
+      <span>Interoperability</span>
+    </div>
+  </section>
+
+  <DailyPrayer />
+  <Worship />
+
+  <section class="shell section" id="work">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">01 / KARYA PILIHAN</span>
+        <h2>Teknologi bertemu<br /><em>makna.</em></h2>
+      </div>
+      <p>Proyek yang dekat dengan pengetahuan,<br />dan bisa dijelajahi secara langsung.</p>
+    </div>
+
+    <article class="featured-project">
+      <div class="project-visual">
+        <div class="visual-heading"><span>KKD / DIGITAL LIBRARY</span><span>↗</span></div>
+        <div class="library-art" aria-hidden="true">
+          <div class="library-book one"><span>01</span><strong>ILMU</strong><small>KNOWLEDGE</small></div>
+          <div class="library-book two"><span>02</span><strong>ADAB</strong><small>CHARACTER</small></div>
+          <div class="library-book three"><span>03</span><strong>AMAL</strong><small>PRACTICE</small></div>
+        </div>
+        <span class="visual-footnote">ILUSTRASI EDITORIAL</span>
+      </div>
+      <div class="project-copy">
+        <div class="tags"><span>Android</span><span>Digital publishing</span><span>Team project</span></div>
+        <h3>Kitab Kuning Digital</h3>
+        <p>Berkontribusi bersama tim Kitab Kuning Digital dalam pengembangan aplikasi Android. Menghubungkan khazanah kitab dan konten keislaman dengan pengalaman membaca digital.</p>
+        <div class="role-line"><span>KONTRIBUSI</span><strong>Pengembangan aplikasi Android</strong></div>
+        <a class="button" href="/projects/kitab-kuning-digital/">Jelajahi proyek <span>↗</span></a>
+        <div class="project-evidence">
+          <a href="https://kitabkuning.id/">Website proyek ↗</a>
+          <a href={KKD_CATALOG}>Katalog Google Play ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="catalog-heading">
+      <h3>Dari katalog Kitab Kuning Digital</h3>
+      <span>APLIKASI OLEH TIM · GOOGLE PLAY</span>
+    </div>
+    <div class="apps-grid">
+      {KKD_APPS.map((app, i) => (
+        <a class="app-card group" href={app.href}>
+          <span class={`app-monogram app-tone-${i}`} aria-hidden="true">{app.monogram}</span>
+          <div>
+            <span class="app-label">ANDROID / KITAB KUNING DIGITAL</span>
+            <h4>{app.title}</h4>
+            <span class="app-link">Lihat di Google Play ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="catalog-note">Pilihan aplikasi Android yang diterbitkan oleh tim Kitab Kuning Digital. Jelajahi informasi selengkapnya melalui halaman Google Play masing-masing aplikasi.</p>
+  </section>
+
+  {others.length > 0 && (
+    <section class="shell section" id="fihris" aria-labelledby="fihris-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / FIHRIS PROYEK</span>
+          <h2 id="fihris-title">Bab-bab lain<br /><em>dari meja kerja.</em></h2>
+        </div>
+        <p>Platform, API, dan alat yang saya bangun,<br />disusun seperti daftar isi sebuah kitab.</p>
+      </div>
+      <Fihris projects={shown} startAt={2} />
+      <div class="fihris-more">
+        <span>{others.length + 1} proyek tercatat</span>
+        <a class="text-link" href="/projects/">Buka seluruh fihris <span>↗</span></a>
+      </div>
+    </section>
+  )}
+
+  <section class="shell section focus-section" id="focus">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">03 / BIDANG FOKUS</span>
+        <h2>Melihat sistem utuh.<br /><em>Memperhatikan detail.</em></h2>
+      </div>
+      <p>Dari struktur kode hingga pertukaran data,<br />empat bidang yang saling melengkapi.</p>
+    </div>
+    <div class="focus-list">
+      {FOCUS.map((f, i) => (
+        <article class="focus-row">
+          <span class="focus-number">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+          <div class="tags">{f.tags.map((t) => <span>{t}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell journal" id="journal">
+    <div class="journal-heading">
+      <span class="eyebrow">04 / CATATAN DI LUAR KODE</span>
+      <span class="journal-star" aria-hidden="true">✳</span>
+    </div>
+    <div class="journal-content">
+      <h2>Selalu ada hal baru<br />untuk <em>dipahami.</em></h2>
+      <div>
+        <p>Ruang untuk tulisan, gagasan, dan catatan.<br />Baca selengkapnya di blog pribadi saya.</p>
+        <a class="button button-light" href={SITE.blog}>Buka blog.ichwanul.com <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Consultation />
+
+  <section class="shell connect section" id="connect">
+    <div>
+      <span class="eyebrow">05 / TETAP TERHUBUNG</span>
+      <h2>Mari bertukar<br /><em>perspektif.</em></h2>
+    </div>
+    <div class="connect-links">
+      <a href={SITE.instagram}><span>Instagram · @ichwanul</span><span>↗</span></a>
+      <a href={SITE.blog}><span>Blog pribadi</span><span>↗</span></a>
+      <a href="https://kitabkuning.id/tentang-kami/"><span>Kenali tim Kitab Kuning Digital</span><span>↗</span></a>
+    </div>
+  </section>
+</Site>

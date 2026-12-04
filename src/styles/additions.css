@@ -1,0 +1,489 @@
+/* =========================================================
+   Tambahan desain — mengikuti sistem yang sudah ada:
+   kertas (--bg), tinta (--text), satu aksen tinta biru (--accent),
+   kedalaman lewat garis 1px saja (borders-only), basis jarak 4px.
+   Lihat .interface-design/system.md
+   ========================================================= */
+
+/* Aksesibilitas: target sentuh ≥ 44px untuk kontrol header */
+.controls button {
+  width: 44px;
+  height: 44px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.header nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Fihris: daftar proyek bergaya daftar isi kitab ---------- */
+.fihris-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.fihris-filter button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.fihris-filter button span {
+  color: var(--muted);
+  font: 10px var(--font-mono);
+  margin-left: 4px;
+}
+.fihris-filter button:hover {
+  border-color: var(--accent);
+}
+.fihris-filter button[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.fihris-filter button[aria-pressed="true"] span {
+  color: inherit;
+  opacity: 0.7;
+}
+.fihris-filter button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fihris-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.fihris-item {
+  border-bottom: 1px solid var(--line);
+}
+.fihris-link {
+  display: grid;
+  grid-template-columns: 44px 64px minmax(0, 1fr) minmax(24px, 0.35fr) auto 24px;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 4px;
+  transition: background-color 0.2s;
+}
+.fihris-link:hover {
+  background: color-mix(in oklab, var(--panel) 55%, transparent);
+}
+.fihris-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.fihris-number {
+  color: var(--muted);
+  font: 11px var(--font-mono);
+  letter-spacing: 1px;
+}
+.fihris-monogram {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fihris-monogram[lang="ar"] {
+  font-size: 21px;
+}
+.fihris-link:hover .fihris-monogram {
+  transform: rotate(-4deg) scale(1.04);
+}
+.fihris-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.fihris-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font: 9px/1.6 var(--font-mono);
+  letter-spacing: 1.4px;
+}
+.fihris-status {
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.fihris-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  vertical-align: 0;
+}
+.fihris-status.status-live::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.fihris-status.status-berjalan::before {
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  border-color: var(--accent);
+}
+.fihris-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+}
+.fihris-summary {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.fihris-leader {
+  align-self: center;
+  height: 1px;
+  background-image: radial-gradient(circle, var(--muted) 1px, transparent 1.2px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
+  opacity: 0.6;
+}
+.fihris-year {
+  font: 12px var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.fihris-arrow {
+  color: var(--muted);
+  transition: transform 0.2s, color 0.2s;
+}
+.fihris-link:hover .fihris-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+.fihris-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 24px 0;
+}
+.fihris-more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (width<=800px) {
+  .fihris-link {
+    grid-template-columns: 52px minmax(0, 1fr) 20px;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .fihris-number,
+  .fihris-leader,
+  .fihris-year {
+    display: none;
+  }
+  .fihris-monogram {
+    width: 52px;
+    height: 52px;
+  }
+  .fihris-title {
+    font-size: 19px;
+  }
+}
+
+/* ---------- Halaman proyek generik ---------- */
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: end;
+}
+.project-plate {
+  aspect-ratio: 4 / 5;
+  border-radius: 9px;
+  background: var(--art);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.project-plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#8c9b7b12 1px, transparent 1px),
+    linear-gradient(90deg, #8c9b7b12 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.project-plate::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.project-plate > span {
+  position: relative;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1;
+  text-align: center;
+  padding: 0 24px;
+}
+.project-plate small {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 8px var(--font-mono);
+  letter-spacing: 1.4px;
+}
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin: 0;
+}
+.project-meta > div {
+  padding: 20px 20px 20px 0;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.project-meta > div + div {
+  padding-left: 20px;
+}
+.project-meta > div:last-child {
+  border-right: 0;
+}
+.project-meta dt {
+  color: var(--muted);
+  font: 9px var(--font-mono);
+  letter-spacing: 1.4px;
+  margin-bottom: 8px;
+}
+.project-meta dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.project-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 64px;
+}
+.project-aside h2 {
+  font-size: 13px;
+  letter-spacing: 0;
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+.highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: hl;
+}
+.highlights li {
+  counter-increment: hl;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.highlights li::before {
+  content: counter(hl, decimal-leading-zero);
+  color: var(--accent);
+  font: 10px/2.2 var(--font-mono);
+}
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 24px;
+}
+.stack-list span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: 10px var(--font-mono);
+  color: var(--muted);
+}
+.prose {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.prose h2 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+  margin: 48px 0 12px;
+  font-weight: 500;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose h3 {
+  font-size: 18px;
+  margin: 32px 0 8px;
+  font-weight: 600;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose ul,
+.prose ol {
+  padding-left: 20px;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li {
+  margin-bottom: 8px;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose code {
+  background: var(--panel);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.85em;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  margin-top: 40px;
+}
+.project-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.project-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 0;
+  transition: color 0.15s;
+}
+.project-nav a:hover strong {
+  color: var(--accent);
+}
+.project-nav a + a,
+.project-nav .next {
+  text-align: right;
+  align-items: flex-end;
+}
+.project-nav span {
+  color: var(--muted);
+  font: 9px var(--font-mono);
+  letter-spacing: 1.4px;
+}
+.project-nav strong {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  transition: color 0.15s;
+}
+
+@media (width<=1100px) {
+  .project-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (width<=800px) {
+  .project-hero {
+    grid-template-columns: 1fr;
+  }
+  .project-plate {
+    aspect-ratio: 16 / 9;
+  }
+  .project-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-meta > div:nth-child(2) {
+    border-right: 0;
+  }
+  .project-meta > div:nth-child(3) {
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .project-meta > div:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- Pemberitahuan offline / pembaruan PWA ---------- */
+.offline-note {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 12px;
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fihris-monogram,
+  .fihris-arrow,
+  .day-fill {
+    transition: none !important;
+  }
+  .fihris-link:hover .fihris-monogram {
+    transform: none;
+  }
+}

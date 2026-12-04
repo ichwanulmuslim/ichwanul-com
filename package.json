@@ -1,0 +1,25 @@
+{
+  "name": "ichwanul-com",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync:main": "node scripts/sync-to-main.mjs",
+    "release": "astro build && node scripts/sync-to-main.mjs",
+    "new:project": "node scripts/new-project.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/amiri": "^5.3.0",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}

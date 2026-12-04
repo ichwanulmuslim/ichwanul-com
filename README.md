@@ -1,0 +1,48 @@
+# ichwanul.com — sumber Astro
+
+Folder ini adalah **kode sumber**. Hasil build disalin ke `../main`, yang merupakan cermin `public_html/main` di hosting.
+
+```
+ichwanul.com/
+├── main-src/   ← edit di sini (Astro)
+└── main/       ← hasil build, unggah isinya ke public_html/main
+```
+
+## Perintah
+
+| Perintah | Fungsi |
+|---|---|
+| `npm install` | Pasang dependensi (sekali) |
+| `npm run dev` | Server pengembangan di http://localhost:4321 |
+| `npm run release` | Build + salin ke `../main` (siap unggah) |
+| `npm run new:project -- "Nama Proyek"` | Buat file proyek baru (draf) |
+| `npm run icons` | Buat ulang ikon PWA dari `public/favicon.svg` |
+
+## Menambah / mengubah proyek
+
+Setiap proyek = satu file Markdown di `src/content/projects/`.
+
+1. `npm run new:project -- "Nama Proyek"`
+2. Isi frontmatter (judul, ringkasan, kategori, status, stack, tautan, sorotan) dan tulis isi studi kasus di bawahnya.
+3. Ubah `draft: true` → `draft: false` agar tampil.
+4. `npm run release`, lalu unggah folder `main`.
+
+Bidang penting:
+- `order` — urutan di fihris (kecil = lebih atas).
+- `featured` — disiapkan untuk sorotan beranda.
+- `localFolder` — catatan lokasi folder di komputer Anda; **tidak pernah ditampilkan**.
+- `customPage: true` — halaman dibuat manual di `src/pages/projects/<slug>.astro` (dipakai Kitab Kuning Digital).
+
+Draf saat ini: `dashboard-splp.md`, `mui.md` — lengkapi lalu terbitkan.
+
+## Data lain yang sering diubah
+- `src/data/site.ts` — navigasi, WhatsApp, topik konsultasi, panduan ibadah, aplikasi KKD.
+- `src/data/cities.ts` — daftar kota jadwal salat.
+
+## Fitur
+- **SEO:** Open Graph & Twitter card, gambar OG per proyek (dibuat otomatis saat build), JSON-LD (Person, WebSite, CreativeWork, Breadcrumb), sitemap otomatis.
+- **Jadwal salat:** 42 kota (WIB/WITA/WIT), "Lokasi saya" (koordinat dibulatkan ±1 km), hitung mundur per detik, garis waktu hari, Subuh esok hari setelah Isya, cache luring.
+- **PWA:** manifest, ikon, service worker (`public/sw.js`, naikkan `VERSION` bila perlu memaksa pembaruan), halaman `/offline/`.
+- **Hosting:** `public/.htaccess` — HTTPS, kompresi, cache aset, header keamanan (CSP), halaman 404.
+
+Pedoman desain: `.interface-design/system.md`.

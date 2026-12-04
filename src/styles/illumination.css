@@ -1,0 +1,1041 @@
+/* =========================================================
+   ILUMINASI — redesain berwarna ichwanul.com
+   Terinspirasi iluminasi mushaf & kitab kuning Nusantara:
+   kertas kunyit, lapis lazuli, tinta rubrik, malakit, emas.
+   Setiap warna punya arti — lihat .interface-design/system.md
+   ========================================================= */
+
+/* ---------- Dasar ---------- */
+html {
+  scroll-padding-top: 96px;
+}
+body {
+  font-size: 15px;
+  font-feature-settings: "ss01", "cv11";
+  background:
+    radial-gradient(1200px 600px at 100% -10%, color-mix(in oklab, var(--saffron) 14%, transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 8%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+:lang(ar),
+[lang="ar"] {
+  font-family: var(--font-arabic) !important;
+  font-style: normal;
+}
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30;
+}
+h1 {
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+em {
+  font-style: italic;
+  font-weight: 400;
+}
+h1 em,
+h2 em {
+  background: linear-gradient(100deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 50%, var(--rubric)) 55%, var(--saffron) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+.intro {
+  font-size: 16px;
+}
+.section-heading > p {
+  font-size: 14px;
+}
+
+/* Penanda bab ala rubrik: eyebrow bernomor diberi tinta merah */
+.section-heading .eyebrow,
+.case-header > .eyebrow,
+.project-hero .eyebrow {
+  color: var(--rubric);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-heading .eyebrow::before,
+.case-header > .eyebrow::before,
+.project-hero .eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url(/patterns/khatam.svg) center / 22px no-repeat;
+  mask: url(/patterns/khatam.svg) center / 22px no-repeat;
+}
+
+/* ---------- Header: kaca beku, menempel ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 78px;
+  width: 100%;
+  max-width: none;
+  padding-inline: max(56px, calc((100% - 1280px) / 2));
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+}
+.wordmark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.brand-mark {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  background: conic-gradient(from 210deg, var(--accent), var(--rubric), var(--saffron), var(--accent));
+  box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+.header nav {
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+.header nav a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.header nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.header nav a[aria-current="page"] {
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+}
+.controls button {
+  background: var(--card);
+}
+
+/* ---------- Tombol ---------- */
+.button {
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 15px 22px 15px 24px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 70%, var(--rubric)));
+  color: #fff;
+  box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--accent) 80%, transparent);
+}
+:root[data-theme="dark"] .button {
+  color: var(--contrast);
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 60%, var(--saffron)));
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px color-mix(in oklab, var(--accent) 85%, transparent);
+}
+.button:active {
+  transform: translateY(0) scale(0.98);
+}
+.button span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+}
+.text-link {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding-top: 40px;
+}
+.hero::before {
+  /* Ornamen khatam yang memudar */
+  content: "";
+  position: absolute;
+  inset: -40px -10vw 30% 40%;
+  background: linear-gradient(120deg, var(--saffron), var(--rubric) 55%, var(--accent));
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat, radial-gradient(closest-side, #000, transparent);
+  -webkit-mask-composite: source-in;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat, radial-gradient(closest-side, #000, transparent);
+  mask-composite: intersect;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-top .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-ink);
+}
+.hero .status-dot {
+  background: var(--malachite);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--malachite) 25%, transparent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--malachite) 0%, transparent);
+  }
+}
+.edition {
+  font-size: 11px;
+}
+.hello {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--rubric);
+}
+.hero h1 {
+  font-size: clamp(52px, 6.6vw, 96px);
+}
+.hero-bottom {
+  border: 0;
+  padding: 0 0 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+.hero-bottom span {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--text);
+}
+.hero-bottom span::before {
+  content: "✦" !important;
+  margin-right: 8px !important;
+}
+.hero-bottom span:nth-child(1) {
+  background: var(--accent-soft);
+}
+.hero-bottom span:nth-child(1)::before {
+  color: var(--accent);
+}
+.hero-bottom span:nth-child(2) {
+  background: var(--saffron-soft);
+}
+.hero-bottom span:nth-child(2)::before {
+  color: var(--gold);
+}
+.hero-bottom span:nth-child(3) {
+  background: var(--rubric-soft);
+}
+.hero-bottom span:nth-child(3)::before {
+  color: var(--rubric);
+}
+.hero-bottom span:nth-child(4) {
+  background: var(--malachite-soft);
+}
+.hero-bottom span:nth-child(4)::before {
+  color: var(--malachite);
+}
+.hero-art-note span,
+.scene-corner,
+.scene-caption {
+  font-size: 9px;
+}
+.hero-art-note a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- Ilustrasi buku: diwarnai ulang ---------- */
+.book-scene {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 75% 20%, color-mix(in oklab, var(--saffron) 55%, transparent), transparent 45%),
+    radial-gradient(circle at 15% 85%, color-mix(in oklab, var(--rubric) 35%, transparent), transparent 50%),
+    linear-gradient(160deg, #2a37c9, #1a1f63 70%);
+  box-shadow: 0 30px 60px -30px rgb(26 31 99 / 0.6);
+  color: #f6f1e3;
+}
+.scene-grid {
+  background: #fff;
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  opacity: 0.08;
+}
+.scene-corner,
+.scene-caption {
+  color: rgb(246 241 227 / 0.75);
+}
+.scene-orbit {
+  border: 1px dashed rgb(246 196 84 / 0.55);
+  animation: spin 60s linear infinite;
+}
+.scene-orbit::after {
+  border-color: rgb(255 255 255 / 0.18);
+}
+@keyframes spin {
+  to {
+    transform: translate(-50%) rotate(360deg);
+  }
+}
+.book-back {
+  background: linear-gradient(160deg, #f6c454, #e9a514);
+  border-right-color: #fff5d6;
+}
+.book-spine {
+  color: #5a3c05;
+}
+.book-front {
+  background: linear-gradient(165deg, #d93d22, #9e2412);
+  border-left-color: #7d1a0c;
+  border-right-color: #f6c454;
+  color: #fff5e0;
+}
+.book-border {
+  border-color: rgb(246 196 84 / 0.6);
+  border-radius: 2px;
+}
+.book-arabic {
+  color: #ffd98a;
+  font-size: 40px;
+}
+.digital-card {
+  border: 0;
+  border-radius: 14px;
+  background: #fffdf7;
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.5);
+}
+.digital-icon {
+  background: linear-gradient(135deg, #0d8a74, #48d1ae);
+  color: #fff;
+}
+.digital-card div > span {
+  font-size: 10px;
+}
+
+/* ---------- Bagian ---------- */
+.section {
+  border-bottom: 0;
+  padding-block: 96px;
+}
+.section + .section,
+.daily-section + .worship-section {
+  position: relative;
+}
+
+/* ---------- Karya unggulan ---------- */
+.featured-project {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-ink);
+}
+.project-visual {
+  background:
+    radial-gradient(circle at 80% 10%, rgb(255 255 255 / 0.35), transparent 40%),
+    linear-gradient(150deg, #f6c454, #e9a514 60%, #d98a0b);
+  color: #4a3204;
+}
+.project-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  opacity: 0.18;
+}
+.visual-heading,
+.visual-footnote {
+  font-size: 10px;
+  position: relative;
+}
+.library-book {
+  border-radius: 3px 8px 8px 3px;
+  color: #fff;
+  background: linear-gradient(170deg, #3346e0, #1d2795);
+  border-right-color: #fff5d6;
+  box-shadow: 14px 20px 24px -8px rgb(74 50 4 / 0.45);
+}
+.library-book.two {
+  color: #fff;
+  background: linear-gradient(170deg, #d93d22, #9e2412);
+}
+.library-book.three {
+  color: #fff;
+  background: linear-gradient(170deg, #0d8a74, #075c4d);
+}
+.library-book small {
+  font-size: 8px;
+}
+.tags span {
+  font-size: 11px;
+  background: var(--card);
+}
+.project-copy .tags span:nth-child(1) {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.project-copy .tags span:nth-child(2) {
+  border-color: transparent;
+  background: var(--saffron-soft);
+  color: var(--gold);
+}
+.project-copy .tags span:nth-child(3) {
+  border-color: transparent;
+  background: var(--malachite-soft);
+  color: var(--malachite);
+}
+.project-copy h3 {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+.project-copy > p {
+  font-size: 15px;
+}
+.role-line span,
+.catalog-heading > span,
+.app-label {
+  font-size: 10px;
+}
+.role-line strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.project-evidence {
+  font-size: 13px;
+  font-weight: 500;
+}
+.catalog-heading h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+/* Kartu aplikasi & monogram — tiap nada satu warna iluminasi */
+.app-card {
+  border-radius: 16px;
+  background: var(--card);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.app-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: var(--shadow-ink);
+}
+.app-monogram,
+.fihris-monogram.app-tone-0 {
+  background: linear-gradient(150deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 60%, var(--card)));
+  color: var(--accent);
+}
+.app-monogram {
+  border-radius: 12px;
+  font-family: var(--font-arabic);
+}
+.app-tone-1,
+.fihris-monogram.app-tone-1 {
+  background: linear-gradient(150deg, var(--saffron-soft), color-mix(in oklab, var(--saffron-soft) 60%, var(--card)));
+  color: var(--gold);
+}
+.app-tone-2,
+.fihris-monogram.app-tone-2 {
+  background: linear-gradient(150deg, var(--rubric-soft), color-mix(in oklab, var(--rubric-soft) 60%, var(--card)));
+  color: var(--rubric);
+}
+.app-tone-3,
+.fihris-monogram.app-tone-3 {
+  background: linear-gradient(150deg, var(--malachite-soft), color-mix(in oklab, var(--malachite-soft) 60%, var(--card)));
+  color: var(--malachite);
+}
+.app-card h4,
+.app-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.app-link {
+  font-size: 12px;
+  color: var(--accent);
+}
+.catalog-note {
+  font-size: 12px;
+}
+
+/* ---------- Fihris ---------- */
+.fihris-list {
+  border-top: 0;
+  display: grid;
+  gap: 12px;
+}
+.fihris-item {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.fihris-item::before {
+  /* Pita penanda buku */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--tone, var(--accent));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fihris-item:has(.app-tone-1) {
+  --tone: var(--saffron);
+}
+.fihris-item:has(.app-tone-2) {
+  --tone: var(--rubric);
+}
+.fihris-item:has(.app-tone-3) {
+  --tone: var(--malachite);
+}
+.fihris-item:hover {
+  transform: translateY(-3px);
+  border-color: transparent;
+  box-shadow: var(--shadow-ink);
+}
+.fihris-item:hover::before {
+  transform: scaleY(1);
+}
+.fihris-link {
+  padding: 22px 24px;
+}
+.fihris-link:hover {
+  background: transparent;
+}
+.fihris-number {
+  color: var(--rubric);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fihris-monogram {
+  border-radius: 14px;
+}
+.fihris-meta {
+  font-size: 10px;
+  font-weight: 600;
+}
+.fihris-status {
+  font-weight: 400;
+}
+.fihris-status.status-live {
+  color: var(--malachite);
+}
+.fihris-status.status-live::before {
+  background: var(--malachite);
+  border-color: var(--malachite);
+}
+.fihris-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 560;
+}
+.fihris-summary {
+  font-size: 14px;
+}
+.fihris-year {
+  font-size: 13px;
+}
+.fihris-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--panel);
+}
+.fihris-link:hover .fihris-arrow {
+  background: var(--tone, var(--accent));
+  color: #fff;
+}
+.fihris-filter button {
+  font-weight: 500;
+  font-size: 13px;
+  background: var(--card);
+}
+.fihris-filter button[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 70%, var(--rubric)));
+  border-color: transparent;
+  color: #fff;
+}
+.fihris-more {
+  font-size: 13px;
+}
+@media (width<=800px) {
+  .fihris-arrow {
+    width: 28px;
+    height: 28px;
+  }
+  .fihris-link {
+    padding: 18px;
+    grid-template-columns: 52px minmax(0, 1fr) 28px;
+  }
+}
+
+/* ---------- Bidang fokus: kartu warna ---------- */
+.focus-list {
+  border-top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.focus-row {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(260px 160px at 100% 0%, var(--tone-soft), transparent 70%),
+    var(--card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.focus-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.focus-row:nth-child(2) {
+  --tone: var(--gold);
+  --tone-soft: var(--saffron-soft);
+}
+.focus-row:nth-child(3) {
+  --tone: var(--rubric);
+  --tone-soft: var(--rubric-soft);
+}
+.focus-row:nth-child(4) {
+  --tone: var(--malachite);
+  --tone-soft: var(--malachite-soft);
+}
+.focus-row:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-ink);
+}
+.focus-number {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--tone);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+:root[data-theme="dark"] .focus-number {
+  color: var(--contrast);
+}
+.focus-row h3 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 560;
+  margin-top: 8px;
+}
+.focus-row > p {
+  font-size: 14px;
+  max-width: 46ch;
+}
+.focus-row .tags {
+  justify-content: start;
+  display: flex !important;
+}
+.focus-row .tags span {
+  border-color: transparent;
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+/* ---------- Jurnal: lembar iluminasi ---------- */
+.journal {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(600px 300px at 90% 10%, rgb(246 196 84 / 0.55), transparent 60%),
+    radial-gradient(500px 300px at 10% 110%, rgb(217 61 34 / 0.55), transparent 60%),
+    linear-gradient(135deg, #2a37c9, #1a1f63);
+  padding: 56px;
+  box-shadow: 0 40px 80px -40px rgb(26 31 99 / 0.7);
+}
+.journal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  opacity: 0.07;
+}
+.journal > * {
+  position: relative;
+}
+.journal .eyebrow {
+  color: #ffd98a;
+}
+.journal h2 em {
+  background: linear-gradient(100deg, #ffd98a, #ff9f84);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.journal p {
+  font-size: 15px;
+}
+.journal-star {
+  color: #ffd98a;
+  animation: spin-star 18s linear infinite;
+}
+@keyframes spin-star {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.button-light {
+  background: #fffdf7 !important;
+  color: #1a1f63 !important;
+}
+.button-light span {
+  background: #fdf0cc;
+}
+
+/* ---------- Terhubung ---------- */
+.connect-links > a {
+  font-size: 17px;
+  font-weight: 500;
+  padding: 24px 4px;
+  transition: padding 0.2s, color 0.2s;
+}
+.connect-links > a:hover {
+  padding-left: 14px;
+}
+.connect-links > a span:last-child {
+  color: var(--rubric);
+}
+
+/* ---------- Footer dengan pita warna ---------- */
+.footer {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 44px;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent) 0 25%, var(--saffron) 25% 50%, var(--rubric) 50% 75%, var(--malachite) 75% 100%);
+}
+.footer-main p,
+.footer-main > a:last-child {
+  font-size: 13px;
+}
+.footer-bottom {
+  font-size: 11px;
+}
+
+/* ---------- Ruang ibadah ---------- */
+#ibadah .quran-feature {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(400px 260px at 100% 0%, rgb(246 196 84 / 0.4), transparent 60%),
+    linear-gradient(160deg, #0d8a74, #064a3f);
+  box-shadow: 0 30px 60px -30px rgb(6 74 63 / 0.7);
+}
+#ibadah .quran-feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  opacity: 0.07;
+  pointer-events: none;
+}
+#ibadah .quran-feature > * {
+  position: relative;
+  z-index: 1;
+}
+#ibadah .quran-ornament {
+  color: rgb(255 217 138 / 0.25);
+}
+#ibadah .quran-provider {
+  color: #ffd98a;
+}
+#ibadah .quran-button {
+  background: #fffdf7;
+  color: #064a3f;
+}
+#ibadah .quran-button span {
+  background: #d6f1e9;
+}
+#ibadah .worship-guide {
+  border-radius: 16px;
+  padding-inline: 16px;
+  transition: background-color 0.2s;
+}
+#ibadah .worship-guide:hover {
+  background: var(--card);
+}
+#ibadah .worship-guide:nth-of-type(5n + 1) .guide-number { color: var(--accent); }
+#ibadah .worship-guide:nth-of-type(5n + 2) .guide-number { color: var(--gold); }
+#ibadah .worship-guide:nth-of-type(5n + 3) .guide-number { color: var(--rubric); }
+#ibadah .worship-guide:nth-of-type(5n + 4) .guide-number { color: var(--malachite); }
+#ibadah .worship-guide:nth-of-type(5n + 5) .guide-number { color: var(--accent); }
+#ibadah .guide-number {
+  font-weight: 700;
+  font-size: 13px;
+}
+#ibadah .worship-guide h4 {
+  font-family: var(--font-serif);
+  font-weight: 560;
+}
+#ibadah .guide-category {
+  color: var(--rubric);
+  font-weight: 600;
+}
+
+/* ---------- Konsultasi ---------- */
+#konsultasi .consultation-card {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+#konsultasi .consultation-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--tone);
+}
+#konsultasi .consultation-card:nth-child(4n + 2) {
+  --tone: var(--gold);
+  --tone-soft: var(--saffron-soft);
+}
+#konsultasi .consultation-card:nth-child(4n + 3) {
+  --tone: var(--rubric);
+  --tone-soft: var(--rubric-soft);
+}
+#konsultasi .consultation-card:nth-child(4n + 4) {
+  --tone: var(--malachite);
+  --tone-soft: var(--malachite-soft);
+}
+#konsultasi .consultation-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: var(--shadow-ink);
+}
+#konsultasi .consultation-category {
+  display: inline-block;
+  align-self: start;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--tone-soft);
+  color: var(--tone);
+  font-size: 10px;
+  font-weight: 600;
+}
+#konsultasi .consultation-top {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tone);
+}
+#konsultasi .consultation-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 560;
+}
+#konsultasi .consultation-link {
+  color: var(--tone);
+  font-weight: 600;
+}
+
+/* ---------- Halaman proyek ---------- */
+.project-plate {
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 80% 15%, rgb(246 196 84 / 0.6), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgb(217 61 34 / 0.45), transparent 50%),
+    linear-gradient(160deg, #2a37c9, #1a1f63);
+  box-shadow: 0 30px 60px -30px rgb(26 31 99 / 0.6);
+}
+.project-plate::before {
+  background: #fff;
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  mask: url(/patterns/khatam.svg) 0 0 / 56px repeat;
+  opacity: 0.08;
+}
+.project-plate::after {
+  border-color: rgb(246 196 84 / 0.45);
+  border-radius: 14px;
+}
+.project-plate > span {
+  color: #fff5e0;
+  font-family: var(--font-serif);
+}
+.project-plate small {
+  color: rgb(255 245 224 / 0.8);
+  font-size: 10px;
+}
+.project-meta {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  overflow: hidden;
+}
+.project-meta > div,
+.project-meta > div + div {
+  padding: 22px 24px;
+}
+.project-meta dt {
+  color: var(--rubric);
+  font-size: 10px;
+  font-weight: 600;
+}
+.project-meta dd {
+  font-weight: 500;
+}
+.highlights li::before {
+  color: var(--rubric);
+  font-weight: 700;
+}
+.stack-list span {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  font-size: 11px;
+}
+.prose h2 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+}
+.prose li::marker {
+  color: var(--rubric);
+}
+.project-nav a {
+  padding: 28px;
+  border-radius: 20px;
+  transition: background-color 0.2s;
+}
+.project-nav a:hover {
+  background: var(--card);
+}
+.project-nav strong {
+  font-family: var(--font-serif);
+  font-size: 24px;
+}
+.project-nav span {
+  color: var(--rubric);
+  font-size: 10px;
+}
+.back-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.case-details dl > div {
+  font-size: 14px;
+}
+
+/* ---------- Muncul saat digulir (stagger) ---------- */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.7s;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js-reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- Responsif ---------- */
+@media (width<=1100px) {
+  .header {
+    padding-inline: 36px;
+  }
+  .header nav {
+    top: 84px;
+  }
+  .header nav a {
+    padding: 4px 0;
+    font-size: 15px;
+  }
+}
+@media (width<=800px) {
+  .header {
+    padding-inline: 20px;
+    height: 70px;
+  }
+  .header nav {
+    top: 76px;
+  }
+  .focus-list {
+    grid-template-columns: 1fr;
+  }
+  .journal {
+    padding: 32px;
+  }
+  .project-copy h3 {
+    font-size: 32px;
+  }
+}
+@media (width<=560px) {
+  .hero h1 {
+    font-size: clamp(44px, 12.5vw, 64px);
+  }
+  .book-scene {
+    border-radius: 20px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

@@ -1,0 +1,79 @@
+---
+// "Fihris" — daftar proyek bergaya daftar isi kitab:
+// nomor bab, judul, garis titik penghubung, tahun. Monogram muncul saat disorot.
+import { projectUrl, type Project } from "../lib/projects";
+import { STATUS_LABEL } from "../data/site";
+
+interface Props {
+  projects: Project[];
+  filterable?: boolean;
+  startAt?: number;
+  headingLevel?: "h3" | "h4";
+}
+const { projects, filterable = false, startAt = 1, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+const categories = [...new Set(projects.map((p) => p.data.category))];
+---
+<div class="fihris" data-fihris>
+  {filterable && categories.length > 1 && (
+    <div class="fihris-filter" role="group" aria-label="Saring menurut kategori">
+      <button type="button" aria-pressed="true" data-filter="*">Semua <span>{projects.length}</span></button>
+      {categories.map((c) => (
+        <button type="button" aria-pressed="false" data-filter={c}>
+          {c} <span>{projects.filter((p) => p.data.category === c).length}</span>
+        </button>
+      ))}
+    </div>
+  )}
+  <ol class="fihris-list" start={startAt}>
+    {projects.map((p, i) => (
+      <li class="fihris-item" data-category={p.data.category}>
+        <a href={projectUrl(p)} class="fihris-link">
+          <span class="fihris-number">{String(startAt + i).padStart(2, "0")}</span>
+          <span class={`fihris-monogram app-tone-${p.data.tone}`} aria-hidden="true" lang={p.data.monogramLang} dir={p.data.monogramLang === "ar" ? "rtl" : undefined}>
+            {p.data.monogram}
+          </span>
+          <span class="fihris-body">
+            <span class="fihris-meta">
+              {p.data.category.toUpperCase()}
+              <span class={`fihris-status status-${p.data.status}`}>{STATUS_LABEL[p.data.status]}</span>
+            </span>
+            <Heading class="fihris-title">{p.data.title}</Heading>
+            <span class="fihris-summary">{p.data.summary}</span>
+          </span>
+          <span class="fihris-leader" aria-hidden="true"></span>
+          <span class="fihris-year">{p.data.year}</span>
+          <span class="fihris-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  {filterable && <p class="fihris-empty" hidden role="status">Belum ada proyek pada kategori ini.</p>}
+</div>
+
+{filterable && (
+  <script>
+    document.querySelectorAll<HTMLElement>("[data-fihris]").forEach((root) => {
+      const buttons = root.querySelectorAll<HTMLButtonElement>("[data-filter]");
+      const items = root.querySelectorAll<HTMLElement>(".fihris-item");
+      const empty = root.querySelector<HTMLElement>(".fihris-empty");
+      function apply(filter: string) {
+        let shown = 0;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+        items.forEach((li) => {
+          const on = filter === "*" || li.dataset.category === filter;
+          li.hidden = !on;
+          if (on) shown++;
+        });
+        if (empty) empty.hidden = shown > 0;
+        const url = new URL(location.href);
+        if (filter === "*") url.searchParams.delete("kategori");
+        else url.searchParams.set("kategori", filter);
+        history.replaceState(null, "", url);
+      }
+      buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter!)));
+      const initial = new URLSearchParams(location.search).get("kategori");
+      if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+    });
+  </script>
+)}

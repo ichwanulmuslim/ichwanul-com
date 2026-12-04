@@ -1,0 +1,163 @@
+---
+import { CONSULTATIONS, WA_GENERAL, wa } from "../data/site";
+---
+<section class="shell consultation-section" id="konsultasi" aria-labelledby="consultation-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">MULAI PERCAKAPAN / KONSULTASI</span>
+      <h2 id="consultation-title">Dari sebuah pertanyaan,<br /><em>menjadi kemungkinan.</em></h2>
+    </div>
+    <p>Pilih topik yang ingin dibahas. Pesan pembuka sudah disiapkan dan bisa Anda sesuaikan di WhatsApp.</p>
+  </div>
+  <div class="consultation-grid">
+    {CONSULTATIONS.map((c, i) => (
+      <article class="consultation-card">
+        <div class="consultation-top">
+          <span>{String(i + 1).padStart(2, "0")}</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+        <span class="consultation-category">{c.category}</span>
+        <h3>{c.title}</h3>
+        <p>{c.text}</p>
+        <details class="message-preview">
+          <summary>Lihat pesan pembuka</summary>
+          <p>{c.message}</p>
+        </details>
+        <a class="consultation-link" href={wa(c.message)} target="_blank" rel="noopener noreferrer" aria-label={`Konsultasi ${c.title} melalui WhatsApp (tab baru)`}>
+          Diskusikan via WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <div class="consultation-bottom">
+    <p>Pesan dikirim setelah Anda menekan Kirim di WhatsApp.</p>
+    <a class="text-link" href={WA_GENERAL} target="_blank" rel="noopener noreferrer">Mulai percakapan umum ↗</a>
+  </div>
+</section>
+
+<style>
+.consultation-section {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 65px;
+  padding-block: 15px 65px;
+}
+.consultation-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  display: grid;
+}
+.consultation-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+  padding: 26px;
+  display: flex;
+}
+.consultation-top {
+  width: 100%;
+  color: var(--muted);
+  justify-content: space-between;
+  margin-bottom: 28px;
+  font: 11px var(--font-mono);
+  display: flex;
+}
+.consultation-category {
+  letter-spacing: 1px;
+  color: var(--accent);
+  font: 8px/1.7 var(--font-mono);
+}
+.consultation-card h3 {
+  letter-spacing: -0.7px;
+  margin: 12px 0;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.consultation-card > p {
+  color: var(--muted);
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.message-preview {
+  width: 100%;
+  margin-bottom: 22px;
+}
+.message-preview summary {
+  color: var(--muted);
+  cursor: pointer;
+  padding-block: 5px;
+  font-size: 11px;
+}
+.message-preview summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.message-preview p {
+  white-space: pre-line;
+  background: var(--bg);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.consultation-link {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  color: var(--accent);
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 12px;
+  display: flex;
+}
+.consultation-link:hover {
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.consultation-bottom {
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-top: 24px;
+  display: flex;
+}
+.consultation-bottom p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+@media (width<=950px) {
+  .consultation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width<=600px) {
+  .consultation-grid {
+    grid-template-columns: 1fr;
+  }
+  .consultation-section {
+    margin-bottom: 45px;
+    padding-bottom: 45px;
+  }
+  .consultation-card {
+    padding: 24px;
+  }
+  .consultation-bottom {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+  .consultation-section h2 {
+    font-size: 34px;
+  }
+}
+</style>

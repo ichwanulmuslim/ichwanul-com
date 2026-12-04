@@ -1,0 +1,110 @@
+---
+import { render } from "astro:content";
+import Site from "../../layouts/Site.astro";
+import { getProjects, projectUrl, type Project } from "../../lib/projects";
+import { SITE, STATUS_LABEL } from "../../data/site";
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  return all
+    .filter((p) => !p.data.customPage)
+    .map((project) => {
+      const i = all.indexOf(project);
+      return {
+        params: { slug: project.id },
+        props: { project, prev: all[i - 1] ?? null, next: all[i + 1] ?? null },
+      };
+    });
+}
+
+interface Props {
+  project: Project;
+  prev: Project | null;
+  next: Project | null;
+}
+const { project, prev, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const url = new URL(projectUrl(project), SITE.url).href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: d.title,
+    description: d.summary,
+    url,
+    dateCreated: String(d.year),
+    inLanguage: "id",
+    keywords: d.stack.join(", "),
+    creator: { "@type": "Person", name: SITE.author, url: SITE.url },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url + "/" },
+      { "@type": "ListItem", position: 2, name: "Proyek", item: SITE.url + "/projects/" },
+      { "@type": "ListItem", position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Site title={`${d.title} — Portofolio ichwanul`} description={d.summary} image={`/og/${project.id}.png`} type="article" jsonLd={jsonLd}>
+  <section class="shell case-header">
+    <a class="back-link" href="/projects/">← Kembali ke fihris</a>
+    <div class="project-hero">
+      <div>
+        <div class="eyebrow">PROJECT NOTES / {d.category.toUpperCase()}</div>
+        <h1>{d.title}</h1>
+        {d.tagline && <p class="intro"><em>{d.tagline}</em></p>}
+        <p class="intro">{d.summary}</p>
+      </div>
+      <div class="project-plate" aria-hidden="true">
+        <span lang={d.monogramLang} dir={d.monogramLang === "ar" ? "rtl" : undefined}>{d.monogram}</span>
+        <small><span>ICHWANUL / {d.year}</span><span>{STATUS_LABEL[d.status].toUpperCase()}</span></small>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell">
+    <dl class="project-meta">
+      <div><dt>PERAN</dt><dd>{d.role}</dd></div>
+      <div><dt>TAHUN</dt><dd>{d.year}</dd></div>
+      <div><dt>STATUS</dt><dd>{STATUS_LABEL[d.status]}</dd></div>
+      <div><dt>KATEGORI</dt><dd>{d.category}</dd></div>
+    </dl>
+  </section>
+
+  <section class="shell section project-layout">
+    <aside class="project-aside">
+      {d.highlights.length > 0 && (
+        <>
+          <h2>Sorotan</h2>
+          <ul class="highlights">{d.highlights.map((h) => <li>{h}</li>)}</ul>
+        </>
+      )}
+      {d.stack.length > 0 && (
+        <div class="stack-list" aria-label="Teknologi">{d.stack.map((s) => <span>{s}</span>)}</div>
+      )}
+    </aside>
+    <div>
+      <div class="prose"><Content /></div>
+      <div class="project-links">
+        {d.links.map((l, i) => (
+          <a class={i === 0 ? "button" : "text-link"} href={l.href}>{l.label} <span>↗</span></a>
+        ))}
+        <a class="text-link" href="/#konsultasi">Diskusikan proyek serupa ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="shell project-nav" aria-label="Proyek lain">
+    {prev ? (
+      <a href={projectUrl(prev)}><span>← BAB SEBELUMNYA</span><strong>{prev.data.title}</strong></a>
+    ) : <span></span>}
+    {next ? (
+      <a href={projectUrl(next)} class="next"><span>BAB BERIKUTNYA →</span><strong>{next.data.title}</strong></a>
+    ) : <span></span>}
+  </nav>
+</Site>

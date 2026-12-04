@@ -1,0 +1,945 @@
+---
+import { CITIES } from "../data/cities";
+const PRAYERS = [
+  { key: "Fajr", name: "Subuh" },
+  { key: "Sunrise", name: "Terbit", marker: "Matahari terbit" },
+  { key: "Dhuhr", name: "Zuhur" },
+  { key: "Asr", name: "Asar" },
+  { key: "Maghrib", name: "Magrib" },
+  { key: "Isha", name: "Isya" },
+];
+const groups = ["WIB", "WITA", "WIT"].map((label) => ({ label, cities: CITIES.filter((c) => c.label === label) }));
+---
+<section class="shell daily-section" id="daily" aria-labelledby="daily-title">
+  <div class="daily-heading">
+    <div>
+      <span class="eyebrow">SEJENAK / HARI INI</span>
+      <h2 id="daily-title">Menjaga waktu.<br /><em>Merawat keseharian.</em></h2>
+    </div>
+    <p>Kalender dan waktu salat,<br />dalam satu pandangan.</p>
+  </div>
+
+  <div class="daily-panel">
+    <div class="daily-calendar">
+      <span class="sky-orb" aria-hidden="true"></span>
+      <span class="sky-stars" aria-hidden="true"></span>
+      <span class="eyebrow">KALENDER HARI INI · <span id="sky-label">—</span></span>
+      <p id="daily-weekday">Hari ini</p>
+      <div class="daily-date">
+        <strong id="daily-day">—</strong>
+        <span id="daily-month">Memuat tanggal…</span>
+      </div>
+      <p id="daily-hijri">Memuat kalender Hijriah…</p>
+      <div class="daily-clock">
+        <span class="status-dot"></span>
+        <time id="daily-clock">—</time>
+        <span id="daily-zone">WIB · Jakarta</span>
+      </div>
+      <div class="countdown" id="countdown" hidden>
+        <span class="eyebrow" id="countdown-label">MENUJU</span>
+        <strong id="countdown-time" aria-live="off">--:--:--</strong>
+      </div>
+    </div>
+
+    <div class="daily-prayers">
+      <div class="prayer-heading">
+        <h3>Jadwal salat</h3>
+        <div class="city-control">
+          <label for="prayer-city">Pilih kota</label>
+          <select id="prayer-city">
+            <option value="lokasi" hidden>Lokasi saya</option>
+            {groups.map((g) => (
+              <optgroup label={g.label}>
+                {g.cities.map((c) => <option value={c.id}>{c.name}</option>)}
+              </optgroup>
+            ))}
+          </select>
+          <button type="button" id="prayer-locate" class="locate" aria-describedby="locate-note">
+            <span aria-hidden="true">◎</span> Lokasi saya
+          </button>
+        </div>
+      </div>
+      <p id="prayer-status" class="prayer-status" role="status">Menyiapkan jadwal…</p>
+
+      <div class="prayer-grid" id="prayer-grid" aria-busy="true">
+        {PRAYERS.map((p) => (
+          <div class="prayer-time" data-prayer={p.key}>
+            <span>{p.name}</span>
+            <strong data-time>—</strong>
+            <small data-marker>{p.marker ?? " "}</small>
+          </div>
+        ))}
+      </div>
+
+      <div class="day-line" id="day-line" aria-hidden="true">
+        <div class="day-track">
+          <span class="day-fill" id="day-fill"></span>
+          {PRAYERS.map((p) => <span class="day-tick" data-tick={p.key} title={p.name}></span>)}
+          <span class="day-now" id="day-now"></span>
+        </div>
+        <div class="day-scale"><span>00.00</span><span>06.00</span><span>12.00</span><span>18.00</span><span>24.00</span></div>
+      </div>
+
+      <div class="prayer-bottom">
+        <p id="prayer-next">Waktu mengikuti kota yang dipilih.</p>
+        <button type="button" id="prayer-retry" hidden>Coba lagi ↻</button>
+      </div>
+      <p class="prayer-source">
+        Sumber: <a href="https://aladhan.com/prayer-times-api">AlAdhan</a> · metode Kemenag. Perhitungan untuk pusat kota; sesuaikan dengan jadwal masjid setempat.
+        <span id="locate-note">“Lokasi saya” memakai koordinat yang dibulatkan (±1 km), hanya disimpan di perangkat ini dan dikirim ke AlAdhan untuk menghitung jadwal.</span>
+      </p>
+    </div>
+  </div>
+  <p class="calendar-note">
+    Tanggal Hijriah adalah konversi Umm al-Qura untuk tanggal Masehi yang ditampilkan; penetapan lokal dapat berbeda. Kalender berganti pada tengah malam zona kota pilihan. Jadwal yang sudah dimuat disimpan di perangkat sehingga tetap tampil saat luring.
+  </p>
+  <noscript>
+    <p class="prayer-status">
+      Aktifkan JavaScript untuk kalender dan jadwal salat hari ini.
+      <a href="https://aladhan.com/prayer-times">Lihat jadwal di AlAdhan ↗</a>
+    </p>
+  </noscript>
+</section>
+
+<script>
+  import { CITIES, type City } from "../data/cities";
+
+  type Prayer = { key: string; name: string; at: number };
+  type Place = Omit<City, "label"> & { label: string };
+
+  const PRAYERS = [
+    { key: "Fajr", name: "Subuh" },
+    { key: "Sunrise", name: "Terbit" },
+    { key: "Dhuhr", name: "Zuhur" },
+    { key: "Asr", name: "Asar" },
+    { key: "Maghrib", name: "Magrib" },
+    { key: "Isha", name: "Isya" },
+  ];
+  const DAY = 86_400_000;
+
+  const root = document.querySelector<HTMLElement>("#daily")!;
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+  const select = $<HTMLSelectElement>("prayer-city");
+  const retry = $<HTMLButtonElement>("prayer-retry");
+  const locate = $<HTMLButtonElement>("prayer-locate");
+
+  // ---------- Tanggal & zona ----------
+  function dateKey(d: Date, zone: string) {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: zone, day: "2-digit", month: "2-digit", year: "numeric" }).formatToParts(d);
+    const get = (t: string) => parts.find((p) => p.type === t)!.value;
+    return `${get("day")}-${get("month")}-${get("year")}`;
+  }
+  /** Milidetik sejak tengah malam di zona tertentu. */
+  function msSinceMidnight(d: Date, zone: string) {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(d);
+    const n = (t: string) => Number(parts.find((p) => p.type === t)!.value);
+    return ((n("hour") * 60 + n("minute")) * 60 + n("second")) * 1000;
+  }
+  function zoneFor(lon: number): Pick<Place, "zone" | "label"> {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const known: Record<string, Pick<Place, "zone" | "label">> = {
+      "Asia/Jakarta": { zone: "Asia/Jakarta", label: "WIB" },
+      "Asia/Pontianak": { zone: "Asia/Jakarta", label: "WIB" },
+      "Asia/Makassar": { zone: "Asia/Makassar", label: "WITA" },
+      "Asia/Jayapura": { zone: "Asia/Jayapura", label: "WIT" },
+    };
+    if (known[tz]) return known[tz];
+    if (lon >= 94 && lon <= 142) {
+      if (lon < 114.5) return known["Asia/Jakarta"];
+      if (lon < 126.5) return known["Asia/Makassar"];
+      return known["Asia/Jayapura"];
+    }
+    const short = new Intl.DateTimeFormat("id-ID", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value;
+    return { zone: tz as Place["zone"], label: short ?? tz } as Pick<Place, "zone" | "label">;
+  }
+
+  // ---------- Pilihan tempat ----------
+  function readGeo(): Place | null {
+    try {
+      const g = JSON.parse(localStorage.getItem("prayer-geo") ?? "null");
+      if (g && Number.isFinite(g.latitude) && Number.isFinite(g.longitude)) return { id: "lokasi", name: "Lokasi saya", ...g, ...zoneFor(g.longitude) };
+    } catch {}
+    return null;
+  }
+  let place: Place = CITIES[0];
+  try {
+    const saved = localStorage.getItem("prayer-city");
+    place = (saved === "lokasi" ? readGeo() : CITIES.find((c) => c.id === saved)) ?? CITIES[0];
+  } catch {}
+  function showGeoOption(visible: boolean) {
+    const opt = select.querySelector<HTMLOptionElement>('option[value="lokasi"]')!;
+    opt.hidden = !visible;
+  }
+  showGeoOption(place.id === "lokasi");
+  select.value = place.id;
+
+  const timeFmt = () => new Intl.DateTimeFormat("id-ID", { timeZone: place.zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+  // ---------- Data AlAdhan ----------
+  function apiUrl(date: string, p: Place) {
+    const u = new URL(`https://api.aladhan.com/v1/timings/${date}`);
+    u.search = new URLSearchParams({
+      latitude: String(p.latitude),
+      longitude: String(p.longitude),
+      method: "20",
+      timezonestring: p.zone,
+      iso8601: "true",
+      calendarMethod: "UAQ",
+    }).toString();
+    return u.toString();
+  }
+  function parse(json: any, date: string, p: Place): Prayer[] {
+    if (json?.code !== 200 || json.data?.date?.gregorian?.date !== date || json.data?.meta?.timezone !== p.zone || json.data?.meta?.method?.id !== 20)
+      throw new Error("Unexpected date, timezone or method");
+    const list = PRAYERS.map((pr) => {
+      const t = json.data?.timings?.[pr.key];
+      if (typeof t !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(t)) throw new Error("Invalid prayer time");
+      const at = Date.parse(t);
+      if (!Number.isFinite(at) || dateKey(new Date(at), p.zone) !== date) throw new Error("Stale prayer time");
+      return { ...pr, at };
+    });
+    if (list.some((x, i) => i > 0 && x.at <= list[i - 1].at)) throw new Error("Invalid time order");
+    return list;
+  }
+  const cacheKey = (p: Place, date: string) => `prayer:v2:${p.id}:${p.latitude},${p.longitude}:${date}`;
+  function fromCache(p: Place, date: string): Prayer[] | null {
+    try {
+      const raw = localStorage.getItem(cacheKey(p, date));
+      return raw ? (JSON.parse(raw) as Prayer[]) : null;
+    } catch {
+      return null;
+    }
+  }
+  function toCache(p: Place, date: string, list: Prayer[]) {
+    try {
+      // Bersihkan entri lama agar penyimpanan tidak menumpuk.
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k?.startsWith("prayer:") && !k.endsWith(date) && !k.endsWith(dateKey(new Date(Date.now() + DAY), p.zone))) localStorage.removeItem(k);
+      }
+      localStorage.setItem(cacheKey(p, date), JSON.stringify(list));
+    } catch {}
+  }
+  async function load(p: Place, date: string, signal: AbortSignal) {
+    const cached = fromCache(p, date);
+    if (cached) return cached;
+    const res = await fetch(apiUrl(date, p), { signal, credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!res.ok) throw new Error("Service unavailable");
+    const list = parse(await res.json(), date, p);
+    toCache(p, date, list);
+    return list;
+  }
+
+  // ---------- Render ----------
+  let today: Prayer[] = [];
+  let tomorrowFajr: Prayer | null = null;
+  let loadedDate = "";
+  let requestedDate = "";
+  let seq = 0;
+  let controller: AbortController | undefined;
+  let tomorrowTried = false;
+
+  /** Setelah Isya, muat Subuh esok hari (sekali per hari) untuk hitung mundur. */
+  function maybeLoadTomorrow() {
+    if (tomorrowTried || !today.length || Date.now() < today[today.length - 1].at - 60_000) return;
+    tomorrowTried = true;
+    const id = seq;
+    const p = place;
+    const tDate = dateKey(new Date(today[0].at + DAY), p.zone);
+    load(p, tDate, controller!.signal)
+      .then((l) => {
+        if (id === seq) {
+          tomorrowFajr = l[0];
+          renderNext(new Date());
+        }
+      })
+      .catch(() => {});
+  }
+
+  function renderCalendar(now: Date) {
+    const z = place.zone;
+    $("daily-weekday").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: z, weekday: "long" }).format(now);
+    $("daily-day").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: z, day: "2-digit" }).format(now);
+    $("daily-month").textContent = new Intl.DateTimeFormat("id-ID", { timeZone: z, month: "long", year: "numeric" }).format(now);
+    try {
+      $("daily-hijri").textContent = new Intl.DateTimeFormat("id-ID-u-ca-islamic-umalqura", { timeZone: z, day: "numeric", month: "long", year: "numeric" }).format(now);
+    } catch {
+      $("daily-hijri").textContent = "Kalender Hijriah tidak didukung peramban ini.";
+    }
+    const clock = $("daily-clock");
+    clock.textContent = timeFmt().format(now);
+    clock.setAttribute("datetime", now.toISOString());
+    $("daily-zone").textContent = `${place.label} · ${place.name}`;
+  }
+
+  function nextPrayer(now: number): Prayer | null {
+    return today.find((p) => p.key !== "Sunrise" && p.at > now) ?? (tomorrowFajr && tomorrowFajr.at > now ? tomorrowFajr : null);
+  }
+
+  function pad(n: number) {
+    return String(n).padStart(2, "0");
+  }
+
+  function renderNext(now: Date) {
+    const t = now.getTime();
+    const next = nextPrayer(t);
+    const nextToday = next && today.includes(next) ? next : null;
+    root.querySelectorAll<HTMLElement>("[data-prayer]").forEach((el) => {
+      const on = el.dataset.prayer === nextToday?.key;
+      el.classList.toggle("is-next", on);
+      el.classList.toggle("is-past", !!today.length && !on && (today.find((p) => p.key === el.dataset.prayer)?.at ?? Infinity) <= t);
+      if (on) el.setAttribute("aria-label", `${next!.name}, salat berikutnya`);
+      else el.removeAttribute("aria-label");
+      el.querySelector("[data-marker]")!.textContent = on ? "Berikutnya" : el.dataset.prayer === "Sunrise" ? "Matahari terbit" : " ";
+    });
+
+    // Langit: warna panel mengikuti waktu salat yang sedang berlangsung.
+    const at = (k: string) => today.find((p) => p.key === k)?.at ?? NaN;
+    let sky = "isha";
+    if (today.length) {
+      if (t < at("Fajr")) sky = "isha";
+      else if (t < at("Sunrise")) sky = "fajr";
+      else if (t < at("Dhuhr")) sky = "morning";
+      else if (t < at("Asr")) sky = "dhuhr";
+      else if (t < at("Maghrib")) sky = "asr";
+      else if (t < at("Isha")) sky = "maghrib";
+      else sky = "isha";
+    } else {
+      const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: place.zone, hour: "2-digit", hourCycle: "h23" }).format(now));
+      sky = h < 4 || h >= 19 ? "isha" : h < 6 ? "fajr" : h < 11 ? "morning" : h < 15 ? "dhuhr" : h < 18 ? "asr" : "maghrib";
+    }
+    if (root.dataset.sky !== sky) root.dataset.sky = sky;
+    const SKY_LABEL: Record<string, string> = { fajr: "Fajar menyingsing", morning: "Pagi", dhuhr: "Siang", asr: "Sore", maghrib: "Senja", isha: "Malam" };
+    $("sky-label").textContent = SKY_LABEL[sky];
+
+    // Garis waktu hari
+    const nowPos = msSinceMidnight(now, place.zone) / DAY;
+    root.style.setProperty("--day-now", String(nowPos));
+    $("day-fill").style.transform = `scaleX(${nowPos})`;
+    root.querySelectorAll<HTMLElement>("[data-tick]").forEach((el) => {
+      const p = today.find((x) => x.key === el.dataset.tick);
+      el.hidden = !p;
+      if (p) {
+        el.style.left = `${(msSinceMidnight(new Date(p.at), place.zone) / DAY) * 100}%`;
+        el.classList.toggle("is-next", p === nextToday);
+      }
+    });
+    $("day-line").classList.toggle("is-ready", today.length > 0);
+
+    const cd = $("countdown");
+    if (!today.length) {
+      cd.hidden = true;
+      return;
+    }
+    if (!next) {
+      cd.hidden = true;
+      $("prayer-next").textContent = "Seluruh waktu salat hari ini telah berlalu.";
+      return;
+    }
+    const left = Math.max(0, next.at - t);
+    const h = Math.floor(left / 3_600_000);
+    const m = Math.floor((left % 3_600_000) / 60_000);
+    const s = Math.floor((left % 60_000) / 1000);
+    cd.hidden = false;
+    const tomorrow = next === tomorrowFajr ? " besok" : "";
+    $("countdown-label").textContent = `MENUJU ${next.name.toUpperCase()}${tomorrow.toUpperCase()}`;
+    $("countdown-time").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    const mins = Math.ceil(left / 60_000);
+    const human = mins >= 60 ? `${Math.floor(mins / 60)} jam ${mins % 60} menit` : `${mins} menit`;
+    $("prayer-next").textContent = `${next.name}${tomorrow} dalam ${human} · ${timeFmt().format(new Date(next.at))} ${place.label}`;
+  }
+
+  async function refresh() {
+    controller?.abort();
+    controller = new AbortController();
+    const ctrl = controller;
+    const id = ++seq;
+    const p = place;
+    const date = dateKey(new Date(), p.zone);
+    requestedDate = date;
+    loadedDate = "";
+    today = [];
+    tomorrowFajr = null;
+    tomorrowTried = false;
+    renderCalendar(new Date());
+    renderNext(new Date());
+    root.querySelectorAll("[data-time]").forEach((el) => (el.textContent = "—"));
+    $("prayer-grid").setAttribute("aria-busy", "true");
+    $("prayer-status").textContent = `Memuat jadwal ${p.name}…`;
+    $("prayer-next").textContent = "Waktu mengikuti kota yang dipilih.";
+    retry.hidden = true;
+    const timer = setTimeout(() => ctrl.abort(), 12_000);
+    try {
+      const list = await load(p, date, ctrl.signal);
+      if (id !== seq) return;
+      if (dateKey(new Date(), p.zone) !== date) return void refresh();
+      today = list;
+      loadedDate = date;
+      const fmt = timeFmt();
+      for (const pr of list) root.querySelector(`[data-prayer="${pr.key}"] [data-time]`)!.textContent = fmt.format(new Date(pr.at));
+      $("prayer-status").textContent = `${p.name} · ${p.label} · Jadwal hari ini`;
+      renderNext(new Date());
+      maybeLoadTomorrow();
+    } catch {
+      if (id !== seq) return;
+      $("prayer-status").textContent = `Jadwal ${p.name} belum dapat dimuat. Periksa koneksi lalu coba lagi.`;
+      $("prayer-next").textContent = "Kalender tetap tersedia. Waktu salat tidak ditampilkan sampai data berhasil dimuat.";
+      retry.hidden = false;
+    } finally {
+      clearTimeout(timer);
+      if (id === seq) $("prayer-grid").setAttribute("aria-busy", "false");
+    }
+  }
+
+  function tick() {
+    const now = new Date();
+    renderCalendar(now);
+    if (dateKey(now, place.zone) !== requestedDate) return void refresh();
+    if (loadedDate === requestedDate) {
+      // Muat Subuh esok bila Isya sudah lewat dan belum tersedia.
+      maybeLoadTomorrow();
+      renderNext(now);
+    }
+  }
+
+  function choose(p: Place) {
+    place = p;
+    try {
+      localStorage.setItem("prayer-city", p.id);
+    } catch {}
+    void refresh();
+  }
+
+  select.addEventListener("change", () => {
+    if (select.value === "lokasi") {
+      const g = readGeo();
+      if (g) return choose(g);
+    }
+    choose(CITIES.find((c) => c.id === select.value) ?? CITIES[0]);
+  });
+  retry.addEventListener("click", () => void refresh());
+
+  if (!("geolocation" in navigator)) locate.hidden = true;
+  locate.addEventListener("click", () => {
+    locate.disabled = true;
+    locate.setAttribute("aria-busy", "true");
+    $("prayer-status").textContent = "Meminta izin lokasi…";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        // Bulatkan ke 2 desimal (±1 km) untuk privasi.
+        const latitude = Math.round(pos.coords.latitude * 100) / 100;
+        const longitude = Math.round(pos.coords.longitude * 100) / 100;
+        try {
+          localStorage.setItem("prayer-geo", JSON.stringify({ latitude, longitude }));
+        } catch {}
+        showGeoOption(true);
+        select.value = "lokasi";
+        locate.disabled = false;
+        locate.removeAttribute("aria-busy");
+        choose({ id: "lokasi", name: "Lokasi saya", latitude, longitude, ...zoneFor(longitude) });
+      },
+      () => {
+        locate.disabled = false;
+        locate.removeAttribute("aria-busy");
+        $("prayer-status").textContent = "Izin lokasi tidak diberikan. Silakan pilih kota dari daftar.";
+      },
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 3_600_000 },
+    );
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tick();
+  });
+  setInterval(() => {
+    if (!document.hidden) tick();
+  }, 1000);
+  void refresh();
+</script>
+
+<style>
+.daily-section {
+  padding-block: 65px 15px;
+}
+.daily-heading {
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 30px;
+  display: flex;
+}
+.daily-heading h2 {
+  font-size: 36px;
+}
+.daily-heading > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.daily-panel {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  grid-template-columns: 280px 1fr;
+  display: grid;
+  overflow: hidden;
+}
+.daily-calendar {
+  background: var(--accent-soft);
+  border-right: 1px solid var(--line);
+  padding: 30px;
+}
+#daily-weekday {
+  margin: 25px 0 5px;
+  font-size: 16px;
+}
+.daily-date {
+  align-items: center;
+  gap: 15px;
+  display: flex;
+}
+.daily-date strong {
+  letter-spacing: -4px;
+  font-size: 68px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.daily-date > span {
+  max-width: 100px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+#daily-hijri {
+  color: var(--accent);
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.daily-clock {
+  color: var(--muted);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 24px;
+  font: 10px var(--font-mono);
+  display: flex;
+}
+.daily-clock .status-dot {
+  margin: 0;
+}
+.daily-prayers {
+  min-width: 0;
+  padding: 28px;
+}
+.prayer-heading {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  display: flex;
+}
+.prayer-heading h3 {
+  letter-spacing: -0.5px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+.city-control {
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  display: flex;
+}
+.city-control label {
+  color: var(--muted);
+}
+.city-control select {
+  background: var(--bg);
+  max-width: 180px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  font: inherit;
+  border-radius: 5px;
+  padding: 9px 26px 9px 12px;
+}
+.city-control select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.prayer-status {
+  color: var(--muted);
+  min-height: 19px;
+  margin: 16px 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.prayer-grid {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  display: grid;
+}
+.prayer-time {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+  padding: 17px 7px 12px;
+}
+.prayer-time > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.prayer-time strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  margin: 12px 0;
+  font-size: 23px;
+  font-weight: 500;
+  display: block;
+}
+.prayer-time small {
+  min-height: 10px;
+  color: var(--muted);
+  font-size: 7px;
+  line-height: 1.5;
+  display: block;
+}
+.prayer-time.is-next {
+  background: var(--accent);
+  color: var(--contrast);
+  border-color: var(--accent);
+}
+.prayer-time.is-next > span,
+.prayer-time.is-next small {
+  color: var(--contrast);
+}
+.prayer-bottom {
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+  display: flex;
+}
+.prayer-bottom p {
+  color: var(--accent);
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.prayer-bottom button {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  color: var(--text);
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 9px 13px;
+  font-size: 11px;
+}
+.prayer-source,
+.calendar-note {
+  color: var(--muted);
+  margin: 15px 0 0;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.prayer-source a {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.calendar-note {
+  max-width: 800px;
+}
+@media (width<=1100px) {
+  .daily-panel {
+    grid-template-columns: 230px 1fr;
+  }
+  .daily-calendar {
+    padding: 25px;
+  }
+  .daily-prayers {
+    padding: 23px;
+  }
+  .prayer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .prayer-time {
+    padding: 10px;
+  }
+  .prayer-time strong {
+    margin: 5px 0;
+  }
+  .daily-date strong {
+    font-size: 58px;
+  }
+  .daily-date > span {
+    font-size: 14px;
+  }
+}
+@media (width<=700px) {
+  .daily-panel {
+    grid-template-columns: 1fr;
+  }
+  .daily-calendar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 25px;
+  }
+  .daily-heading {
+    display: block;
+  }
+  .daily-heading h2 {
+    font-size: 32px;
+  }
+  .daily-heading > p {
+    margin-top: 15px;
+  }
+  .daily-date strong {
+    font-size: 64px;
+  }
+  .daily-date > span {
+    max-width: none;
+  }
+  .daily-clock {
+    margin-top: 15px;
+  }
+  #daily-weekday {
+    margin-top: 18px;
+  }
+  #daily-hijri {
+    margin-top: 12px;
+  }
+  .prayer-heading {
+    align-items: start;
+  }
+  .prayer-heading h3 {
+    font-size: 19px;
+  }
+  .city-control {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+  }
+  .city-control select {
+    max-width: 145px;
+  }
+  .daily-prayers {
+    padding: 22px 18px;
+  }
+  .prayer-time strong {
+    font-size: 24px;
+  }
+  .prayer-bottom {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  .daily-section {
+    padding-top: 45px;
+  }
+}
+
+/* ---- Tambahan: lokasi, hitung mundur, garis waktu hari ---- */
+.city-control { flex-wrap: wrap; justify-content: flex-end; }
+.city-control select,
+.locate { min-height: 40px; }
+.locate {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-size: 11px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.locate:hover { border-color: var(--accent); color: var(--accent); }
+.locate:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.locate:disabled { opacity: 0.6; cursor: progress; }
+.prayer-time { transition: opacity 0.2s, background-color 0.2s; }
+.prayer-time.is-past { opacity: 0.55; }
+.prayer-time small { font-size: 9px; }
+
+.countdown {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.countdown .eyebrow { color: var(--muted); display: block; }
+.countdown strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1.5px;
+  font-size: 34px;
+  font-weight: 500;
+  display: block;
+  margin-top: 4px;
+}
+
+.day-line { margin-top: 18px; opacity: 0.4; transition: opacity 0.3s; }
+.day-line.is-ready { opacity: 1; }
+.day-track {
+  position: relative;
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+}
+.day-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-soft);
+  border-radius: 3px;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.day-tick {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--muted);
+  border-radius: 1px;
+}
+.day-tick.is-next { background: var(--accent); width: 3px; }
+.day-now {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--day-now, 0) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.day-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 9px var(--font-mono);
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+#locate-note { display: block; margin-top: 4px; }
+@media (width<=700px) {
+  .city-control { justify-content: flex-start; }
+}
+
+/* ================= Iluminasi: panel mengikuti langit ================= */
+.daily-section {
+  --sky-a: #2a37c9;
+  --sky-b: #1a1f63;
+  --sky-orb: #ffd98a;
+  --sky-ink: #fff8ea;
+  padding-block: 80px 24px;
+}
+.daily-section[data-sky="fajr"] { --sky-a: #f08a6c; --sky-b: #3b2f8f; --sky-orb: #ffd2a6; }
+.daily-section[data-sky="morning"] { --sky-a: #ffc96b; --sky-b: #3f86f0; --sky-orb: #fff2c2; }
+.daily-section[data-sky="dhuhr"] { --sky-a: #6cc3ff; --sky-b: #2346d6; --sky-orb: #fffbe6; }
+.daily-section[data-sky="asr"] { --sky-a: #f6b13f; --sky-b: #d2562b; --sky-orb: #fff0c4; }
+.daily-section[data-sky="maghrib"] { --sky-a: #ff7a4d; --sky-b: #5b2a86; --sky-orb: #ffcf8a; }
+.daily-section[data-sky="isha"] { --sky-a: #2b3fd6; --sky-b: #0c0f2e; --sky-orb: #f4f1ff; }
+
+.daily-heading h2 { font-size: clamp(34px, 3.6vw, 48px); }
+.daily-heading > p { font-size: 14px; }
+.daily-panel {
+  border-radius: 28px;
+  grid-template-columns: 320px 1fr;
+  box-shadow: var(--shadow-ink);
+}
+.daily-calendar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-right: 0;
+  color: var(--sky-ink);
+  background: linear-gradient(200deg, var(--sky-a), var(--sky-b));
+  transition: background 1.2s ease;
+}
+.daily-calendar > * { position: relative; z-index: 1; }
+.daily-calendar .eyebrow { color: rgb(255 248 234 / 0.85); }
+.sky-orb {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: -40px;
+  right: -40px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--sky-orb), color-mix(in oklab, var(--sky-orb) 30%, transparent) 55%, transparent 70%);
+  filter: blur(2px);
+  transition: background 1.2s ease;
+}
+.sky-stars {
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: url(/patterns/khatam.svg) 0 0 / 48px repeat, linear-gradient(to bottom, #000, transparent 85%);
+  -webkit-mask-composite: source-in;
+  mask: url(/patterns/khatam.svg) 0 0 / 48px repeat, linear-gradient(to bottom, #000, transparent 85%);
+  mask-composite: intersect;
+  opacity: 0.1;
+}
+#daily-weekday { font-size: 17px; font-weight: 600; }
+.daily-date strong {
+  font-family: var(--font-serif);
+  font-size: 84px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.daily-date > span { font-weight: 500; }
+#daily-hijri { color: var(--sky-ink); opacity: 0.9; font-weight: 500; }
+.daily-clock { color: rgb(255 248 234 / 0.8); font-size: 12px; }
+.daily-clock .status-dot { background: var(--sky-orb); }
+.countdown { border-top-color: rgb(255 255 255 / 0.25); }
+.countdown .eyebrow { color: rgb(255 248 234 / 0.8); }
+.countdown strong { font-family: var(--font-mono); font-weight: 600; font-size: 36px; letter-spacing: -0.02em; }
+
+.prayer-heading h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 560; }
+.city-control { font-size: 13px; }
+.city-control select { border-radius: 999px; padding-inline: 16px 30px; background-color: var(--bg); }
+.locate { border-radius: 999px; font-size: 13px; padding-inline: 16px; font-weight: 500; }
+.prayer-status { font-size: 13px; }
+.prayer-grid { gap: 10px; }
+.prayer-time { border-radius: 16px; background: var(--bg); padding: 18px 8px 14px; }
+.prayer-time > span { font-size: 13px; font-weight: 500; }
+.prayer-time strong { font-family: var(--font-mono); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.prayer-time small { font-size: 10px; }
+.prayer-time.is-next {
+  background: linear-gradient(200deg, var(--sky-a), var(--sky-b));
+  border-color: transparent;
+  color: #fff8ea;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -12px color-mix(in oklab, var(--sky-b) 80%, transparent);
+}
+.prayer-time.is-next > span, .prayer-time.is-next small { color: #fff8ea; }
+.prayer-bottom p { font-size: 14px; font-weight: 600; }
+.prayer-source, .calendar-note { font-size: 12px; }
+
+/* Rel 24 jam berwarna spektrum langit */
+.day-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0c0f2e 0%, #2b3fd6 14%, #f08a6c 19%, #ffc96b 26%, #6cc3ff 45%, #3f86f0 55%, #f6b13f 68%, #ff7a4d 75%, #5b2a86 80%, #0c0f2e 100%);
+}
+.day-fill {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+  mix-blend-mode: soft-light;
+}
+.day-tick { top: -5px; height: 20px; width: 2px; background: var(--text); opacity: 0.45; }
+.day-tick.is-next { opacity: 1; background: var(--text); width: 3px; }
+.day-now {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: #fff;
+  border: 4px solid var(--sky-b);
+  box-shadow: 0 0 0 3px var(--card), 0 4px 12px rgb(0 0 0 / 0.3);
+}
+.day-scale { font-size: 10px; }
+
+@media (width<=1100px) {
+  .daily-panel { grid-template-columns: 260px 1fr; }
+}
+@media (width<=700px) {
+  .daily-panel { grid-template-columns: 1fr; }
+  .prayer-time.is-next { transform: none; }
+}
+</style>

@@ -1,0 +1,235 @@
+---
+import { GUIDES } from "../data/site";
+---
+<section class="shell worship-section" id="ibadah" aria-labelledby="worship-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">RUANG IBADAH / BACA &amp; PELAJARI</span>
+      <h2 id="worship-title">Dekat dengan bacaan.<br /><em>Tumbuh dalam pemahaman.</em></h2>
+    </div>
+    <p>Pilihan bacaan Al-Qur’an dan panduan ibadah dari NU Online untuk menemani keseharian.</p>
+  </div>
+  <div class="worship-layout">
+    <article class="quran-feature" id="quran">
+      <div class="quran-ornament" aria-hidden="true">۞</div>
+      <span class="quran-provider">QURAN NU ONLINE</span>
+      <h3>Baca<br />Al-Qur’an.</h3>
+      <p>Akses bacaan Al-Qur’an, terjemah, dan tafsir melalui Quran NU Online.</p>
+      <a class="button quran-button" href="https://quran.nu.or.id/">Mulai membaca <span aria-hidden="true">↗</span></a>
+      <a class="quran-search" href="https://quran.nu.or.id/search">Cari surat, ayat, dan terjemah ↗</a>
+      <span class="quran-destination">Dibuka di quran.nu.or.id</span>
+    </article>
+    <div class="worship-guides">
+      <div class="guides-heading">
+        <h3>Panduan ibadah</h3>
+        <span>SUMBER: NU ONLINE</span>
+      </div>
+      {GUIDES.map((g, i) => (
+        <a class="worship-guide" href={g.href}>
+          <span class="guide-number">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <span class="guide-category">{g.category}</span>
+            <h4>{g.title}</h4>
+            <p>{g.text}</p>
+          </div>
+          <span class="guide-arrow" aria-hidden="true">↗</span>
+          <span class="guide-read">Baca di NU Online</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <p class="worship-credit">Artikel dan layanan Al-Qur’an tersedia di situs NU Online. Tautan di atas membawa Anda ke sumber untuk membaca selengkapnya.</p>
+</section>
+
+<style>
+.worship-section {
+  border-bottom: 1px solid var(--line);
+  padding-block: 65px;
+}
+.worship-layout {
+  grid-template-columns: 0.85fr 1.4fr;
+  align-items: start;
+  gap: 38px;
+  display: grid;
+}
+.quran-feature {
+  color: #f4efdc;
+  background: #234b3e;
+  border-radius: 10px;
+  flex-direction: column;
+  align-items: start;
+  min-height: 440px;
+  padding: 35px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+.quran-ornament {
+  color: #d7d6ae26;
+  pointer-events: none;
+  font-size: 190px;
+  line-height: 1;
+  position: absolute;
+  top: 5px;
+  right: -22px;
+}
+.quran-provider {
+  letter-spacing: 1.4px;
+  font: 9px var(--font-mono);
+  position: relative;
+}
+.quran-feature h3 {
+  letter-spacing: -1.5px;
+  margin: 48px 0 20px;
+  font: 46px/1.06 var(--font-serif);
+  position: relative;
+}
+.quran-feature p {
+  color: #d3ddcc;
+  max-width: 260px;
+  margin: 0 0 25px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.quran-button {
+  color: #234b3e;
+  background: #ece8cd;
+}
+.quran-search {
+  margin-top: 20px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.quran-search:hover {
+  text-decoration: underline;
+}
+.quran-destination {
+  color: #c1d0c1;
+  margin-top: 27px;
+  font: 8px var(--font-mono);
+}
+.guides-heading {
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 0 18px;
+  display: flex;
+}
+.guides-heading h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+.guides-heading > span {
+  letter-spacing: 1px;
+  color: var(--muted);
+  font: 8px var(--font-mono);
+}
+.worship-guide {
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: 22px 1fr 20px;
+  align-items: start;
+  gap: 8px 15px;
+  padding: 19px 0;
+  transition: color 0.2s;
+  display: grid;
+}
+.worship-guide:hover h4,
+.worship-guide:hover .guide-arrow {
+  color: var(--accent);
+}
+.guide-number {
+  color: var(--muted);
+  padding-top: 3px;
+  font: 10px var(--font-mono);
+}
+.guide-category {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font: 8px var(--font-mono);
+}
+.worship-guide h4 {
+  letter-spacing: -0.3px;
+  margin: 7px 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.worship-guide p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+}
+.guide-arrow {
+  font-size: 19px;
+}
+.guide-read {
+  color: var(--muted);
+  grid-column: 2;
+  font: 8px var(--font-mono);
+}
+.worship-credit {
+  color: var(--muted);
+  max-width: 770px;
+  margin-top: 23px;
+  font-size: 10px;
+  line-height: 1.8;
+}
+@media (width<=900px) {
+  .worship-layout {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 25px;
+  }
+  .quran-feature {
+    padding: 28px;
+  }
+  .quran-feature h3 {
+    font-size: 40px;
+  }
+  .worship-guide h4 {
+    font-size: 15px;
+  }
+  .guides-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+}
+@media (width<=650px) {
+  .worship-section {
+    padding-block: 50px;
+  }
+  .worship-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .quran-feature {
+    min-height: 380px;
+  }
+  .quran-feature h3 {
+    margin-top: 32px;
+  }
+  .quran-feature p {
+    max-width: 100%;
+  }
+  .guides-heading {
+    flex-direction: row;
+    align-items: center;
+  }
+  .worship-guide h4 {
+    font-size: 16px;
+  }
+  .worship-section h2 {
+    font-size: 34px;
+  }
+  .worship-guide {
+    gap: 8px 11px;
+  }
+  .quran-ornament {
+    right: 0;
+  }
+}
+</style>

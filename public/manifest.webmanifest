@@ -1,0 +1,20 @@
+{
+  "name": "ichwanul — Software, systems & meaningful work",
+  "short_name": "ichwanul",
+  "description": "Portofolio, jadwal salat harian, dan panduan ibadah.",
+  "lang": "id",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf6ea",
+  "theme_color": "#fbf6ea",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Jadwal salat", "url": "/#daily" },
+    { "name": "Fihris proyek", "url": "/projects/" }
+  ]
+}

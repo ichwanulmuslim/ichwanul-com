@@ -1,0 +1,50 @@
+# ichwanul.com — Apache (public_html/main)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# HTTPS & www ditangani .htaccess root (public_html) + Cloudflare.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Tolak akses ke berkas tersembunyi (mis. .git, .claude), kecuali .well-known
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+</IfModule>
+
+# ---- Tipe MIME ----
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg
+  AddType application/xml .xml
+</IfModule>
+
+# ---- Kompresi ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/manifest+json application/xml image/svg+xml
+</IfModule>
+
+# ---- Cache ----
+<IfModule mod_headers.c>
+  # Aset ber-hash: simpan setahun
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.(png|svg|ico|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # HTML & service worker selalu dicek ulang
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+    Header set Service-Worker-Allowed "/"
+  </Files>
+
+  # ---- Keamanan ----
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.aladhan.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+</IfModule>

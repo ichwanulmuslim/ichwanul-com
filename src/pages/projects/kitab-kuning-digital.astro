@@ -1,0 +1,88 @@
+---
+import Site from "../../layouts/Site.astro";
+import BookScene from "../../components/BookScene.astro";
+import { KKD_APPS, KKD_CATALOG, SITE } from "../../data/site";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: "Kitab Kuning Digital",
+    description: "Kontribusi dalam tim Kitab Kuning Digital dan pengembangan aplikasi Android.",
+    url: `${SITE.url}/projects/kitab-kuning-digital/`,
+    inLanguage: "id",
+    creator: { "@type": "Person", name: SITE.author, url: SITE.url },
+    sameAs: ["https://kitabkuning.id/", KKD_CATALOG],
+  },
+];
+---
+<Site
+  title="Kitab Kuning Digital — Portofolio ichwanul"
+  description="Kontribusi dalam tim Kitab Kuning Digital dan pengembangan aplikasi Android, dengan tautan website serta katalog Google Play."
+  image="/og/kitab-kuning-digital.png"
+  type="article"
+  jsonLd={jsonLd}
+>
+  <section class="shell case-header">
+    <a class="back-link" href="/#work">← Kembali ke proyek</a>
+    <div class="eyebrow">PROJECT NOTES / 01</div>
+    <h1>Kitab Kuning<br /><em>Digital.</em></h1>
+    <p class="intro">Pengetahuan dalam tradisi.<br />Akses melalui teknologi.</p>
+    <div class="tags"><span>Android</span><span>Digital publishing</span><span>Kolaborasi tim</span></div>
+  </section>
+
+  <section class="shell case-overview">
+    <BookScene />
+    <div class="case-context">
+      <span class="eyebrow">KONTEKS PROYEK</span>
+      <h2>Mempertemukan kitab<br />dan pembaca digital.</h2>
+      <p>Kitab Kuning Digital menghadirkan konten keislaman melalui website dan aplikasi Android. Website-nya memuat kajian, artikel, serta materi kitab; katalog aplikasinya tersedia di Google Play.</p>
+      <p>Halaman tentang tim menjelaskan fokus pengembangan aplikasi dan konten Islami untuk santri.</p>
+      <a class="text-link" href="https://kitabkuning.id/tentang-kami/">Tentang tim ↗</a>
+    </div>
+  </section>
+
+  <section class="shell section case-details">
+    <div>
+      <span class="eyebrow">PERAN &amp; KONTRIBUSI</span>
+      <h2>Berkarya<br /><em>bersama tim.</em></h2>
+    </div>
+    <div>
+      <h3>Pengembangan aplikasi Android</h3>
+      <p>Kontribusi dalam pengembangan aplikasi Android Kitab Kuning Digital sebagai bagian dari tim.</p>
+      <p class="muted">Jelajahi website untuk mengenal kontennya dan katalog Google Play untuk melihat aplikasi yang diterbitkan oleh tim.</p>
+      <dl>
+        <div><dt>Lingkup</dt><dd>Pengembangan aplikasi Android</dd></div>
+        <div><dt>Kolaborasi</dt><dd>Tim Kitab Kuning Digital</dd></div>
+        <div><dt>Referensi publik</dt><dd>Website proyek &amp; katalog Google Play</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">JELAJAHI HASIL TIM</span>
+        <h2>Aplikasi dalam katalog.</h2>
+      </div>
+      <a class="text-link" href={KKD_CATALOG}>Lihat seluruh katalog ↗</a>
+    </div>
+    <div class="apps-grid">
+      {KKD_APPS.map((app, i) => (
+        <a class="app-card" href={app.href}>
+          <span class={`app-monogram app-tone-${i}`} aria-hidden="true">{app.monogram}</span>
+          <div>
+            <span class="app-label">KITAB KUNING DIGITAL</span>
+            <h3>{app.title}</h3>
+            <span class="app-link">Buka Google Play ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="catalog-note">Pilihan aplikasi Android yang diterbitkan oleh tim Kitab Kuning Digital.</p>
+    <div class="case-actions">
+      <a class="button" href="https://kitabkuning.id/">Kunjungi kitabkuning.id <span>↗</span></a>
+      <a class="text-link" href="/projects/">Lihat proyek lainnya →</a>
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,70 @@
+---
+import { NAV } from "../data/site";
+---
+<header class="shell header">
+  <a class="wordmark" href="/" aria-label="ichwanul beranda">
+    <span class="brand-mark">i.</span>ichwanul<span class="brand-suffix">/ portfolio</span>
+  </a>
+  <nav id="navigation" aria-label="Navigasi utama">
+    {NAV.map((item) => (
+      <a href={item.href}>
+        {item.label}
+        {item.external && " ↗"}
+      </a>
+    ))}
+  </nav>
+  <div class="controls">
+    <button id="theme" type="button" aria-label="Ubah tema" title="Ubah tema">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navigation">☰</button>
+  </div>
+</header>
+
+<script>
+  const theme = document.querySelector<HTMLButtonElement>("#theme")!;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  function syncTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    theme.setAttribute("aria-label", dark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+    meta?.setAttribute("content", dark ? "#0f1226" : "#fbf6ea");
+  }
+  syncTheme();
+  theme.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    syncTheme();
+  });
+
+  const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+  const nav = document.querySelector<HTMLElement>("#navigation")!;
+  function closeMenu() {
+    menu.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-label", "Buka navigasi");
+    nav.classList.remove("open");
+  }
+  menu.addEventListener("click", () => {
+    const open = menu.getAttribute("aria-expanded") !== "true";
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Tutup navigasi" : "Buka navigasi");
+    nav.classList.toggle("open", open);
+  });
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
+  // Tandai tautan navigasi untuk halaman aktif.
+  nav.querySelectorAll<HTMLAnchorElement>("a").forEach((a) => {
+    const url = new URL(a.href);
+    if (url.origin === location.origin && !url.hash && location.pathname.startsWith(url.pathname) && url.pathname !== "/") {
+      a.setAttribute("aria-current", "page");
+    }
+  });
+</script>

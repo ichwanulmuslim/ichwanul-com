@@ -1,0 +1,83 @@
+---
+import "../styles/fonts.css";
+import "../styles/reset.css";
+import "../styles/site.css";
+import "../styles/additions.css";
+import "../styles/illumination.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Seo from "../components/Seo.astro";
+import { SITE } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+const { title = SITE.title, description = SITE.description, ...rest } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo title={title} description={description} {...rest} />
+    <meta name="theme-color" content={SITE.themeLight} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://api.aladhan.com" crossorigin />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("theme");
+        document.documentElement.dataset.theme =
+          t === "light" || t === "dark"
+            ? t
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Langsung ke konten</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (() => {
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const sel = ".section-heading, .featured-project, .app-card, .fihris-item, .focus-row, .journal, .consultation-card, .worship-guide, .quran-feature, .daily-panel, .connect-links > a, .project-meta, .project-layout, .case-overview";
+        const els = [...document.querySelectorAll(sel)];
+        els.forEach((el) => {
+          const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+          el.style.setProperty("--i", String(Math.min(sibs.indexOf(el), 6)));
+          el.setAttribute("data-reveal", "");
+        });
+        document.documentElement.classList.add("js-reveal");
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+            }
+          }),
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+      })();
+      if ("serviceWorker" in navigator && location.protocol === "https:") {
+        addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

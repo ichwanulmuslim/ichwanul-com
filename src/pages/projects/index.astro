@@ -1,0 +1,37 @@
+---
+import Site from "../../layouts/Site.astro";
+import Fihris from "../../components/Fihris.astro";
+import { getProjects, projectUrl } from "../../lib/projects";
+import { SITE } from "../../data/site";
+
+const projects = await getProjects();
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Fihris proyek — ichwanul",
+    url: `${SITE.url}/projects/`,
+    inLanguage: "id",
+    hasPart: projects.map((p) => ({
+      "@type": "CreativeWork",
+      name: p.data.title,
+      url: new URL(projectUrl(p), SITE.url).href,
+    })),
+  },
+];
+---
+<Site
+  title="Fihris proyek — Portofolio ichwanul"
+  description="Daftar lengkap proyek ichwanul: aplikasi Android, platform pembelajaran kitab, API dan keamanan data, serta alat berbasis web."
+  jsonLd={jsonLd}
+>
+  <section class="shell case-header">
+    <a class="back-link" href="/">← Kembali ke beranda</a>
+    <div class="eyebrow">FIHRIS / DAFTAR ISI PROYEK</div>
+    <h1>Seluruh<br /><em>bab karya.</em></h1>
+    <p class="intro">Setiap proyek adalah satu bab: masalah yang ditemui, cara saya mendekatinya, dan apa yang dihasilkan.</p>
+  </section>
+  <section class="shell section">
+    <Fihris projects={projects} filterable headingLevel="h2" />
+  </section>
+</Site>
