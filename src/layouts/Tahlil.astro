@@ -6,17 +6,19 @@ import { TAHLIL_SOURCE } from "../data/tahlil";
 interface Props {
   title: string;
   description: string;
-  active: "bacaan" | "tasbih" | "peringatan";
+  active: "bacaan" | "yasin" | "tasbih" | "peringatan";
+  image?: string;
   jsonLd?: Record<string, unknown>[];
 }
-const { title, description, active, jsonLd } = Astro.props;
+const { title, description, active, jsonLd, image = "/og/tahlilan.png" } = Astro.props;
 const tabs = [
   { id: "bacaan", href: "/tahlilan/", label: "Bacaan tahlil", ar: "التهليل" },
+  { id: "yasin", href: "/tahlilan/yasin/", label: "Surat Yasin", ar: "يٰسۤ" },
   { id: "tasbih", href: "/tahlilan/tasbih/", label: "Tasbih digital", ar: "السبحة" },
   { id: "peringatan", href: "/tahlilan/peringatan/", label: "Hari peringatan", ar: "الذكرى" },
 ];
 ---
-<Site title={title} description={description} image="/og/tahlilan.png" jsonLd={jsonLd}>
+<Site title={title} description={description} image={image} jsonLd={jsonLd}>
   <div class="tahlil-app" data-app={active}>
     <nav class="shell t-tabs" aria-label="Menu Tahlilan">
       <a class="t-tabs-home" href="/tahlilan/" aria-label="Tahlilan, beranda">
@@ -37,11 +39,22 @@ const tabs = [
     <slot />
     <aside class="shell t-source">
       <p>
-        Teks Arab dan Latin bacaan tahlil bersumber dari
+        Teks Arab dan Latin bacaan tahlil serta Surat Yasin bersumber dari
         <a href={TAHLIL_SOURCE.url}>{TAHLIL_SOURCE.name} ↗</a>
-        (Nahdlatul Ulama). Makna ringkas ditulis ulang agar mudah dipahami; untuk terjemah lengkap, silakan baca di sumbernya.
+        (Nahdlatul Ulama). Terjemah Surat Yasin: Kementerian Agama RI. Makna ringkas bacaan tahlil ditulis ulang agar mudah
+        dipahami; untuk terjemah lengkapnya, silakan baca di sumbernya.
       </p>
       <span>Diselaraskan {TAHLIL_SOURCE.fetchedAt}</span>
     </aside>
   </div>
 </Site>
+
+<script>
+  // Header situs ikut lengket: toolbar sub-aplikasi diletakkan tepat di bawahnya.
+  const siteHeader = document.querySelector<HTMLElement>("header.header");
+  if (siteHeader) {
+    const setHead = () => document.documentElement.style.setProperty("--t-head", `${siteHeader.offsetHeight}px`);
+    new ResizeObserver(setHead).observe(siteHeader);
+    setHead();
+  }
+</script>

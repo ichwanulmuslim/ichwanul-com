@@ -1,5 +1,6 @@
 ---
 import Tahlil from "../../layouts/Tahlil.astro";
+import Majelis from "../../components/Majelis.astro";
 import { SECTIONS, TAHLIL, TAHLIL_SOURCE } from "../../data/tahlil";
 import { SITE } from "../../data/site";
 
@@ -49,6 +50,7 @@ const jsonLd = [
         <button class="t-btn t-btn-ghost" type="button" data-majelis-open>
           <span aria-hidden="true">⛶</span> Mode majelis
         </button>
+        <a class="t-hero-link" href="/tahlilan/yasin/">Awali dengan Surat Yasin →</a>
       </div>
       <dl class="t-stats">
         <div><dt>Bacaan</dt><dd><span data-stat-count>{total}</span></dd></div>
@@ -147,7 +149,7 @@ const jsonLd = [
         const items = TAHLIL.filter((t) => t.section === s.id);
         const allFull = items.every((t) => t.fullOnly);
         return (
-          <section class="t-section" id={`bagian-${s.id}`} data-section={s.id} data-full={allFull ? "" : undefined}>
+          <section class="t-section" id={`bagian-${s.id}`} data-section={s.id} data-majelis-label={s.title} data-full={allFull ? "" : undefined}>
             <header class="t-section-head">
               <span class="t-section-num">{String(si + 1).padStart(2, "0")}</span>
               <div>
@@ -208,7 +210,7 @@ const jsonLd = [
         <p>Majelis ditutup dengan Al-Fatihah. Semoga Allah menerima bacaan kita dan menyampaikan pahalanya.</p>
         <div class="t-finish-links">
           <a class="button" href="/tahlilan/tasbih/">Lanjut berdzikir dengan tasbih</a>
-          <a class="text-link" href="https://quran.nu.or.id/yasin">Baca Surat Yasin di Quran NU Online ↗</a>
+          <a class="text-link" href="/tahlilan/yasin/">Baca Surat Yasin →</a>
         </div>
       </div>
     </div>
@@ -257,23 +259,7 @@ const jsonLd = [
     </ol>
   </section>
 
-  <div class="t-majelis" data-majelis hidden>
-    <div class="t-majelis-top">
-      <span class="t-majelis-section" data-majelis-section></span>
-      <span class="t-majelis-pos" data-majelis-pos></span>
-      <button type="button" class="t-majelis-close" data-majelis-close aria-label="Tutup mode majelis">✕</button>
-    </div>
-    <div class="t-majelis-stage" data-majelis-stage aria-live="polite"></div>
-    <div class="t-majelis-bar">
-      <button type="button" data-majelis-prev aria-label="Bacaan sebelumnya">‹ Sebelumnya</button>
-      <div class="t-majelis-size">
-        <button type="button" data-size="-1" aria-label="Perkecil teks Arab">A−</button>
-        <button type="button" data-size="1" aria-label="Perbesar teks Arab">A+</button>
-      </div>
-      <button type="button" class="t-majelis-next" data-majelis-next aria-label="Bacaan berikutnya">Berikutnya ›</button>
-    </div>
-    <div class="t-progress t-majelis-progress" aria-hidden="true"><span data-majelis-progress></span></div>
-  </div>
+  <Majelis />
 </Tahlil>
 
 <script>
@@ -291,13 +277,6 @@ const jsonLd = [
   };
 
   const root = document.documentElement;
-  // Header situs ikut lengket: toolbar diletakkan tepat di bawahnya.
-  const siteHeader = document.querySelector<HTMLElement>("header.header");
-  if (siteHeader) {
-    const setHead = () => root.style.setProperty("--t-head", `${siteHeader.offsetHeight}px`);
-    new ResizeObserver(setHead).observe(siteHeader);
-    setHead();
-  }
   const reader = document.querySelector<HTMLElement>("[data-reader]")!;
   const items = () =>
     [...reader.querySelectorAll<HTMLElement>(".t-item")].filter((el) => state.mode === "lengkap" || !el.hasAttribute("data-full"));
@@ -415,26 +394,6 @@ const jsonLd = [
     });
   }
 
-  // ---- Penghitung bacaan berulang ----
-  function bump(btn: HTMLElement) {
-    const item = btn.closest<HTMLElement>(".t-item")!;
-    const target = Number(item.dataset.count);
-    const valEl = btn.querySelector("[data-counter-value]")!;
-    let v = Number(valEl.textContent) + 1;
-    if (v > target) v = 0;
-    valEl.textContent = String(v);
-    btn.style.setProperty("--p", String((v / target) * 100));
-    const done = v === target;
-    btn.classList.toggle("is-done", done);
-    item.classList.toggle("is-done", done);
-    if ("vibrate" in navigator) navigator.vibrate(done ? [40, 60, 40] : 12);
-    return done;
-  }
-  reader.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-counter]");
-    if (btn) bump(btn);
-  });
-
   // ---- Progres & daftar isi aktif ----
   const bar = document.querySelector<HTMLElement>("[data-progress]")!;
   function updateProgress() {
@@ -469,99 +428,6 @@ const jsonLd = [
         setTimeout(() => (btn.innerHTML = old), 1800);
       }
     } catch {}
-  });
-
-  // ---- Mode majelis: satu bacaan per layar ----
-  const maj = document.querySelector<HTMLElement>("[data-majelis]")!;
-  const stage = maj.querySelector<HTMLElement>("[data-majelis-stage]")!;
-  let idx = 0;
-  let lock: { release(): Promise<void> } | null = null;
-
-  function showSlide() {
-    const list = items();
-    idx = Math.max(0, Math.min(list.length - 1, idx));
-    const src = list[idx];
-    const clone = src.cloneNode(true) as HTMLElement;
-    clone.removeAttribute("id");
-    clone.classList.add("t-slide");
-    stage.replaceChildren(clone);
-    const section = src.closest<HTMLElement>(".t-section")!.querySelector("h2")!.textContent;
-    maj.querySelector("[data-majelis-section]")!.textContent = section;
-    maj.querySelector("[data-majelis-pos]")!.textContent = `${idx + 1} / ${list.length}`;
-    (maj.querySelector("[data-majelis-progress]") as HTMLElement).style.transform = `scaleX(${(idx + 1) / list.length})`;
-    (maj.querySelector("[data-majelis-prev]") as HTMLButtonElement).disabled = idx === 0;
-    const next = maj.querySelector("[data-majelis-next]") as HTMLButtonElement;
-    next.textContent = idx === list.length - 1 ? "Selesai ✓" : "Berikutnya ›";
-    // Penghitung di slide meneruskan klik ke penghitung asli agar angkanya sinkron.
-    // Untuk bacaan berulang, ketukan di mana saja pada layar ikut menghitung.
-    const orig = src.querySelector<HTMLElement>("[data-counter]");
-    stage.classList.toggle("is-countable", !!orig);
-    stage.onclick = orig
-      ? () => {
-          bump(orig);
-          showSlide();
-        }
-      : null;
-    stage.scrollTop = 0;
-  }
-  async function openMajelis() {
-    const list = items();
-    // mulai dari bacaan yang sedang terlihat
-    const mid = list.findIndex((el) => el.getBoundingClientRect().bottom > innerHeight * 0.3);
-    idx = mid > 0 ? mid : 0;
-    maj.hidden = false;
-    root.classList.add("t-majelis-on");
-    showSlide();
-    try {
-      await maj.requestFullscreen?.();
-    } catch {}
-    try {
-      lock = await (navigator as any).wakeLock?.request("screen");
-    } catch {}
-    (maj.querySelector("[data-majelis-next]") as HTMLElement).focus();
-  }
-  function closeMajelis() {
-    const list = items();
-    maj.hidden = true;
-    root.classList.remove("t-majelis-on");
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    lock?.release().catch(() => {});
-    lock = null;
-    list[idx]?.scrollIntoView({ block: "center" });
-    list[idx]?.focus({ preventScroll: true });
-  }
-  const go = (d: number) => {
-    if (d > 0 && idx === items().length - 1) return closeMajelis();
-    idx += d;
-    showSlide();
-  };
-  document.querySelectorAll("[data-majelis-open]").forEach((b) => b.addEventListener("click", openMajelis));
-  maj.querySelector("[data-majelis-close]")!.addEventListener("click", closeMajelis);
-  maj.querySelector("[data-majelis-prev]")!.addEventListener("click", () => go(-1));
-  maj.querySelector("[data-majelis-next]")!.addEventListener("click", () => go(1));
-  document.addEventListener("fullscreenchange", () => {
-    // Keluar layar penuh lewat Esc ikut menutup mode majelis.
-    if (!document.fullscreenElement && !maj.hidden) closeMajelis();
-  });
-  addEventListener("keydown", (e) => {
-    if (maj.hidden) return;
-    if (e.key === "ArrowRight" || e.key === "PageDown") (e.preventDefault(), go(1));
-    else if (e.key === " ") (e.preventDefault(), stage.onclick ? stage.click() : go(1));
-    else if (e.key === "ArrowLeft" || e.key === "PageUp") (e.preventDefault(), go(-1));
-    else if (e.key === "Escape") closeMajelis();
-  });
-  let sx = 0, sy = 0;
-  stage.addEventListener("touchstart", (e) => ((sx = e.touches[0].clientX), (sy = e.touches[0].clientY)), { passive: true });
-  stage.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
-  });
-  document.addEventListener("visibilitychange", async () => {
-    if (document.visibilityState === "visible" && !maj.hidden && !lock) {
-      try {
-        lock = await (navigator as any).wakeLock?.request("screen");
-      } catch {}
-    }
   });
 
   renderNameInputs();

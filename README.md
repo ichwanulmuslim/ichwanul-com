@@ -64,9 +64,11 @@ Workflow ada di `.github/workflows/deploy.yml`; isi secret yang disebut di bagia
 
 ## Tahlilan (`/tahlilan/`)
 
-Sub-aplikasi bacaan tahlil: `/tahlilan/` (bacaan + mode majelis), `/tahlilan/tasbih/`, `/tahlilan/peringatan/`.
+Sub-aplikasi bacaan tahlil: `/tahlilan/` (bacaan + mode majelis), `/tahlilan/yasin/`, `/tahlilan/tasbih/`, `/tahlilan/peringatan/`.
 
 - Teks Arab & Latin: `src/data/tahlil-nu.json`, diambil dari https://quran.nu.or.id/tahlil dengan `npm run sync:tahlil`. Periksa diff sebelum commit.
+- Surat Yasin: `src/data/yasin-nu.json` (Arab, Latin, terjemah Kemenag RI) dari https://quran.nu.or.id/yasin lewat perintah yang sama. Tanda mushaf yang belum ada di font Amiri dipetakan di `src/data/yasin.ts`.
+- Mode majelis dipakai bersama: `src/components/Majelis.astro`.
 - Judul, bagian, jumlah ulangan, dan makna ringkas: `src/data/tahlil.ts` (ditulis sendiri, bukan salinan terjemah NU). Bila NU menambah bacaan, skrip/bangun akan gagal sampai nomornya diberi metadata di sini.
 - Gaya: `src/styles/tahlil.css`; tata letak bersama: `src/layouts/Tahlil.astro`.
 - Nama almarhum, pengaturan, hitungan tasbih, dan tanggal wafat hanya disimpan di `localStorage` perangkat pengguna.

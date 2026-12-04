@@ -1,0 +1,148 @@
+---
+// Mode majelis: satu bacaan per layar, layar penuh, layar tidak padam.
+// Bekerja pada setiap `.t-item` yang terlihat di dalam `[data-reader]`.
+// Label bagian diambil dari `data-majelis-label` terdekat; posisi bisa diganti lewat `data-pos-label`.
+// Juga menangani penghitung `[data-counter]` pada bacaan berulang (`data-count`).
+interface Props {
+  unit?: string;
+}
+const { unit = "Bacaan" } = Astro.props;
+---
+<div class="t-majelis" data-majelis hidden>
+  <div class="t-majelis-top">
+    <span class="t-majelis-section" data-majelis-section></span>
+    <span class="t-majelis-pos" data-majelis-pos></span>
+    <button type="button" class="t-majelis-close" data-majelis-close aria-label="Tutup mode majelis">✕</button>
+  </div>
+  <div class="t-majelis-stage" data-majelis-stage aria-live="polite"></div>
+  <div class="t-majelis-bar">
+    <button type="button" data-majelis-prev aria-label={`${unit} sebelumnya`}>‹ Sebelumnya</button>
+    <div class="t-majelis-size">
+      <button type="button" data-size="-1" aria-label="Perkecil teks Arab">A−</button>
+      <button type="button" data-size="1" aria-label="Perbesar teks Arab">A+</button>
+    </div>
+    <button type="button" class="t-majelis-next" data-majelis-next aria-label={`${unit} berikutnya`}>Berikutnya ›</button>
+  </div>
+  <div class="t-progress t-majelis-progress" aria-hidden="true"><span data-majelis-progress></span></div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const reader = document.querySelector<HTMLElement>("[data-reader]")!;
+  const maj = document.querySelector<HTMLElement>("[data-majelis]")!;
+  const stage = maj.querySelector<HTMLElement>("[data-majelis-stage]")!;
+  // Hanya bacaan yang tampil (versi Ringkas menyembunyikan sebagian).
+  const items = () => [...reader.querySelectorAll<HTMLElement>(".t-item")].filter((el) => el.getClientRects().length > 0);
+
+  // ---- Penghitung bacaan berulang ----
+  function bump(btn: HTMLElement) {
+    const item = btn.closest<HTMLElement>(".t-item")!;
+    const target = Number(item.dataset.count);
+    const valEl = btn.querySelector("[data-counter-value]")!;
+    let v = Number(valEl.textContent) + 1;
+    if (v > target) v = 0;
+    valEl.textContent = String(v);
+    btn.style.setProperty("--p", String((v / target) * 100));
+    const done = v === target;
+    btn.classList.toggle("is-done", done);
+    item.classList.toggle("is-done", done);
+    if ("vibrate" in navigator) navigator.vibrate(done ? [40, 60, 40] : 12);
+  }
+  reader.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-counter]");
+    if (btn) bump(btn);
+  });
+
+  // ---- Slide ----
+  let idx = 0;
+  let lock: { release(): Promise<void> } | null = null;
+
+  function showSlide() {
+    const list = items();
+    idx = Math.max(0, Math.min(list.length - 1, idx));
+    const src = list[idx];
+    const clone = src.cloneNode(true) as HTMLElement;
+    clone.removeAttribute("id");
+    clone.classList.add("t-slide");
+    stage.replaceChildren(clone);
+    maj.querySelector("[data-majelis-section]")!.textContent =
+      src.closest<HTMLElement>("[data-majelis-label]")?.dataset.majelisLabel ?? "";
+    maj.querySelector("[data-majelis-pos]")!.textContent = src.dataset.posLabel ?? `${idx + 1} / ${list.length}`;
+    maj.querySelector<HTMLElement>("[data-majelis-progress]")!.style.transform = `scaleX(${(idx + 1) / list.length})`;
+    maj.querySelector<HTMLButtonElement>("[data-majelis-prev]")!.disabled = idx === 0;
+    maj.querySelector<HTMLButtonElement>("[data-majelis-next]")!.textContent =
+      idx === list.length - 1 ? "Selesai ✓" : "Berikutnya ›";
+    // Untuk bacaan berulang, ketukan di mana saja pada layar ikut menghitung
+    // (diteruskan ke penghitung asli agar angkanya sinkron).
+    const orig = src.querySelector<HTMLElement>("[data-counter]");
+    stage.classList.toggle("is-countable", !!orig);
+    stage.onclick = orig
+      ? () => {
+          bump(orig);
+          showSlide();
+        }
+      : null;
+    stage.scrollTop = 0;
+    src.dispatchEvent(new CustomEvent("majelis:show", { bubbles: true }));
+  }
+  async function openMajelis() {
+    const list = items();
+    // Mulai dari bacaan yang sedang terlihat.
+    const mid = list.findIndex((el) => el.getBoundingClientRect().bottom > innerHeight * 0.3);
+    idx = mid > 0 ? mid : 0;
+    maj.hidden = false;
+    root.classList.add("t-majelis-on");
+    showSlide();
+    try {
+      await maj.requestFullscreen?.();
+    } catch {}
+    try {
+      lock = await (navigator as any).wakeLock?.request("screen");
+    } catch {}
+    maj.querySelector<HTMLElement>("[data-majelis-next]")!.focus();
+  }
+  function closeMajelis() {
+    if (maj.hidden) return;
+    const list = items();
+    maj.hidden = true;
+    root.classList.remove("t-majelis-on");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    lock?.release().catch(() => {});
+    lock = null;
+    list[idx]?.scrollIntoView({ block: "center" });
+    list[idx]?.focus({ preventScroll: true });
+  }
+  const go = (d: number) => {
+    if (d > 0 && idx === items().length - 1) return closeMajelis();
+    idx += d;
+    showSlide();
+  };
+  document.querySelectorAll("[data-majelis-open]").forEach((b) => b.addEventListener("click", openMajelis));
+  maj.querySelector("[data-majelis-close]")!.addEventListener("click", closeMajelis);
+  maj.querySelector("[data-majelis-prev]")!.addEventListener("click", () => go(-1));
+  maj.querySelector("[data-majelis-next]")!.addEventListener("click", () => go(1));
+  // Keluar layar penuh lewat Esc ikut menutup mode majelis.
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) closeMajelis();
+  });
+  addEventListener("keydown", (e) => {
+    if (maj.hidden) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") (e.preventDefault(), go(1));
+    else if (e.key === " ") (e.preventDefault(), stage.onclick ? stage.click() : go(1));
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") (e.preventDefault(), go(-1));
+    else if (e.key === "Escape") closeMajelis();
+  });
+  let sx = 0, sy = 0;
+  stage.addEventListener("touchstart", (e) => ((sx = e.touches[0].clientX), (sy = e.touches[0].clientY)), { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  });
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState === "visible" && !maj.hidden && !lock) {
+      try {
+        lock = await (navigator as any).wakeLock?.request("screen");
+      } catch {}
+    }
+  });
+</script>

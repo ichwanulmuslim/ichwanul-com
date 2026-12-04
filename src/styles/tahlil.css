@@ -1523,6 +1523,188 @@ html.t-majelis-on {
   font-weight: 700;
 }
 
+/* ==========================================================================
+   Surat Yasin
+   ========================================================================== */
+.t-hero-link {
+  align-self: center;
+  color: var(--t-mint);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.y-hero {
+  background:
+    radial-gradient(60% 80% at 80% 30%, rgb(246 196 84 / 0.3), transparent 60%),
+    radial-gradient(70% 90% at 0% 100%, rgb(42 55 201 / 0.55), transparent 60%),
+    linear-gradient(140deg, #1a0f3a, #14184a 55%, #0b3b36);
+}
+.y-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.y-hero-art svg {
+  width: min(100%, 380px);
+}
+.y-hero-rings {
+  transform-origin: 180px 180px;
+  animation: t-spin 120s linear infinite;
+}
+.y-hero-ar {
+  position: absolute;
+  font-family: var(--font-arabic);
+  font-size: clamp(5rem, 3rem + 7vw, 8.5rem);
+  line-height: 1;
+  color: var(--t-gold);
+  text-shadow: 0 6px 40px rgb(246 196 84 / 0.45);
+}
+.y-resume b {
+  font-family: var(--font-mono);
+}
+.y-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.y-jump select {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-family: var(--font-mono);
+}
+.y-reader-wrap {
+  max-width: 920px;
+  padding-top: 36px;
+  scroll-margin-top: calc(var(--t-head, 0px) + 70px);
+}
+.y-basmalah {
+  text-align: center;
+  background:
+    radial-gradient(60% 120% at 50% 0%, color-mix(in srgb, var(--saffron) 18%, transparent), transparent 70%),
+    var(--card);
+}
+.y-basmalah .t-ar {
+  margin: 0;
+  text-align: center;
+  font-size: calc(var(--t-ar-size) * 1.15);
+  color: var(--gold);
+}
+.y-basmalah .t-latin {
+  text-align: center;
+}
+.y-juz {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-emerald);
+}
+.y-juz::before,
+.y-juz::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--t-emerald), transparent);
+}
+.y-juz span[lang] {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+}
+.y-ayah {
+  padding-top: 18px;
+}
+.y-ayah + .y-ayah {
+  margin-top: 10px;
+}
+.y-ayah-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.y-ayah-ref {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.y-ruku {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  background: var(--saffron-soft);
+}
+.y-ruku span {
+  font-family: var(--font-arabic);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.y-ayah-link {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.y-ayah:hover .y-ayah-link,
+.y-ayah-link:focus-visible {
+  opacity: 1;
+}
+.y-ayah .t-ar {
+  margin-top: 10px;
+}
+.y-end {
+  display: inline;
+  white-space: nowrap;
+  color: var(--gold);
+  font-size: 0.9em;
+}
+.t-slide .y-ayah-link {
+  display: none;
+}
+.t-slide .y-ayah-head {
+  justify-content: center;
+}
+.t-slide .y-ayah-ref {
+  color: rgb(246 241 227 / 0.6);
+}
+.t-slide.y-basmalah {
+  background: none;
+}
+.t-slide .y-end {
+  color: var(--t-gold);
+}
+@media (max-width: 860px) {
+  .y-hero-art {
+    position: absolute;
+    right: -40px;
+    top: -30px;
+    width: 230px;
+    opacity: 0.45;
+    z-index: -1;
+  }
+}
+
 /* ---------- Responsif ---------- */
 @media (max-width: 1000px) {
   .t-reader-layout {
@@ -1626,6 +1808,7 @@ html.t-majelis-on {
   .t-tabs-home svg,
   .t-rosary-beads,
   .t-rosary-star,
+  .y-hero-rings,
   .pr-empty svg {
     animation: none;
   }

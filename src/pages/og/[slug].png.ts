@@ -24,6 +24,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
         subtitle: "Arab, Latin & makna — susunan NU Online.",
       },
     },
+    {
+      params: { slug: "yasin" },
+      props: {
+        eyebrow: "SURAT KE-36 · 83 AYAT · JUZ 22–23",
+        title: "Surat Yasin, dibaca bersama.",
+        subtitle: "Arab, Latin & terjemah Kemenag — mode majelis.",
+      },
+    },
     ...projects.map((p) => ({
       params: { slug: p.id },
       props: {
